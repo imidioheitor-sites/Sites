@@ -9,7 +9,8 @@ window.SITE_EXTRAS = {
   spotify: null,
   phrases: [],
   instagram: null,
-  whatsapp: null,
+  whatsapp: 'https://wa.me/5562999147262?text=Ol%C3%A1%20Heitor!%20Vi%20seu%20portf%C3%B3lio.',
+  phone: 'tel:+5562999147262',
   sites: [
     { name: 'SERECA', video: 'video/sites/sereca.mp4', poster: 'video/sites/sereca.jpg', label: 'sereca · semana dos calouros' },
     { name: 'Casa Mikka', video: 'video/sites/casa-mikka.mp4', poster: 'video/sites/casa-mikka.jpg', label: 'casa mikka · boutique' },

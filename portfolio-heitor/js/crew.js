@@ -75,24 +75,50 @@
     };
   }
 
+  /* toque/clique do visitante: os cursores livres correm até o ponto, formam uma roda, "clicam" juntos e voltam */
+  function tapJob(c, X, Y, k, n) {
+    const fx = c.x, fy = c.y, ang = (k / n) * Math.PI * 2 + rand(-.2, .2), R = 34 + (k % 2) * 16;
+    const tx = X + Math.cos(ang) * R, ty = Y + Math.sin(ang) * R, fly = 260 + rand(0, 160) + k * 25, hold = 650;
+    let t = 0, pressed = false;
+    return dt => {
+      t += dt * 1000;
+      const q = ease(Math.min(1, t / fly));
+      const spin = t > fly ? (t - fly) / 900 : 0, a2 = ang + spin;
+      const px = t > fly ? X + Math.cos(a2) * R : tx, py = t > fly ? Y + Math.sin(a2) * R : ty;
+      c.x = fx + (px - fx) * q; c.y = fy + (py - fy) * q;
+      if (!pressed && t > fly) { pressed = true; c.el.classList.add('press'); setTimeout(() => c.el.classList.remove('press'), 160); }
+      return t > fly + hold;
+    };
+  }
+  function ripple(X, Y) {
+    const r = document.createElement('div'); r.className = 'crw-tap'; r.style.left = X + 'px'; r.style.top = Y + 'px';
+    layer.appendChild(r); setTimeout(() => r.remove(), 900);
+  }
+  function onTap(e) {
+    if (e.button > 0) return;
+    const X = e.clientX, Y = e.clientY; ripple(X, Y);
+    const free = cursors.filter(c => !c.job).sort((a, b) => Math.hypot(a.x - X, a.y - Y) - Math.hypot(b.x - X, b.y - Y)).slice(0, innerWidth < 700 ? 5 : 7);
+    free.forEach((c, k) => { c.job = tapJob(c, X, Y, k, free.length); c.tap = true; });
+  }
+
   let cands = [], last = 0;
   function frame(now) {
     const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
     /* ordena a fila pelos que estão mais perto do topo da tela */
     if (queue.length > 1) queue.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
     for (const c of cursors) {
-      if (!c.job && queue.length) {
+      if ((!c.job || c.tap) && queue.length) {
         const el = queue.shift();
-        if (!built.has(el)) { c.job = buildJob(c, el); }
+        if (!built.has(el)) { c.job = buildJob(c, el); c.tap = false; }
       }
-      if (c.job) { if (c.job(dt)) c.job = null; }
+      if (c.job) { if (c.job(dt)) { c.job = null; c.tap = false; } }
       else {
         /* sem trabalho: espera no cantinho inferior esquerdo, em fila, balançando de leve */
         const col = c.i % 6, row = (c.i / 6) | 0;
         const px = 22 + col * 15 + row * 8 + Math.sin(now / 900 + c.i) * 1.5, py = innerHeight - 70 - row * 22 - col * 4 + Math.cos(now / 1100 + c.i) * 1.5;
         const k = Math.min(1, dt * 3.2); c.x += (px - c.x) * k; c.y += (py - c.y) * k;
       }
-      c.el.classList.toggle('park', !c.job);
+      c.el.classList.toggle('park', !c.job); c.el.classList.toggle('tap', !!c.tap);
       c.el.style.transform = `translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0)`;
     }
     /* segurança: nada fica escondido mais de 2,8 s depois de entrar na tela */
@@ -112,7 +138,7 @@
     cands.forEach(el => io.observe(el));
     /* o que ficou acima (rolagem rápida ou link da navegação) aparece direto */
     addEventListener('scroll', () => { cands.forEach(el => { if (!built.has(el) && el.getBoundingClientRect().bottom < 0) { reveal(el, 0); const k = queue.indexOf(el); if (k >= 0) queue.splice(k, 1); } }); }, { passive: true });
-    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    addEventListener('pointerdown', onTap, { passive: true });
     requestAnimationFrame(frame);
   }
 

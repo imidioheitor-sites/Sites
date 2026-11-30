@@ -456,7 +456,7 @@ body.color #progress i{background:linear-gradient(90deg,var(--orange),var(--red)
 body.lang-en .pt:not(.lg){display:none}body.lang-pt .en:not(.lg){display:none}
 #ach{display:none}
 .giant{z-index:4}.portrait,.hero-video{z-index:2}
-#techStage .t-copy p,#techStage .t-copy .t-tags{display:none}
+#techStage .t-copy .t-tags{display:none}
 .t-img.slide{animation:imgSlide .9s var(--ease) both}
 @keyframes imgSlide{from{transform:translateX(62vw) rotate(4deg)}to{transform:none}}
 .t-strip{width:min(25vw,360px)}
@@ -631,3 +631,21 @@ body.color .hero-video{filter:none}
 .ip3d .iphone>.notch,.ip3d .iphone>.ip-screen{transform:translateZ(1px)}
 .ip-slice{position:absolute;inset:0;border-radius:42px;background:#2c2c33;pointer-events:none;box-shadow:inset 0 0 0 2px #4a4a54}
 .ip-slice.back{background:linear-gradient(150deg,#3a3a44,#16161b);box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.ip-apps{grid-template-columns:repeat(3,1fr);gap:18px 6px}.ip-app i{width:52px;height:52px}
+.ip-number{margin-top:10px;font-size:12px;opacity:.9;letter-spacing:.04em}
+.crw.tap span{opacity:.95}
+.crw-tap{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border:1.5px solid #111;border-radius:50%;pointer-events:none;animation:crwTap .85s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes crwTap{from{transform:scale(.4);opacity:1}to{transform:scale(9);opacity:0}}
+.ip3d .ip-app em{color:#fff;font-size:10px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+/* Tech: parte de baixo limpa, em um cartão único */
+@media(min-width:901px){
+  #techStage .t-panel{left:3vw;right:3vw;bottom:3.5vh;padding:22px 26px;gap:2.6vw;border:1px solid color-mix(in srgb,var(--fg) 16%,transparent);border-top:1px solid color-mix(in srgb,var(--fg) 16%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.18)}
+  #techStage .t-copy .t-h,#techStage .t-spec .t-h{display:none}
+  #techStage .t-copy h3{font-size:clamp(26px,2.5vw,40px)}
+  #techStage .t-copy p{font-size:13.5px;line-height:1.6;max-width:58ch;opacity:.88}
+  #techStage .t-dl{gap:0;margin-bottom:12px}
+  #techStage .t-dl div{border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent);padding:7px 0}
+  #techStage .t-dl div:last-child{border-bottom:0}
+  #techStage .t-btn{padding:12px 16px}
+  .t-strip{height:max(170px,min(40vh,calc(82vh - 440px)))}
+}

@@ -376,7 +376,7 @@ function loadFx(list) {
 async function boot() {
   $$('#proj').forEach(s => { s.dataset.clickSpark = ''; s.dataset.color = '#ff4a1c'; });
   $$('.glassbtn,.t-btn').forEach(b => b.dataset.magnet = '');
-  await loadFx(['circular-text', 'glare-hover', 'magnet', 'click-spark', 'noise', 'curved-loop', 'cubes', 'swarm-build']);
+  await loadFx(['circular-text', 'glare-hover', 'magnet', 'click-spark', 'noise', 'curved-loop', 'cubes']);
   mkCubes(); if (cubes) cubes.update({ faceColor: TECH[Math.max(techIdx, 0)].theme.face, edgeColor: TECH[Math.max(techIdx, 0)].theme.edge, faceOpacity: TECH[Math.max(techIdx, 0)].theme.fo });
   layout();
 }
@@ -385,7 +385,6 @@ const start = async lang => {
   await Sfx.unlock(); Sfx.play('select', { vol: .7 }); Sfx.play('whoosh', { vol: .4, delay: .15 });
   applyLang(); await meshTransition(); layout();
   Sfx.ambient(true);
-  await wait(250); await buildWithCursors();
   heroNow = 0; layout();
 };
 if (FAST || qs.get('l')) {
@@ -394,7 +393,7 @@ if (FAST || qs.get('l')) {
   boot();
   $$('#gate .flag').forEach(f => f.addEventListener('click', () => start(f.dataset.lang)));
 }
-const bs=$('#btnSwarm'); bs&&bs.addEventListener('click',async()=>{ if(document.body.classList.contains('building'))return; Sfx.play('click'); await buildWithCursors(); layout(); });
+const bs=null; bs&&bs.addEventListener('click',async()=>{ if(document.body.classList.contains('building'))return; Sfx.play('click'); await buildWithCursors(); layout(); });
 window.__hi = { ignite, setProject, ink, ink2, layout };
 
 /* ═════════ Websites na tela do Mac (liquid glass) ═════════ */

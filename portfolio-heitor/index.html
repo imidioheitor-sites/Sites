@@ -72,7 +72,6 @@
     <a href="#contact" data-i18n="nav.contact"></a>
   </nav>
   <div class="tools">
-    <button id="btnSwarm" class="pill mono" type="button"><svg width="12" height="12" viewBox="0 0 14 14"><path d="M1.5 1l11 4.6-4.7 1.7-1.7 4.7z" fill="currentColor"/></svg><span data-i18n="nav.swarm"></span></button>
     <button id="btnSound" class="pill mono" type="button" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg><span data-i18n="nav.sound"></span>: <b id="soundState">ON</b></button>
     <button id="btnLang" class="lang" type="button" aria-label="Idioma / Language"><span class="lg pt">PT</span><span class="lg en">EN</span></button>
   </div>
@@ -177,18 +176,9 @@
 </section>
 
 <!-- ═════════ TRANSIÇÃO · FOGUETE ═════════ -->
-<section id="rocketGap" aria-hidden="true">
+<section id="rocketGap" aria-label="Foguete">
   <div class="rg-stick">
-    <div class="rg-sky"></div>
-    <svg class="rg-rocket" viewBox="0 0 120 420" role="img" aria-label="Foguete">
-      <defs><linearGradient id="rgB" x1="0" x2="1"><stop offset="0" stop-color="#d9d9d9"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#a8a8a8"/></linearGradient></defs>
-      <path d="M60 4C80 50 90 100 90 170V300H30V170C30 100 40 50 60 4Z" fill="url(#rgB)" stroke="#111" stroke-width="3"/>
-      <circle cx="60" cy="150" r="17" fill="#6fd0ff" stroke="#111" stroke-width="3"/>
-      <path d="M30 230L4 320V350L30 310ZM90 230L116 320V350L90 310Z" fill="#ff5a1f" stroke="#111" stroke-width="3"/>
-      <rect x="38" y="300" width="44" height="16" fill="#444" stroke="#111" stroke-width="3"/>
-      <path class="rg-flame" d="M44 316Q60 420 76 316Z" fill="#ffb347" stroke="#111" stroke-width="3"/>
-    </svg>
-    <div class="rg-text mono"><span class="pt">DECOLAGEM · próxima parada: projetos</span><span class="en">LIFTOFF · next stop: projects</span></div>
+    <iframe id="rocketInk" class="rg-ink" src="ink/index.html?demo=rocket&amp;mode=auto&amp;panel=0" title="Foguete-modelo em 3D" loading="lazy"></iframe>
   </div>
 </section>
 
@@ -269,10 +259,10 @@
       <div class="me-card" id="meChess"><h3 class="mono"><span class="pt">Jogue xadrez comigo</span><span class="en">Play me at chess</span></h3>
         <div class="board" id="chessBoard"></div>
         <div class="chess-bar"><span class="mono" id="chessStatus"></span><button class="nbtn mono" id="chessNew" type="button"><span class="pt">Nova partida</span><span class="en">New game</span></button></div></div>
-      <div class="me-card" id="mePiano"><h3 class="mono"><span class="pt">Me ouça tocar piano</span><span class="en">Hear me play the piano</span></h3>
+      <div class="me-card" id="mePiano"><h3 class="mono"><span class="pt">Ouça o Heitor tocar piano</span><span class="en">Hear Heitor play the piano</span></h3>
         <div class="keys" id="pianoKeys"></div>
         <button class="nbtn mono" id="pianoRec" type="button" hidden><span class="pt">▶ Ouvir o Heitor tocando</span><span class="en">▶ Hear Heitor play</span></button>
-        <p class="mono hint"><span class="pt">Clique nas teclas ou use A W S E D F T G Y H U J K.</span><span class="en">Click the keys or use A W S E D F T G Y H U J K.</span></p></div>
+        </div>
     </div>
     <div class="me-phrases" hidden><div class="arr-persp"><div id="arrival" class="arr-stage"></div></div></div>
   </div>

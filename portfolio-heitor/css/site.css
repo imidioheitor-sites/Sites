@@ -462,7 +462,7 @@ body.lang-en .pt:not(.lg){display:none}body.lang-pt .en:not(.lg){display:none}
 .t-strip{width:min(25vw,360px)}
 
 /* ── foguete: transição Tech → Projetos ── */
-#rocketGap{position:relative;height:260vh;background:linear-gradient(180deg,#e9e6e1 0,#0b0f1a 45%,#e8edf3 100%);--rp:0}
+#rocketGap{position:relative;height:420vh;background:#fff;--rp:0}
 .rg-stick{position:sticky;top:0;height:100vh;overflow:hidden}
 .rg-sky{position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(255,140,60,.55),transparent 55%);opacity:calc(var(--rp)*1.2)}
 .rg-rocket{position:absolute;left:50%;width:min(16vw,120px);bottom:-30vh;transform:translate(-50%,calc(var(--rp)*-150vh)) rotate(calc((var(--rp) - .5)*8deg));filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
@@ -531,5 +531,10 @@ body.lang-en .pt:not(.lg){display:none}body.lang-pt .en:not(.lg){display:none}
 #proj .muon-stats div{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.8)}
 #proj .muon-stats small{opacity:.8;color:#2a2a30}
 .me-card[hidden]{display:none}
-.me-grid.two{grid-template-columns:1.25fr .9fr}
 .skip-build{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483647;padding:10px 18px;border-radius:999px;border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.85);color:#0c0c0d;font-size:12px;letter-spacing:.08em;cursor:pointer}
+
+.rg-ink{position:absolute;left:0;right:0;bottom:0;top:84px;width:100%;height:calc(100% - 84px);border:0;display:block;background:#fff}
+.me-grid[data-n="1"]{grid-template-columns:minmax(0,560px)}
+.me-grid[data-n="2"]{grid-template-columns:1.25fr .9fr}
+#mePiano .pk{cursor:default;transition:filter .08s,transform .08s,background .08s}
+#mePiano .pk.wht.on{background:#d98550}#mePiano .pk.blk.on{background:#b5622f}

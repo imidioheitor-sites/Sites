@@ -76,6 +76,24 @@ async function abrir(senha) {
   return JSON.parse(new TextDecoder().decode(pt));
 }
 
+/* estado (contatos novos, notas, enviados) cifrado com a mesma senha: pode ir ao GitHub sem expor ninguém */
+var SENHA = '';
+async function chave(senha, salt) {
+  var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: 250000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+function paraB64(u) { var s = ''; u = new Uint8Array(u); for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+async function cifrarEstado(obj) {
+  var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), k = await chave(SENHA, salt);
+  var ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, k, new TextEncoder().encode(JSON.stringify(obj)));
+  return { rede: 'estado', v: 1, salt: paraB64(salt), iv: paraB64(iv), ct: paraB64(ct) };
+}
+async function abrirEstado(j) {
+  var k = await chave(SENHA, b64(j.salt)), pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(j.iv) }, k, b64(j.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function normalizar(j) { EST = j; EST.enviado = EST.enviado || {}; EST.add = EST.add || {}; EST.sit = EST.sit || {}; EST.novos = EST.novos || []; EST.ajuste = EST.ajuste || {}; }
+
 /* ===== regras de negócio ===== */
 function enriquecer(c) {
   var aj = EST.ajuste[c.id]; if (aj) { c.laco = aj.laco; c.util = aj.util; c.acess = aj.acess; }
@@ -364,14 +382,14 @@ function ligarNovo() {
     });
     salvar(); $('#n-lote').value = ''; $('#n-msg').textContent = n + ' contatos importados.'; tudo();
   };
-  $('#btn-backup').onclick = function () {
-    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(EST, null, 1)], { type: 'application/json' }));
-    a.download = 'rede-backup-' + HOJE + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  $('#btn-backup').onclick = async function () {
+    var j = await cifrarEstado(EST), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(j)], { type: 'application/json' }));
+    a.download = 'rede-estado.enc.json'; document.body.appendChild(a); a.click(); a.remove();
   };
   $('#btn-restaurar').onclick = function () { $('#f-restaurar').click(); };
   $('#f-restaurar').onchange = function () {
     var f = this.files[0]; if (!f) return; var rd = new FileReader();
-    rd.onload = function () { try { var j = JSON.parse(rd.result); EST = j; EST.enviado = EST.enviado || {}; EST.add = EST.add || {}; EST.sit = EST.sit || {}; EST.novos = EST.novos || []; EST.ajuste = EST.ajuste || {}; salvar(); tudo(); alert('Backup restaurado.'); } catch (x) { alert('Arquivo inválido.'); } };
+    rd.onload = async function () { try { var j = JSON.parse(rd.result); normalizar(j.ct ? await abrirEstado(j) : j); salvar(); tudo(); alert('Backup restaurado.'); } catch (x) { alert('Arquivo inválido ou senha diferente.'); } };
     rd.readAsText(f);
   };
 }
@@ -408,7 +426,8 @@ function ligar() {
 /* ===== entrada ===== */
 async function entrar(senha, lembrar) {
   var msg = $('#g-msg'); msg.textContent = 'Abrindo…';
-  try { DB = await abrir(senha); } catch (e) { msg.textContent = 'Senha incorreta.'; $('#gate .cx').classList.remove('tremer'); void $('#gate .cx').offsetWidth; $('#gate .cx').classList.add('tremer'); try { sessionStorage.removeItem('rede-s'); } catch (x) {} return; }
+  try { DB = await abrir(senha); SENHA = senha; } catch (e) { msg.textContent = 'Senha incorreta.'; $('#gate .cx').classList.remove('tremer'); void $('#gate .cx').offsetWidth; $('#gate .cx').classList.add('tremer'); try { sessionStorage.removeItem('rede-s'); } catch (x) {} return; }
+  if (window.REDE_ESTADO && !get('rede-estado')) { try { normalizar(await abrirEstado(window.REDE_ESTADO)); salvar(); } catch (e) {} }
   if (lembrar) { try { sessionStorage.setItem('rede-s', senha); } catch (x) {} }
   $('#gate').classList.add('some'); setTimeout(function () { $('#gate').hidden = true; }, 500);
   $('#app').hidden = false; ligar(); tudo();

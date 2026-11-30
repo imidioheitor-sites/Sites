@@ -69,6 +69,7 @@
     <a href="#tech" data-i18n="nav.tech"></a>
     <a href="#proj" data-i18n="nav.proj"></a>
     <a href="#me"><span class="pt">04 · EU</span><span class="en">04 · ME</span></a>
+    <a href="#books"><span class="pt">05 · LIVROS</span><span class="en">05 · BOOKS</span></a>
     <a href="#contact" data-i18n="nav.contact"></a>
   </nav>
   <div class="tools">
@@ -179,6 +180,7 @@
 <section id="rocketGap" aria-label="Foguete">
   <div class="rg-stick">
     <iframe id="rocketInk" class="rg-ink" src="ink/index.html?demo=rocket&amp;mode=auto&amp;panel=0" title="Foguete-modelo em 3D" loading="lazy"></iframe>
+    <div class="rg-cap mono"><b><span class="pt">Foguete feito por mim</span><span class="en">A rocket I built</span></b><span class="pt">Projetei e montei este foguete-modelo.</span><span class="en">I designed and built this model rocket.</span></div>
   </div>
 </section>
 
@@ -217,11 +219,11 @@
       <div class="mac-copy" data-lit>
         <div class="mono kk"><span class="pt">WEBSITES · HEsites</span><span class="en">WEBSITES · HEsites</span></div>
         <h3><span class="pt">Sites feitos pela fábrica</span><span class="en">Sites made by the factory</span></h3>
-        <p><span class="pt">Cada demo é um site completo, gerado sob medida para um pequeno negócio. Escolha um e navegue dentro da tela.</span><span class="en">Each demo is a full site generated for a small business. Pick one and browse inside the screen.</span></p>
+        <p><span class="pt">Cada demo é um site completo, gerado sob medida para um pequeno negócio. Escolha um para ver na tela.</span><span class="en">Each demo is a full site generated for a small business. Pick one to see it on screen.</span></p>
         <div class="seg" id="macTabs"></div>
       </div>
       <div class="mac-wrap" data-lit>
-        <div class="mac-screen"><div class="mac-bar"><i></i><i></i><i></i><span class="mono" id="macUrl"></span></div><iframe id="macFrame" title="Site demo" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+        <div class="mac-screen"><div class="mac-bar"><i></i><i></i><i></i><span class="mono" id="macUrl"></span></div><video id="macVideo" class="mac-video" muted loop playsinline preload="none" hidden></video><iframe id="macFrame" title="Site demo" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
         <div class="mac-base"></div>
       </div>
     </article>
@@ -252,7 +254,7 @@
   <div class="wrap">
     <div class="kick mono"><i></i><span class="pt">Seção 04 · EU COMO PESSOA</span><span class="en">Section 04 · ME, AS A PERSON</span></div>
     <h2 class="title"><span class="pt">Além do currículo</span><span class="en">Beyond the résumé</span></h2>
-    <p class="sub"><span class="pt">Música, xadrez e piano: três jeitos de pensar com calma. Jogue uma partida, toque uma nota.</span><span class="en">Music, chess and piano: three ways to think calmly. Play a game, hit a note.</span></p>
+    <p class="sub"><span class="pt">Sou autodidata: aprendi piano e inglês sozinho. Música, xadrez e piano são meus jeitos de pensar com calma. Jogue uma partida comigo.</span><span class="en">I am self-taught: I learned piano and English on my own. Music, chess and piano are how I think calmly. Play me at chess.</span></p>
     <div class="me-grid">
       <div class="me-card" id="meMusic"><h3 class="mono"><span class="pt">Minhas músicas favoritas</span><span class="en">My favorite songs</span></h3>
         <div id="spotifyBox" class="spot-empty"><span class="pt">A playlist entra aqui assim que o Heitor mandar o link.</span><span class="en">The playlist goes here as soon as Heitor sends the link.</span></div></div>
@@ -260,11 +262,36 @@
         <div class="board" id="chessBoard"></div>
         <div class="chess-bar"><span class="mono" id="chessStatus"></span><button class="nbtn mono" id="chessNew" type="button"><span class="pt">Nova partida</span><span class="en">New game</span></button></div></div>
       <div class="me-card" id="mePiano"><h3 class="mono"><span class="pt">Ouça o Heitor tocar piano</span><span class="en">Hear Heitor play the piano</span></h3>
+        <p class="me-note"><span class="pt">Aprendi sozinho, do mesmo jeito que aprendi inglês.</span><span class="en">Self-taught, the same way I learned English.</span></p>
         <div class="keys" id="pianoKeys"></div>
         <button class="nbtn mono" id="pianoRec" type="button" hidden><span class="pt">▶ Ouvir o Heitor tocando</span><span class="en">▶ Hear Heitor play</span></button>
         </div>
     </div>
     <div class="me-phrases" hidden><div class="arr-persp"><div id="arrival" class="arr-stage"></div></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 05 · LIVROS ═════════ -->
+<section id="books">
+  <div class="wrap">
+    <div class="bk-head">
+      <div>
+        <div class="kick mono"><i></i><span class="pt">Seção 05 · Estante</span><span class="en">Section 05 · Bookshelf</span></div>
+        <h2 class="bk-title"><span class="pt">Lidos e<br><em>recomendados.</em></span><span class="en">Read and<br><em>recommended.</em></span></h2>
+      </div>
+      <p class="bk-lead"><span class="pt">Os livros que eu já li e indico para quem quer construir coisas difíceis: hábitos, cabeça, matemática e risco.</span><span class="en">Books I have read and recommend to anyone who wants to build hard things: habits, mindset, math and risk.</span></p>
+    </div>
+    <div class="bk-feat" id="bkFeat">
+      <div class="bk-3d" id="bk3d"><div class="bk-book"><div class="bk-front"></div><div class="bk-spine"></div><div class="bk-pages"></div><div class="bk-back"></div></div></div>
+      <div class="bk-info">
+        <div class="mono bk-k" id="bkK"></div>
+        <h3 id="bkT"></h3>
+        <div class="bk-by" id="bkA"></div>
+        <p id="bkP"></p>
+        <div class="bk-row mono"><span class="bk-read">● <span class="pt">Lido</span><span class="en">Read</span></span><span class="bk-rec">★ <span class="pt">Recomendo</span><span class="en">Recommended</span></span><span id="bkY"></span></div>
+      </div>
+    </div>
+    <div class="bk-shelf" id="bkShelf"></div>
   </div>
 </section>
 
@@ -352,5 +379,7 @@
 <script src="js/extras-config.js"></script>
 <script type="module" src="js/main.js"></script>
 <script type="module" src="js/extras.js"></script>
+<script src="js/player.js"></script>
+<script src="js/crew.js"></script>
 </body>
 </html>

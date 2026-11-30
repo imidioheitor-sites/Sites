@@ -56,7 +56,7 @@ if (sp && CFG.spotify) sp.innerHTML = `<iframe title="Spotify" style="border:0;b
   rec.addEventListener('click', () => {
     if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); an = ctx.createAnalyser(); an.fftSize = 8192; an.smoothingTimeConstant = .55; buf = new Float32Array(an.frequencyBinCount); const src = ctx.createMediaElementSource(au); src.connect(an); an.connect(ctx.destination); }
     if (ctx.state === 'suspended') ctx.resume();
-    if (au.paused) { au.play(); rec.classList.add('on'); raf = requestAnimationFrame(frame); } else { au.pause(); rec.classList.remove('on'); cancelAnimationFrame(raf); clear(); }
+    if (au.paused) { if (window.__player) window.__player.audio.pause(); au.play(); rec.classList.add('on'); raf = requestAnimationFrame(frame); } else { au.pause(); rec.classList.remove('on'); cancelAnimationFrame(raf); clear(); }
   });
   au.addEventListener('ended', () => { rec.classList.remove('on'); cancelAnimationFrame(raf); clear(); });
 })();
@@ -141,3 +141,37 @@ if (sp && CFG.spotify) sp.innerHTML = `<iframe title="Spotify" style="border:0;b
 
 /* grade da seção Eu conforme os cartões visíveis */
 (() => { const g = $('.me-grid'); if (!g) return; const n = $$('.me-card', g).filter(c => !c.hidden).length; g.dataset.n = n; })();
+
+/* ═════════ Livros: estante + livro em destaque ═════════ */
+(() => {
+  const shelf = document.getElementById('bkShelf'); if (!shelf) return;
+  const L = () => document.body.classList.contains('lang-en') ? 'en' : 'pt';
+  const B = [
+    { t: { pt: 'Hábitos Atômicos', en: 'Atomic Habits' }, a: 'James Clear', y: '2018', k: { pt: 'Hábitos', en: 'Habits' }, c: ['#e0662f', '#a8401a'],
+      p: { pt: 'Melhorar 1% por dia e deixar o sistema trabalhar: sistemas valem mais do que metas.', en: 'Get 1% better every day and let the system do the work: systems beat goals.' } },
+    { t: { pt: 'Psycho-Cybernetics', en: 'Psycho-Cybernetics' }, a: 'Maxwell Maltz', y: '1960', k: { pt: 'Mentalidade', en: 'Mindset' }, c: ['#2a4fa3', '#14295e'],
+      p: { pt: 'A autoimagem define o teto do que você tenta. Treinar a cabeça como se treina o corpo.', en: 'Your self-image sets the ceiling of what you attempt. Train the mind the way you train the body.' } },
+    { t: { pt: 'Multivariable Calculus', en: 'Multivariable Calculus' }, a: 'James Stewart', y: '', k: { pt: 'Matemática', en: 'Mathematics' }, c: ['#2f7a4c', '#174a2c'],
+      p: { pt: 'Gradientes, integrais múltiplas e campos vetoriais: a matemática por trás de tudo que voa.', en: 'Gradients, multiple integrals and vector fields: the math behind everything that flies.' } },
+    { t: { pt: 'Antifrágil', en: 'Antifragile' }, a: 'Nassim Nicholas Taleb', y: '2012', k: { pt: 'Risco e incerteza', en: 'Risk & uncertainty' }, c: ['#2b2420', '#120e0c'],
+      p: { pt: 'Há coisas que ganham com o caos. Como construir projetos, e uma vida, que ficam mais fortes com o choque.', en: 'Some things gain from disorder. How to build projects, and a life, that get stronger from shocks.' } }
+  ];
+  let cur = 0;
+  const cover = (b, lg) => `<div class="bk-cover" style="--c1:${b.c[0]};--c2:${b.c[1]}"><span class="mono bk-cat">${b.k[lg]}</span><b>${b.t[lg]}</b><small>${b.a}</small></div>`;
+  function render() {
+    const lg = L();
+    shelf.innerHTML = B.map((b, i) => `<button class="bk-card${i === cur ? ' on' : ''}" type="button" data-i="${i}">${cover(b, lg)}<div class="bk-meta"><div><b>${b.t[lg]}</b><small>${b.a}</small></div><span class="mono bk-ok">● ${lg === 'pt' ? 'lido' : 'read'}</span></div></button>`).join('');
+    const b = B[cur], f = document.querySelector('#bk3d .bk-front');
+    f.innerHTML = cover(b, lg); document.querySelector('#bk3d .bk-spine').innerHTML = `<span>${b.t[lg]}</span>`;
+    document.querySelector('#bk3d').style.setProperty('--c1', b.c[0]); document.querySelector('#bk3d').style.setProperty('--c2', b.c[1]);
+    document.getElementById('bkK').textContent = b.k[lg]; document.getElementById('bkT').textContent = b.t[lg];
+    document.getElementById('bkA').textContent = (lg === 'pt' ? 'por ' : 'by ') + b.a; document.getElementById('bkP').textContent = b.p[lg];
+    document.getElementById('bkY').textContent = b.y;
+  }
+  shelf.addEventListener('click', e => { const c = e.target.closest('.bk-card'); if (!c) return; cur = +c.dataset.i; const bk = document.querySelector('#bk3d .bk-book'); bk.classList.remove('flip'); void bk.offsetWidth; bk.classList.add('flip'); render(); });
+  const st = document.getElementById('bk3d');
+  st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); st.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 50 + 'deg'); st.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 18 + 'deg'); });
+  st.addEventListener('pointerleave', () => { st.style.removeProperty('--ry'); st.style.removeProperty('--rx'); });
+  new MutationObserver(render).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  render();
+})();

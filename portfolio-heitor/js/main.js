@@ -20,8 +20,8 @@ Object.assign(T, {
   'ach.guest': { pt: 'CONVIDADO ESPECIAL ✦', en: 'SPECIAL GUEST ✦' },
   'ach.c1': { pt: 'experimentos de física', en: 'physics experiments' }, 'ach.c2': { pt: 'raios cósmicos detectados', en: 'cosmic rays detected' },
   'ach.c3': { pt: 'artigos para o IYPT', en: 'IYPT papers' }, 'ach.c4': { pt: 'US$ em bolsa do CERN', en: 'US$ CERN grant' },
-  'tech.chip': { pt: 'PROJETO', en: 'PROJECT' }, 'tech.c1': { pt: 'PROJETOS', en: 'PROJECTS' }, 'tech.c2': { pt: 'DETALHES', en: 'DETAILS' }, 'tech.c3': { pt: 'FICHA TÉCNICA', en: 'SPEC SHEET' },
-  'spec.model': { pt: 'Projeto', en: 'Project' }, 'spec.area': { pt: 'Área', en: 'Field' }, 'spec.stack': { pt: 'Tecnologias', en: 'Stack' }, 'spec.no': { pt: 'Nº', en: 'No.' },
+  'tech.chip': { pt: 'PROJETO', en: 'PROJECT' }, 'tech.c1': { pt: 'PROJETOS', en: 'PROJECTS' }, 'tech.c2': { pt: 'DETALHES', en: 'DETAILS' }, 'tech.c3': { pt: 'O QUE IMPORTA', en: 'KEY FACTS' },
+  'spec.model': { pt: 'Projeto', en: 'Project' }, 'spec.area': { pt: 'Área', en: 'Field' }, 'spec.stack': { pt: 'Tecnologias', en: 'Stack' }, 'spec.no': { pt: 'Nº', en: 'No.' }, 'spec.role': { pt: 'Papel', en: 'Role' }, 'spec.result': { pt: 'Resultado', en: 'Result' }, 'spec.when': { pt: 'Quando', en: 'When' }, 'spec.where': { pt: 'Onde', en: 'Where' },
 });
 const t = k => (T[k] || {})[LANG] || '';
 const pick = o => o[LANG] || o.pt;
@@ -196,7 +196,7 @@ async function setProject(i, animate) {
   const w = $('#tWord'); w.textContent = p.word; w.classList.remove('swap'); void w.offsetWidth; w.classList.add('swap');
   const bs = $$('[data-b]', stage); bs.forEach(b => b.classList.remove('in'));
   layoutTech(i);
-  $('#tSpec').innerHTML = [[t('spec.no'), p.num + ' / ' + String(N).padStart(2, '0')], [t('spec.model'), p.word], [t('spec.area'), pick(p.sub)], [t('spec.stack'), p.tags.join(' · ')]].map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+  $('#tSpec').innerHTML = [[t('spec.role'), p.role && pick(p.role)], [t('spec.result'), p.result && pick(p.result)], [t('spec.when'), p.yr], [t('spec.where'), p.where && pick(p.where)]].filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
   circuitRun();
   $('#tSub').textContent = pick(p.sub); $('#tTitle').textContent = pick(p.title); $('#tText').textContent = pick(p.text);
   $('#tTags').innerHTML = p.tags.map(x => `<span>${x}</span>`).join(''); $('#tNum').textContent = p.num;
@@ -271,7 +271,7 @@ if (HERO_SIMPLE) hero.classList.add('simple');
 })();
 function sectionAt() {
   const mid = scrollY + innerHeight * .5;
-  for (const id of ['contact', 'me', 'proj', 'tech', 'hero']) { const el = $('#' + id); if (mid >= el.offsetTop) return id; }
+  for (const id of ['contact', 'books', 'me', 'proj', 'tech', 'hero']) { const el = $('#' + id); if (mid >= el.offsetTop) return id; }
   return 'hero';
 }
 function updateNav() {
@@ -342,34 +342,6 @@ function meshTransition() {
     }, total);
   });
 }
-function grayscaleSwarm() {
-  const S = window.SwarmBuild; if (!S) return;
-  S.COLORS.splice(0, S.COLORS.length, '#111111', '#2b2b2b', '#444444', '#5d5d5d', '#777777', '#1c1c1c', '#383838', '#505050');
-  const host = document.querySelector('body ~ [data-swarm-ignore], html > [data-swarm-ignore]') || document.querySelector('[data-swarm-ignore]');
-  if (host) host.style.filter = 'grayscale(1) contrast(1.08)';
-}
-async function buildWithCursors(opts = {}) {
-  const S = window.SwarmBuild; if (!S || RM) { document.body.classList.remove('building'); return; }
-  document.body.classList.add('building', 'locked'); scrollTo(0, 0);
-  S.start({ sound: Sfx.on, speed: opts.speed || 3.2, agents: opts.agents || 14, tour: false });
-  grayscaleSwarm();
-  { const hh = document.querySelector('[data-swarm-ignore]'); if (hh) hh.style.pointerEvents = 'none'; const sr0 = hh && hh.shadowRoot; if (sr0) { const st = document.createElement('style'); st.textContent = '.hud,.intro{display:none!important}.root,.root.on{pointer-events:none!important}'; sr0.appendChild(st); } }
-  // fecha sozinho quando termina (botão "Go live" aparece)
-  const host = document.querySelector('[data-swarm-ignore]'); const sr = host && host.shadowRoot;
-  let tries = 0; window.__skipBuild = false;
-  const skipBtn = document.createElement('button'); skipBtn.type = 'button'; skipBtn.className = 'skip-build mono'; skipBtn.textContent = LANG === 'pt' ? 'Pular (Esc)' : 'Skip (Esc)'; skipBtn.onclick = () => { window.__skipBuild = true; }; document.body.appendChild(skipBtn);
-  const onEsc = e => { if (e.key === 'Escape') window.__skipBuild = true; }; addEventListener('keydown', onEsc);
-  await new Promise(res => {
-    const iv = setInterval(() => {
-      tries++; const live = sr && sr.querySelector('[data-a="live"]'); const gone = !document.querySelector('[data-swarm-ignore]');
-      if (gone || (live && !live.hidden) || tries > 40 || window.__skipBuild) { clearInterval(iv); if (live && !live.hidden) live.click(); res(); }
-    }, 400);
-  });
-  skipBtn.remove(); removeEventListener('keydown', onEsc);
-  await wait(500); S.stop(); await wait(600);
-  document.documentElement.classList.remove('swarm-hide'); $$('[data-swarm-ignore]').forEach(e => e.remove()); // garante que nada fica na frente da página
-  document.body.classList.remove('building', 'locked'); layout();
-}
 function loadFx(list) {
   return Promise.all(list.map(n => new Promise(res => { const s = document.createElement('script'); s.src = `fx/${n}.js`; s.onload = s.onerror = res; document.body.appendChild(s); })));
 }
@@ -384,16 +356,16 @@ const start = async lang => {
   LANG = lang; try { localStorage.setItem('hi-lang', lang); } catch (e) {}
   await Sfx.unlock(); Sfx.play('select', { vol: .7 }); Sfx.play('whoosh', { vol: .4, delay: .15 });
   applyLang(); await meshTransition(); layout();
-  Sfx.ambient(true);
+  if (window.__player) window.__player.start();
+  if (window.__crew) window.__crew.begin();
   heroNow = 0; layout();
 };
 if (FAST || qs.get('l')) {
-  $('#gate').remove(); document.body.classList.remove('locked'); document.body.classList.add('in'); heroNow = 0; boot().then(() => layout());
+  $('#gate').remove(); document.body.classList.remove('locked'); document.body.classList.add('in'); heroNow = 0; boot().then(() => { layout(); if (window.__crew) window.__crew.begin(); });
 } else {
   boot();
   $$('#gate .flag').forEach(f => f.addEventListener('click', () => start(f.dataset.lang)));
 }
-const bs=null; bs&&bs.addEventListener('click',async()=>{ if(document.body.classList.contains('building'))return; Sfx.play('click'); await buildWithCursors(); layout(); });
 window.__hi = { ignite, setProject, ink, ink2, layout };
 
 /* ═════════ Websites na tela do Mac (liquid glass) ═════════ */
@@ -401,7 +373,13 @@ window.__hi = { ignite, setProject, ink, ink2, layout };
   const X = window.SITE_EXTRAS || {}, list = X.sites || []; const tabs = $('#macTabs'), fr = $('#macFrame'), url = $('#macUrl');
   if (!tabs || !list.length) return;
   tabs.innerHTML = list.map((s, i) => `<button class="${i ? '' : 'on'}" data-i="${i}">${s.name}</button>`).join('');
-  const go = i => { fr.src = list[i].url; url.textContent = list[i].url.replace(/^https?:\/\//, ''); $$('button', tabs).forEach((b, k) => b.classList.toggle('on', k === i)); };
+  const vd = $('#macVideo');
+  const go = i => {
+    const it = list[i];
+    if (it.video) { fr.hidden = true; fr.src = 'about:blank'; vd.hidden = false; vd.poster = it.poster || ''; vd.src = it.video; vd.play().catch(() => {}); url.textContent = it.label || it.name; }
+    else { vd.pause(); vd.hidden = true; fr.hidden = false; fr.src = it.url; url.textContent = it.url.replace(/^https?:\/\//, ''); }
+    $$('button', tabs).forEach((b, k) => b.classList.toggle('on', k === i));
+  };
   $$('button', tabs).forEach(b => b.addEventListener('click', () => { Sfx.play('click', { vol: .5 }); go(+b.dataset.i); }));
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { go(0); o.disconnect(); } }, { rootMargin: '300px' }).observe($('#macpanel'));
 })();

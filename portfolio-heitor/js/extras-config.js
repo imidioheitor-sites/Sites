@@ -11,6 +11,9 @@ window.SITE_EXTRAS = {
   instagram: null,
   whatsapp: null,
   sites: [
+    { name: 'SERECA', video: 'video/sites/sereca.mp4', poster: 'video/sites/sereca.jpg', label: 'sereca · semana dos calouros' },
+    { name: 'Casa Mikka', video: 'video/sites/casa-mikka.mp4', poster: 'video/sites/casa-mikka.jpg', label: 'casa mikka · boutique' },
+    { name: 'Foreword', video: 'video/sites/foreword.mp4', poster: 'video/sites/foreword.jpg', label: 'foreword · livraria e café' },
     { name: 'HEsites', url: 'https://hesites-novo.vercel.app' },
     { name: 'VOLT/RX', url: 'https://hesites-volt-glass.vercel.app' }
   ]

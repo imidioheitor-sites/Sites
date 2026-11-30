@@ -7,7 +7,7 @@ window.SITE = (function () {
     'nav.ach': { pt: '02 · Conquistas', en: '02 · Achievements' },
     'nav.proj': { pt: '03 · Projetos', en: '03 · Projects' },
     'nav.tech': { pt: '02 · Tech', en: '02 · Tech' },
-    'nav.contact': { pt: '05 · Contato', en: '05 · Contact' },
+    'nav.contact': { pt: '06 · Contato', en: '06 · Contact' },
     'nav.swarm': { pt: 'Construir com cursores', en: 'Cursor build' },
     'nav.sound': { pt: 'Som', en: 'Sound' },
     /* portal de idioma */
@@ -74,8 +74,8 @@ window.SITE = (function () {
     'muon.live': { pt: 'Simulação ao vivo da câmara', en: 'Live chamber simulation' },
     'muon.cap': { pt: 'Quadro real do vídeo do 1º múon (03:44)', en: 'Real frame of the 1st muon video (03:44)' },
     'ink.k': { pt: 'Modelos 3D · ink viewer', en: '3D models · ink viewer' },
-    'ink.t': { pt: 'Modelos em tinta nanquim', en: 'Models in India ink' },
-    'ink.p': { pt: 'Arraste para girar, role para aproximar. Troque o modelo abaixo.', en: 'Drag to rotate, scroll to zoom. Switch the model below.' },
+    'ink.t': { pt: 'O foguete que eu fiz', en: 'The rocket I built' },
+    'ink.p': { pt: 'Projetei e montei este foguete-modelo. Arraste para girar, role para aproximar.', en: 'I designed and built this model rocket. Drag to rotate, scroll to zoom.' },
     'ink.m1': { pt: 'Astronauta', en: 'Astronaut' },
     'ink.m2': { pt: 'Caça', en: 'Fighter' },
     'ink.m3': { pt: 'Foguete', en: 'Rocket' },
@@ -88,7 +88,7 @@ window.SITE = (function () {
     'tech.see': { pt: 'Ver mais', en: 'See more' },
     'tech.hint': { pt: 'role para trocar de projeto', en: 'scroll to switch project' },
     /* contato */
-    'ct.kicker': { pt: 'Seção 05 · Transmissão direta', en: 'Section 05 · Direct transmission' },
+    'ct.kicker': { pt: 'Seção 06 · Transmissão direta', en: 'Section 06 · Direct transmission' },
     'ct.title': { pt: 'Vamos <em>conversar</em>', en: 'Let’s <em>talk</em>' },
     'ct.sub': { pt: 'Aberto a pesquisa de graduação em Aeroespacial e Engenharia Mecânica em Notre Dame, estágios de verão 2027 e parcerias para a Projetei e a HEsites.', en: 'Open to undergraduate research in Aerospace & Mechanical Engineering at Notre Dame, Summer 2027 internships, and partnerships for Projetei and HEsites.' },
     'ct.email': { pt: 'E-mail acadêmico', en: 'Academic e-mail' },
@@ -183,6 +183,7 @@ window.SITE = (function () {
   const TECH = [
     {
       id: 'cern', word: 'CERN', num: '01',
+      role: { pt: 'Capitão · time de 5', en: 'Captain · team of 5' }, result: { pt: '1º time brasileiro de ensino médio convidado · 9 raios cósmicos · 1º lugar no estado', en: '1st Brazilian high-school team invited · 9 cosmic rays · 1st in the state' }, yr: '2024–2025', where: { pt: 'CERN · Genebra', en: 'CERN · Geneva' },
       title: { pt: 'Câmara de nuvem BL4S', en: 'BL4S cloud chamber' },
       sub: { pt: 'Física de partículas · CERN', en: 'Particle physics · CERN' },
       text: { pt: 'Nitrogênio líquido, luz UV e vapor de álcool: uma câmara que torna visíveis os múons que atravessam a sala. 20+ experimentos, 9 raios cósmicos catalogados.', en: 'Liquid nitrogen, UV light and alcohol vapor: a chamber that makes the muons crossing the room visible. 20+ experiments, 9 cosmic rays catalogued.' },
@@ -191,6 +192,7 @@ window.SITE = (function () {
     },
     {
       id: 'iypt', word: 'IYPT', num: '02',
+      role: { pt: 'Capitão da seleção brasileira', en: 'Captain of Team Brazil' }, result: { pt: 'Prata · top 0,6% do mundo · 6º melhor estudante de física do país', en: 'Silver · top 0.6% worldwide · 6th best physics student in Brazil' }, yr: '2024–2026', where: { pt: 'Copa do Mundo de Física', en: 'Physics World Cup' },
       title: { pt: 'Torneio Internacional de Jovens Físicos', en: 'International Young Physicists’ Tournament' },
       sub: { pt: 'Capitão do Brasil · Prata na Copa do Mundo', en: 'Captain of Brazil · World Cup silver' },
       text: { pt: 'Experimentos de mecânica, aerodinâmica e eletromagnetismo, seis artigos e debate formal em inglês. Top 0,6% do mundo.', en: 'Experiments in mechanics, aerodynamics and electromagnetism, six papers and formal debate in English. Top 0.6% worldwide.' },
@@ -199,6 +201,7 @@ window.SITE = (function () {
     },
     {
       id: 'ifood', word: 'iFOOD', num: '03',
+      role: { pt: 'Estagiário de Engenharia de IA', en: 'AI Engineering intern' }, result: { pt: 'Agente de IA em produção, usado em todo o Brasil', en: 'AI agent in production, used across Brazil' }, yr: '05–09/2026', where: { pt: 'iFood · São Paulo', en: 'iFood · São Paulo' },
       title: { pt: 'Agente de IA nacional', en: 'Nationwide AI agent' },
       sub: { pt: 'Estágio de Engenharia de IA · 05–09/2026', en: 'AI Engineering internship · 05–09/2026' },
       text: { pt: 'Um agente de IA construído e colocado em produção, usado em todo o Brasil pelas operações do iFood. Aprendi o que uma demo precisa para virar produto.', en: 'An AI agent built and shipped to production, used across Brazil by iFood operations. I learned what a demo needs to become a product.' },
@@ -207,6 +210,7 @@ window.SITE = (function () {
     },
     {
       id: 'projetei', word: 'PROJETEI', num: '04',
+      role: { pt: 'Cofundador e presidente', en: 'Co-founder & President' }, result: { pt: '1.500 brinquedos entregues · 110 pessoas · Honra ao Mérito', en: '1,500 toys delivered · 110 people · Honor of Merit' }, yr: '2025–2026', where: { pt: 'Goiás', en: 'Goiás, Brazil' },
       title: { pt: 'Projetei · brinquedos em 3D', en: 'Projetei · 3D-printed toys' },
       sub: { pt: 'Cofundador e presidente · 110 pessoas', en: 'Co-founder & President · 110 people' },
       text: { pt: '1.500 brinquedos impressos em 3D de 2.000 inscrições, entregues a crianças em Goiás. Equipe de 110 pessoas, parceria com o poder público e Honra ao Mérito na Câmara Municipal.', en: '1,500 3D-printed toys from 2,000 applications, delivered to children in Goiás. A 110-person team, public-sector partnership and an Honor of Merit at the City Council.' },
@@ -215,6 +219,7 @@ window.SITE = (function () {
     },
     {
       id: 'debate', word: 'DEBATE', num: '05', globe: true,
+      role: { pt: 'Delegado · Team Brazil', en: 'Delegate · Team Brazil' }, result: { pt: 'Melhor delegado no HACIA · prêmios em vários MUNs', en: 'Best Delegate at HACIA · awards at several MUNs' }, where: { pt: 'Panamá · Harvard', en: 'Panama · Harvard' },
       title: { pt: 'Debate e simulações da ONU', en: 'Debate & Model UN' },
       sub: { pt: 'HACIA (Panamá) · Harvard · Team Brazil', en: 'HACIA (Panama) · Harvard · Team Brazil' },
       text: { pt: 'Melhor delegado no HACIA, no Panamá, integrante do Team Brazil de debate em Harvard e premiado em vários MUNs. Também organizo o Debate para Todos.', en: 'Best Delegate at HACIA in Panama, member of Team Brazil debate at Harvard and awarded at several MUNs. I also organize Debate for All.' },
@@ -223,6 +228,7 @@ window.SITE = (function () {
     },
     {
       id: 'speaking', word: 'PALCO', num: '06',
+      role: { pt: 'Co-apresentador da gala', en: 'Gala co-host' }, result: { pt: '300+ convidados · cerca de R$ 2 milhões arrecadados', en: '300+ guests · about R$ 2 million raised' }, where: { pt: 'Fundação Estudar', en: 'Fundação Estudar' },
       title: { pt: 'Public speaking', en: 'Public speaking' },
       sub: { pt: 'Gala do Prep · Fundação Estudar', en: 'Prep gala · Fundação Estudar' },
       text: { pt: 'Co-apresentador da gala de 15 anos do Prep para mais de 300 convidados, que ajudou a arrecadar cerca de R$ 2 milhões para a Fundação Estudar.', en: 'Co-host of the Prep 15th-anniversary gala for 300+ guests, which helped raise about R$ 2 million for Fundação Estudar.' },
@@ -231,6 +237,7 @@ window.SITE = (function () {
     },
     {
       id: 'hesites', word: 'HEsites', num: '07',
+      role: { pt: 'Fundador', en: 'Founder' }, result: { pt: 'Fábrica com 5 agentes: prospecção, site, venda e pós-venda', en: 'Factory with 5 agents: prospecting, site, sales and after-sales' }, where: { pt: 'Projeto próprio', en: 'Own venture' },
       title: { pt: 'HEsites · fábrica de sites com IA', en: 'HEsites · AI website factory' },
       sub: { pt: 'Produto próprio · n8n · multiagente', en: 'Own product · n8n · multi-agent' },
       text: { pt: 'Uma fábrica automatizada: prospecta pequenos negócios, gera sites sob medida com vídeo por IA, vende e acompanha o pós-venda. Seller, Coder, Reacher, Watchdog e Verifier trabalham juntos.', en: 'An automated factory: it prospects small businesses, generates custom sites with AI video, sells and handles after-sales. Seller, Coder, Reacher, Watchdog and Verifier work together.' },

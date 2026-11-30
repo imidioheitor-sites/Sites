@@ -3,7 +3,7 @@
 window.SITE = (function () {
   const T = {
     /* navegação */
-    'nav.hero': { pt: '01 · P&B', en: '01 · B&W' },
+    'nav.hero': { pt: '01 · Início', en: '01 · Home' },
     'nav.ach': { pt: '02 · Conquistas', en: '02 · Achievements' },
     'nav.proj': { pt: '03 · Projetos', en: '03 · Projects' },
     'nav.tech': { pt: '02 · Tech', en: '02 · Tech' },
@@ -18,7 +18,7 @@ window.SITE = (function () {
     'gate.en': { pt: 'English', en: 'English' },
     'gate.hint': { pt: 'Passe o mouse e clique · com som', en: 'Hover and click · sound on' },
     /* hero */
-    'hero.tag': { pt: 'Seção 01 · Planta técnica em preto e branco', en: 'Section 01 · Technical blueprint in black & white' },
+    'hero.tag': { pt: 'Seção 01 · Engenharia, física e IA', en: 'Section 01 · Engineering, physics & AI' },
     'hero.name1': { pt: 'HEITOR', en: 'HEITOR' },
     'hero.name2': { pt: 'IMÍDIO', en: 'IMÍDIO' },
     'hero.role': { pt: 'Engenheiro em formação · 19 anos · Goiânia → Notre Dame', en: 'Engineer in the making · age 19 · Goiânia → Notre Dame' },
@@ -40,7 +40,7 @@ window.SITE = (function () {
     'hero.s3.c': { pt: 'Próximo: ignição', en: 'Next: ignition' },
     'hero.s3.ap': { pt: 'Nove raios cósmicos detectados com uma câmara de nuvem de nitrogênio líquido.', en: 'Nine cosmic rays detected with a liquid-nitrogen cloud chamber.' },
     'hero.s3.bp': { pt: 'Um agente de IA usado no Brasil inteiro, criado durante o estágio no iFood.', en: 'An AI agent used across Brazil, built during the iFood internship.' },
-    'hero.s3.cp': { pt: 'Continue rolando: o preto e branco vai acender, elemento por elemento.', en: 'Keep scrolling: the black & white is about to ignite, element by element.' },
+    'hero.s3.cp': { pt: 'Continue rolando: cada projeto muda o site inteiro.', en: 'Keep scrolling: each project changes the whole site.' },
     'fig.1': { pt: 'FIG. 01 // Astronauta · tinta nanquim', en: 'FIG. 01 // Astronaut · India ink' },
     'fig.1b': { pt: 'Modelo 3D: NASA (via Google model-viewer) · arraste para girar', en: '3D model: NASA (via Google model-viewer) · drag to rotate' },
     /* contadores */

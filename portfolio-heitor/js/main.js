@@ -305,7 +305,7 @@ function layout() {
   // 04: projeto atual
   if (sec === 'tech') { const idx = clamp(Math.floor((y - techTop() + innerHeight * .1) / techStepPx() + .0001), 0, N - 1); if (idx !== techIdx) setProject(idx, true); }
   document.body.classList.toggle('past-hero', y > 40);
-  updateNav(); maybeRevert();
+  updateNav();
 }
 function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; layout(); }); }
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { layoutTech(techIdx); layout(); });
@@ -355,13 +355,15 @@ async function boot() {
 const start = async lang => {
   LANG = lang; try { localStorage.setItem('hi-lang', lang); } catch (e) {}
   await Sfx.unlock(); Sfx.play('select', { vol: .7 }); Sfx.play('whoosh', { vol: .4, delay: .15 });
-  applyLang(); await meshTransition(); layout();
+  applyLang(); { const k = Math.max(techIdx, 0); techIdx = -2; setProject(k, false); }
+  await meshTransition(); layout();
   if (window.__player) window.__player.start();
   if (window.__crew) window.__crew.begin();
+  ignite();
   heroNow = 0; layout();
 };
 if (FAST || qs.get('l')) {
-  $('#gate').remove(); document.body.classList.remove('locked'); document.body.classList.add('in'); heroNow = 0; boot().then(() => { layout(); if (window.__crew) window.__crew.begin(); });
+  $('#gate').remove(); document.body.classList.remove('locked'); document.body.classList.add('in'); heroNow = 0; boot().then(() => { layout(); if (window.__crew) window.__crew.begin(); ignite(); });
 } else {
   boot();
   $$('#gate .flag').forEach(f => f.addEventListener('click', () => start(f.dataset.lang)));

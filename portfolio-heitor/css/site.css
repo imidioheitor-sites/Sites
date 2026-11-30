@@ -615,3 +615,8 @@ body.locked .mplayer{opacity:0;pointer-events:none}
 .bk-ok{font-size:9px;color:#2f7a4c;white-space:nowrap}
 @media(max-width:900px){.bk-feat{grid-template-columns:1fr;padding:28px}.bk-shelf{grid-template-columns:repeat(2,1fr)}.bk-3d{height:320px}}
 @media(min-width:901px){.t-strip{top:15vh;height:max(180px,min(42vh,calc(85vh - 420px)))}}
+/* site colorido desde a entrada */
+body.color #hero img{filter:contrast(1.04)}
+body.color .portrait{filter:contrast(1.04) drop-shadow(0 30px 40px rgba(0,0,0,.28))!important}
+body.color .bw-bg{filter:blur(24px) brightness(1.15)!important}
+body.color .hero-video{filter:none}

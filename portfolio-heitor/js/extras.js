@@ -64,7 +64,7 @@ if (sp && CFG.spotify) sp.innerHTML = `<iframe title="Spotify" style="border:0;b
 /* ── Xadrez: você de brancas contra o Stockfish 17.1 (lite) de pretas, que abre com a Siciliana Najdorf ── */
 (function chessGame() {
   const host = $('#chessBoard'); if (!host) return;
-  const G = new Chess(), U = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' }, UW = { p: '♙', n: '♘', b: '♗', r: '♖', q: '♕', k: '♔' };
+  const G = new Chess(), U = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' }, UW = U;
   let sel = null, last = null, busy = false;
   const status = $('#chessStatus');
   const PT = () => document.documentElement.lang !== 'en' && !document.body.classList.contains('lang-en');
@@ -174,4 +174,25 @@ if (sp && CFG.spotify) sp.innerHTML = `<iframe title="Spotify" style="border:0;b
   st.addEventListener('pointerleave', () => { st.style.removeProperty('--ry'); st.style.removeProperty('--rx'); });
   new MutationObserver(render).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   render();
+})();
+
+/* ═════════ Contato: iPhone em 3D (espessura em camadas, gira com o mouse e flutua) ═════════ */
+(() => {
+  const ph = document.querySelector('#contact .iphone'); if (!ph) return;
+  const wrap = document.createElement('div'); wrap.className = 'ip3d'; ph.parentNode.insertBefore(wrap, ph); wrap.appendChild(ph);
+  for (let i = 1; i <= 14; i++) { const s = document.createElement('i'); s.className = 'ip-slice'; s.style.transform = `translateZ(${-i}px)`; if (i === 14) s.classList.add('back'); ph.appendChild(s); }
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tx = -22, ty = 8, rx = 8, ry = -22, t0 = performance.now(), on = false;
+  const sec = document.getElementById('contact');
+  sec.addEventListener('pointermove', e => { const r = wrap.getBoundingClientRect(); ty = Math.max(-35, Math.min(35, (e.clientX - (r.left + r.width / 2)) / 12)); tx = Math.max(-20, Math.min(20, -(e.clientY - (r.top + r.height / 2)) / 18)); });
+  sec.addEventListener('pointerleave', () => { tx = 8; ty = -22; });
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) loop(); }).observe(wrap);
+  function loop() {
+    if (!on) return;
+    const t = (performance.now() - t0) / 1000;
+    rx += (tx - rx) * .08; ry += (ty - ry) * .08;
+    const fl = RM ? 0 : Math.sin(t * 1.3) * 6;
+    ph.style.transform = `translateY(${fl}px) rotateX(${rx + (RM ? 0 : Math.sin(t * .9) * 2)}deg) rotateY(${ry + (RM ? 0 : Math.sin(t * .7) * 4)}deg)`;
+    requestAnimationFrame(loop);
+  }
 })();

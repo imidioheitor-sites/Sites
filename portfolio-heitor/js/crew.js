@@ -1,4 +1,4 @@
-/* Crew: cursores multiplayer que constroem o site conforme o visitante rola e depois continuam vagando pela tela.
+/* Crew: cursores multiplayer que constroem o site conforme o visitante rola e depois esperam num cantinho até a próxima parte aparecer.
    Cada bloco entra quando um cursor chega, arrasta a caixa de seleção e "solta" o elemento (revelado por clip-path).
    Rápido por desenho: vários cursores em paralelo, ~0,8 s por bloco, e um limite de segurança que revela o que ficar para trás. */
 (() => {
@@ -10,7 +10,7 @@
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const easeOut = t => 1 - Math.pow(1 - t, 3);
 
-  const ATOMIC = '[data-build],[data-lit],.me-card,.bk-card,.bk-feat,.t-top,.t-strip,.t-word,.t-pick,.t-copy,.t-spec,.t-foot,.chips,.seg,.mac-wrap,.ip-phone,.rg-cap,form,.stats,.foot';
+  const ATOMIC = '[data-build],.ct-phone,[data-lit],.me-card,.bk-card,.bk-feat,.t-top,.t-strip,.t-word,.t-pick,.t-copy,.t-spec,.t-foot,.chips,.seg,.mac-wrap,.ip-phone,.rg-cap,form,.stats,.foot';
   const LEAF = 'h1,h2,h3,h4,p,img,video,iframe,canvas,button,a,label,input,textarea,.kick,.title,.sub';
   const SECTIONS = '#nav,#hero,#tech,#rocketGap,#proj,#books,#me,#contact';
 
@@ -40,14 +40,14 @@
   }
 
   function makeCursor(i) {
-    const el = document.createElement('div'); el.className = 'cw';
+    const el = document.createElement('div'); el.className = 'crw';
     el.innerHTML = ARROW(TONES[i % TONES.length]) + `<span style="background:${TONES[i % TONES.length]}">${NAMES[i % NAMES.length]}</span>`;
     layer.appendChild(el);
     const side = i % 2 ? innerWidth + 30 : -30;
     return { el, x: side, y: rand(innerHeight * .2, innerHeight * .8), job: null, wander: null, i };
   }
 
-  function boxEl() { const b = document.createElement('div'); b.className = 'cw-box'; b.innerHTML = '<i></i><i></i><i></i><i></i><em></em>'; layer.appendChild(b); return b; }
+  function boxEl() { const b = document.createElement('div'); b.className = 'crw-box'; b.innerHTML = '<i></i><i></i><i></i><i></i><em></em>'; layer.appendChild(b); return b; }
 
   /* tarefa de construir: voar até o canto, arrastar a caixa, soltar */
   function buildJob(c, el) {
@@ -75,22 +75,6 @@
     };
   }
 
-  /* vagar: escolhe um ponto (de preferência sobre algo já construído), vai devagar e para um pouco */
-  function wanderJob(c) {
-    let tx, ty;
-    const vis = cands.filter(e => built.has(e)).map(e => e.getBoundingClientRect()).filter(r => r.bottom > 40 && r.top < innerHeight - 40 && r.width > 30);
-    if (vis.length && Math.random() < .65) { const r = vis[(Math.random() * vis.length) | 0]; tx = rand(r.left + 10, Math.min(r.right, innerWidth - 40)); ty = rand(Math.max(r.top, 70), Math.min(r.bottom, innerHeight - 40)); }
-    else { tx = rand(40, innerWidth - 80); ty = rand(80, innerHeight - 60); }
-    const fx = c.x, fy = c.y, dur = rand(1600, 3200), hold = rand(500, 2200), bend = rand(-60, 60);
-    let t = 0;
-    return dt => {
-      t += dt * 1000;
-      const k = ease(Math.min(1, t / dur)), dx = tx - fx, dy = ty - fy, d = Math.hypot(dx, dy) || 1, off = Math.sin(Math.PI * k) * bend;
-      c.x = fx + dx * k + (-dy / d) * off + Math.sin(t / 700 + c.i) * 2; c.y = fy + dy * k + (dx / d) * off + Math.cos(t / 800 + c.i) * 2;
-      return t > dur + hold;
-    };
-  }
-
   let cands = [], last = 0;
   function frame(now) {
     const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
@@ -99,13 +83,16 @@
     for (const c of cursors) {
       if (!c.job && queue.length) {
         const el = queue.shift();
-        if (!built.has(el)) { c.job = buildJob(c, el); c.wander = null; }
+        if (!built.has(el)) { c.job = buildJob(c, el); }
       }
       if (c.job) { if (c.job(dt)) c.job = null; }
-      else { if (!c.wander) c.wander = wanderJob(c); if (c.wander(dt)) c.wander = null; }
-      /* desvia do mouse do visitante */
-      const ddx = c.x - mx, ddy = c.y - my, dd = Math.hypot(ddx, ddy);
-      if (!c.job && dd < 90 && dd > 0) { c.x += ddx / dd * (90 - dd) * .15; c.y += ddy / dd * (90 - dd) * .15; }
+      else {
+        /* sem trabalho: espera no cantinho inferior esquerdo, em fila, balançando de leve */
+        const col = c.i % 6, row = (c.i / 6) | 0;
+        const px = 22 + col * 15 + row * 8 + Math.sin(now / 900 + c.i) * 1.5, py = innerHeight - 70 - row * 22 - col * 4 + Math.cos(now / 1100 + c.i) * 1.5;
+        const k = Math.min(1, dt * 3.2); c.x += (px - c.x) * k; c.y += (py - c.y) * k;
+      }
+      c.el.classList.toggle('park', !c.job);
       c.el.style.transform = `translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0)`;
     }
     /* segurança: nada fica escondido mais de 2,8 s depois de entrar na tela */
@@ -115,7 +102,7 @@
 
   function begin() {
     if (OFF || started) return; started = true;
-    layer = document.createElement('div'); layer.className = 'cw-layer'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer);
+    layer = document.createElement('div'); layer.className = 'crw-layer'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer);
     const n = innerWidth < 700 ? 6 : 12;
     for (let i = 0; i < n; i++) cursors.push(makeCursor(i));
     const io = new IntersectionObserver(es => es.forEach(e => {

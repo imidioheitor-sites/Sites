@@ -16,6 +16,7 @@ addEventListener('scroll', rocketLoop, { passive: true }); rocketLoop();
 
 /* ── Spotify: só aparece com o link da playlist (CFG.spotify) ── */
 const sp = $('#spotifyBox');
+if (!CFG.spotify) { const mc = $('#meMusic'); if (mc) mc.hidden = true; const g = $('.me-grid'); if (g) g.classList.add('two'); }
 if (sp && CFG.spotify) sp.innerHTML = `<iframe title="Spotify" style="border:0;border-radius:18px" src="${CFG.spotify}" width="100%" height="352" allow="encrypted-media; clipboard-write" loading="lazy"></iframe>`;
 
 /* ── Piano (Web Audio). Gravação dele: audio/piano.mp3 ── */
@@ -35,7 +36,7 @@ if (sp && CFG.spotify) sp.innerHTML = `<iframe title="Spotify" style="border:0;b
   $$('.pk', box).forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); press(b); }));
   addEventListener('keydown', e => { if (e.repeat || e.metaKey || e.ctrlKey || /input|textarea|select/i.test(e.target.tagName)) return; const i = keysMap.indexOf(e.key.toLowerCase()); const ks = $$('.pk', box); if (i >= 0 && ks[i]) press(ks[i]); });
   const rec = $('#pianoRec'), au = new Audio();
-  fetch('audio/piano.mp3', { method: 'HEAD' }).then(r => { if (r.ok && /audio/.test(r.headers.get('content-type') || '')) { au.src = 'audio/piano.mp3'; rec.hidden = false; } }).catch(() => {});
+  if (!CFG.pianoAudio) { rec.hidden = true; } else fetch('audio/piano.mp3', { method: 'HEAD' }).then(r => { if (r.ok && /audio/.test(r.headers.get('content-type') || '')) { au.src = 'audio/piano.mp3'; rec.hidden = false; } }).catch(() => {});
   rec.addEventListener('click', () => { if (au.paused) { au.play(); rec.classList.add('on'); } else { au.pause(); rec.classList.remove('on'); } });
   au.addEventListener('ended', () => rec.classList.remove('on'));
 })();

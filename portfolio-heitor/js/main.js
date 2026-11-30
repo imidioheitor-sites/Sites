@@ -264,7 +264,7 @@ const HERO_SIMPLE = true;   // hero só com o vídeo (pedido do Heitor); estági
 if (HERO_SIMPLE) hero.classList.add('simple');
 (async () => { // vídeo do hero: coloque em video/hero.mp4 (ele olhando o cursor e depois trabalhando). Sem arquivo, fica a foto.
   try {
-    const r = await fetch('video/hero.mp4', { method: 'HEAD' }); if (!r.ok || !/video/.test(r.headers.get('content-type') || '')) return;
+    if (!(window.SITE_EXTRAS || {}).heroVideo) return; const r = await fetch('video/hero.mp4', { method: 'HEAD' }); if (!r.ok || !/video/.test(r.headers.get('content-type') || '')) return;
     const v = $('#heroVideo'); v.src = 'video/hero.mp4'; v.hidden = false; hero.classList.add('has-video');
     v.play().catch(() => {}); v.addEventListener('error', () => { v.hidden = true; hero.classList.remove('has-video'); });
   } catch (e) {}
@@ -351,18 +351,21 @@ function grayscaleSwarm() {
 async function buildWithCursors(opts = {}) {
   const S = window.SwarmBuild; if (!S || RM) { document.body.classList.remove('building'); return; }
   document.body.classList.add('building', 'locked'); scrollTo(0, 0);
-  S.start({ sound: Sfx.on, speed: opts.speed || 1.6, agents: opts.agents || 14, tour: false });
+  S.start({ sound: Sfx.on, speed: opts.speed || 3.2, agents: opts.agents || 14, tour: false });
   grayscaleSwarm();
   { const hh = document.querySelector('[data-swarm-ignore]'); if (hh) hh.style.pointerEvents = 'none'; const sr0 = hh && hh.shadowRoot; if (sr0) { const st = document.createElement('style'); st.textContent = '.hud,.intro{display:none!important}.root,.root.on{pointer-events:none!important}'; sr0.appendChild(st); } }
   // fecha sozinho quando termina (botão "Go live" aparece)
   const host = document.querySelector('[data-swarm-ignore]'); const sr = host && host.shadowRoot;
-  let tries = 0;
+  let tries = 0; window.__skipBuild = false;
+  const skipBtn = document.createElement('button'); skipBtn.type = 'button'; skipBtn.className = 'skip-build mono'; skipBtn.textContent = LANG === 'pt' ? 'Pular (Esc)' : 'Skip (Esc)'; skipBtn.onclick = () => { window.__skipBuild = true; }; document.body.appendChild(skipBtn);
+  const onEsc = e => { if (e.key === 'Escape') window.__skipBuild = true; }; addEventListener('keydown', onEsc);
   await new Promise(res => {
     const iv = setInterval(() => {
       tries++; const live = sr && sr.querySelector('[data-a="live"]'); const gone = !document.querySelector('[data-swarm-ignore]');
-      if (gone || (live && !live.hidden) || tries > 180) { clearInterval(iv); if (live && !live.hidden) live.click(); res(); }
+      if (gone || (live && !live.hidden) || tries > 40 || window.__skipBuild) { clearInterval(iv); if (live && !live.hidden) live.click(); res(); }
     }, 400);
   });
+  skipBtn.remove(); removeEventListener('keydown', onEsc);
   await wait(500); S.stop(); await wait(600);
   document.documentElement.classList.remove('swarm-hide'); $$('[data-swarm-ignore]').forEach(e => e.remove()); // garante que nada fica na frente da página
   document.body.classList.remove('building', 'locked'); layout();
@@ -414,5 +417,5 @@ window.__hi = { ignite, setProject, ink, ink2, layout };
     linkedin: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M4.500 3A2 2 0 1 0 4.500 7 2 2 0 0 0 4.500 3ZM3 9h3v12H3Zm6 0h2.900v1.700c.5-.9 1.700-2 3.600-2 3.500 0 4 2.300 4 5.300V21h-3v-6c0-1.400 0-3.200-2-3.200s-2.300 1.500-2.300 3.100V21H9Z"/></svg>'
   };
   const items = [['instagram', 'Instagram', X.instagram, 'linear-gradient(45deg,#f9a03c,#e1306c,#6b3cff)'], ['whatsapp', 'WhatsApp', X.whatsapp, '#25d366'], ['mail', 'E-mail', 'mailto:himidio@nd.edu', '#3b82f6'], ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/heitor-imidio/', '#0a66c2']];
-  apps.innerHTML = items.map(([k, n, href, bg]) => `<${href ? `a href="${href}" ${href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}` : 'span aria-disabled="true"'} class="ip-app${href ? '' : ' off'}"><i style="background:${bg}">${ic[k]}</i><em>${n}</em></${href ? 'a' : 'span'}>`).join('');
+  apps.innerHTML = items.filter(it => it[2]).map(([k, n, href, bg]) => `<${href ? `a href="${href}" ${href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}` : 'span aria-disabled="true"'} class="ip-app${href ? '' : ' off'}"><i style="background:${bg}">${ic[k]}</i><em>${n}</em></${href ? 'a' : 'span'}>`).join('');
 })();

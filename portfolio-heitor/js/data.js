@@ -6,7 +6,7 @@ window.SITE = (function () {
     'nav.hero': { pt: '01 · P&B', en: '01 · B&W' },
     'nav.ach': { pt: '02 · Conquistas', en: '02 · Achievements' },
     'nav.proj': { pt: '03 · Projetos', en: '03 · Projects' },
-    'nav.tech': { pt: '04 · Tech', en: '04 · Tech' },
+    'nav.tech': { pt: '02 · Tech', en: '02 · Tech' },
     'nav.contact': { pt: '05 · Contato', en: '05 · Contact' },
     'nav.swarm': { pt: 'Construir com cursores', en: 'Cursor build' },
     'nav.sound': { pt: 'Som', en: 'Sound' },
@@ -83,7 +83,7 @@ window.SITE = (function () {
     'ink.s2': { pt: 'Cor', en: 'Color' },
     'ink.s3': { pt: 'Malha', en: 'Wire' },
     /* seção 4 */
-    'tech.kicker': { pt: 'Seção 04 · O site inteiro muda a cada projeto', en: 'Section 04 · The whole site changes with each project' },
+    'tech.kicker': { pt: 'Seção 02 · O site inteiro muda a cada projeto', en: 'Section 02 · The whole site changes with each project' },
     'tech.next': { pt: 'Próximo projeto', en: 'Next project' },
     'tech.see': { pt: 'Ver mais', en: 'See more' },
     'tech.hint': { pt: 'role para trocar de projeto', en: 'scroll to switch project' },

@@ -43,6 +43,7 @@ var RAMOS = [
 var RAMO_DE = { c08: 'eng', c09: 'eng', c10: 'eng', c11: 'eng', c14: 'eng', c19: 'eng', c07: 'hum', c13: 'hum', c15: 'hum', c16: 'hum', c17: 'hum',
   c06: 'pes', c25: 'pes', c28: 'pes', k01: 'pes', k02: 'pes', c26: 'neg', c27: 'neg', k03: 'neg', c01: 'ori', c02: 'ori', c03: 'ori', c04: 'ori', c05: 'ori', c12: 'ori', c29: 'ori',
   c18: 'ami', c20: 'ami', c21: 'ami', c22: 'ami', c23: 'ami', c24: 'ami', k04: 'hw', k05: 'hw' };
+function ramoDe(c) { return c.ramo || RAMO_DE[c.id] || 'ami'; }
 var CAMADAS = { 'Núcleo': { dias: 30, cor: '#D1A584' }, 'Ativos': { dias: 90, cor: '#8DBDB4' }, 'Distantes': { dias: 180, cor: '#8C8F94' } };
 var PESOS = { laco: 0.40, util: 0.35, acess: 0.25 };
 var CORTES = { nucleo: 68, ativos: 45 };
@@ -60,13 +61,15 @@ function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } 
 function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
 var DB = null;
-var EST = get('rede-estado') || { enviado: {}, add: {}, sit: {} };
+var EST = get('rede-estado') || {};
+EST.enviado = EST.enviado || {}; EST.add = EST.add || {}; EST.sit = EST.sit || {}; EST.novos = EST.novos || []; EST.ajuste = EST.ajuste || {};
 function salvar() { put('rede-estado', EST); }
 
 /* ===== cifra ===== */
 function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
 async function abrir(senha) {
-  var r = await fetch('data/contatos.enc.json', { cache: 'no-store' }); var j = await r.json();
+  var j = window.REDE_ENC;
+  if (!j) { var r = await fetch('data/contatos.enc.json', { cache: 'no-store' }); j = await r.json(); }
   var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
   var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(j.salt), iterations: j.it, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(j.iv) }, key, b64(j.ct));
@@ -75,6 +78,7 @@ async function abrir(senha) {
 
 /* ===== regras de negócio ===== */
 function enriquecer(c) {
+  var aj = EST.ajuste[c.id]; if (aj) { c.laco = aj.laco; c.util = aj.util; c.acess = aj.acess; }
   c.score = Math.round(PESOS.laco * c.laco + PESOS.util * c.util + PESOS.acess * c.acess);
   c.camada = c.score >= CORTES.nucleo ? 'Núcleo' : c.score >= CORTES.ativos ? 'Ativos' : 'Distantes';
   c.cad = CAMADAS[c.camada].dias;
@@ -85,7 +89,7 @@ function enriquecer(c) {
   return c;
 }
 function catalogo() {
-  var lista = DB.contatos.concat(DB.candidatos.filter(function (k) { return EST.add[k.id]; }));
+  var lista = DB.contatos.concat(DB.candidatos.filter(function (k) { return EST.add[k.id]; }), EST.novos);
   return lista.map(enriquecer);
 }
 function candidatos() { return DB.candidatos.filter(function (k) { return !EST.add[k.id]; }).map(enriquecer); }
@@ -251,7 +255,10 @@ function abrirContato(id) {
     '<h4>Como usar essa conexão</h4><div class="tags">' + c.ctx.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div><p class="nota">' + esc(pedido(c)) + '</p>' +
     '<h4>Rascunho da mensagem</h4><textarea id="c-msg" rows="6">' + esc(rascunho(c)) + '</textarea>' +
     '<div class="acoes"><button class="b" id="c-copiar">Copiar</button><button class="b suave" data-enviei="' + c.id + '">Já enviei</button><button class="b suave" data-ics="' + c.id + '|' + (c.falta > 0 ? c.prox : addDias(HOJE, 1)) + '|14:00">Gerar .ics</button><a class="b suave" href="mailto:' + esc(c.email) + '">Abrir e-mail</a></div>' +
-    '<p class="nota peq">Estimativa a partir do assunto e do volume dos e-mails. Ajuste laço, utilidade e acessibilidade quando quiser.</p>';
+    '<h4>Ajustar notas</h4><div class="ajuste">' + [['laco', 'Laço'], ['util', 'Utilidade'], ['acess', 'Acessibilidade']].map(function (k) {
+      return '<label><span>' + k[1] + ' <em>' + c[k[0]] + '</em></span><input type="range" min="0" max="100" value="' + c[k[0]] + '" data-aj="' + c.id + '|' + k[0] + '"></label>'; }).join('') + '</div>' +
+    '<p class="nota peq">Estimativa inicial a partir do e-mail. Mexa nas notas e o score, a camada e o prazo se recalculam.</p>' +
+    (EST.novos.some(function (x) { return x.id === c.id; }) ? '<button class="b suave" data-del="' + c.id + '">Remover do catálogo</button>' : '');
   $('#c-copiar').onclick = function () { copiar($('#c-msg').value, this); };
   el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); $('#veu').classList.add('on'); document.body.classList.add('trava');
 }
@@ -287,7 +294,7 @@ var hotel = null, hotelDados = null;
 function dadosHotel() {
   var L = catalogo();
   return RAMOS.map(function (r) {
-    var ps = L.filter(function (c) { return RAMO_DE[c.id] === r.id; }).sort(function (x, y) { return y.score - x.score; });
+    var ps = L.filter(function (c) { return ramoDe(c) === r.id; }).sort(function (x, y) { return y.score - x.score; });
     return { id: r.id, nome: r.nome, cor: r.cor, cena: r.cena, uso: r.uso, pessoas: ps.map(function (c) {
       return { id: c.id, nome: c.nome, ini: iniciais(c.nome), score: c.score, status: c.status, camada: c.camada, org: c.org,
         cor: CAMADAS[c.camada].cor, prazo: c.falta < 0 ? (-c.falta) + ' d de atraso' : c.falta === 0 ? 'hoje' : 'em ' + c.falta + ' d' };
@@ -325,6 +332,50 @@ function renderHotel(forcar) {
 }
 function tudo() { renderHotel(); renderKpis(); renderSalas(); renderCatalogo(); renderHoje(); renderPlano(); }
 
+/* ===== novos contatos, importar e backup ===== */
+function num(v, d) { v = parseInt(v, 10); return isNaN(v) ? d : Math.max(0, Math.min(100, v)); }
+function acharRamo(t) {
+  t = (t || '').toLowerCase().trim(); if (!t) return 'ami';
+  var r = RAMOS.filter(function (x) { return x.id === t || x.nome.toLowerCase().indexOf(t) >= 0; })[0]; return r ? r.id : 'ami';
+}
+function novoContato(o) {
+  return { id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), nome: o.nome, org: o.org || '', email: o.email || '', origem: o.origem || 'Outros',
+    papel: o.papel || '', ctx: o.ctx && o.ctx.length ? o.ctx : ['conversa rápida'], laco: num(o.laco, 50), util: num(o.util, 50), acess: num(o.acess, 50),
+    ultimo: /^\d{4}-\d{2}-\d{2}$/.test(o.ultimo || '') ? o.ultimo : HOJE, trocas: 2, ramo: o.ramo || 'ami', nota: o.nota || '' };
+}
+function ligarNovo() {
+  var ramoSel = $('#n-ramo'); RAMOS.forEach(function (r) { ramoSel.add(new Option(r.nome, r.id)); });
+  $('#n-ultimo').value = HOJE;
+  function abrirNovo() { $('#novo').classList.add('on'); $('#novo').setAttribute('aria-hidden', 'false'); $('#veu').classList.add('on'); document.body.classList.add('trava'); }
+  $('#btn-novo').onclick = abrirNovo;
+  $('#n-form').onsubmit = function (e) {
+    e.preventDefault(); var g = function (i) { return $('#n-' + i).value.trim(); };
+    if (!g('nome')) return;
+    EST.novos.push(novoContato({ nome: g('nome'), org: g('org'), email: g('email'), origem: g('origem'), ramo: $('#n-ramo').value, papel: g('papel'),
+      ctx: g('ctx').split(/[,;]/).map(function (x) { return x.trim(); }).filter(Boolean), laco: g('laco'), util: g('util'), acess: g('acess'), ultimo: g('ultimo') }));
+    salvar(); this.reset(); $('#n-ultimo').value = HOJE; fechar(); tudo(); $('#n-msg').textContent = '';
+  };
+  $('#n-importar').onclick = function () {
+    var linhas = $('#n-lote').value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean), n = 0;
+    linhas.forEach(function (l) {
+      var c = l.split(/\t|;/).map(function (x) { return x.trim(); });
+      if (!c[0] || /^nome$/i.test(c[0])) return;
+      EST.novos.push(novoContato({ nome: c[0], org: c[1], email: c[2], origem: c[3], ramo: acharRamo(c[4]), ctx: (c[5] || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean), laco: c[6], util: c[7], acess: c[8], ultimo: c[9] })); n++;
+    });
+    salvar(); $('#n-lote').value = ''; $('#n-msg').textContent = n + ' contatos importados.'; tudo();
+  };
+  $('#btn-backup').onclick = function () {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(EST, null, 1)], { type: 'application/json' }));
+    a.download = 'rede-backup-' + HOJE + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  };
+  $('#btn-restaurar').onclick = function () { $('#f-restaurar').click(); };
+  $('#f-restaurar').onchange = function () {
+    var f = this.files[0]; if (!f) return; var rd = new FileReader();
+    rd.onload = function () { try { var j = JSON.parse(rd.result); EST = j; EST.enviado = EST.enviado || {}; EST.add = EST.add || {}; EST.sit = EST.sit || {}; EST.novos = EST.novos || []; EST.ajuste = EST.ajuste || {}; salvar(); tudo(); alert('Backup restaurado.'); } catch (x) { alert('Arquivo inválido.'); } };
+    rd.readAsText(f);
+  };
+}
+
 /* ===== eventos ===== */
 function ligar() {
   $$('.aba').forEach(function (b) { b.onclick = function () { $$('.aba').forEach(function (x) { x.classList.toggle('on', x === b); }); $$('.tab').forEach(function (t) { t.classList.toggle('on', t.id === 'tab-' + b.dataset.tab); }); window.scrollTo(0, 0); if (b.dataset.tab === 'hotel') { if (!hotel || hotel._sujo) renderHotel(true); } }; });
@@ -333,15 +384,23 @@ function ligar() {
   $('#f-ord').onchange = function () { F.ord = this.value; renderCatalogo(); };
   $$('[data-fc]').forEach(function (b) { b.onclick = function () { var k = b.dataset.fc, v = b.dataset.v; F[k] = F[k] === v ? '' : v; $$('[data-fc="' + k + '"]').forEach(function (x) { x.classList.toggle('on', x.dataset.v === F[k]); }); renderCatalogo(); }; });
   document.addEventListener('click', function (e) { var q = e.target.closest('[data-quarto]'); if (q && hotel) hotel.focar(parseInt(q.dataset.quarto, 10)); });
+  document.addEventListener('change', function (e) {
+    var r = e.target.closest('[data-aj]'); if (!r) return; var p = r.dataset.aj.split('|'), id = p[0];
+    var c = catalogo().concat(candidatos()).filter(function (x) { return x.id === id; })[0]; if (!c) return;
+    var a = EST.ajuste[id] || { laco: c.laco, util: c.util, acess: c.acess }; a[p[1]] = parseInt(r.value, 10); EST.ajuste[id] = a; salvar(); tudo(); abrirContato(id);
+  });
+  document.addEventListener('input', function (e) { var r = e.target.closest('[data-aj]'); if (r) r.parentNode.querySelector('em').textContent = r.value; });
+  ligarNovo();
   $('#veu').onclick = fechar; $$('.x').forEach(function (b) { b.onclick = fechar; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
   $$('[data-gesto]').forEach(function (b) { b.onclick = function () { if (pv) pv.say(b.dataset.gesto, b.dataset.gesto === 'jump' ? 1 : 3.2); }; });
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-c],[data-copiar],[data-enviei],[data-ics],[data-add]'); if (!t) return;
+    var t = e.target.closest('[data-c],[data-copiar],[data-enviei],[data-ics],[data-add],[data-del]'); if (!t) return;
     if (t.dataset.c) { if (t.closest('#perfil')) { $('#perfil').classList.remove('on'); if (pv) pv.visible = false; } abrirContato(t.dataset.c); }
     else if (t.dataset.copiar) { var c = catalogo().filter(function (x) { return x.id === t.dataset.copiar; })[0]; copiar(rascunho(c), t); }
     else if (t.dataset.enviei) { EST.enviado[t.dataset.enviei] = HOJE; salvar(); tudo(); if (agenteAtual && $('#perfil').classList.contains('on')) abrirPerfil(agenteAtual); if ($('#contato').classList.contains('on')) abrirContato(t.dataset.enviei); }
     else if (t.dataset.ics) { var p = t.dataset.ics.split('|'), cc = catalogo().concat(candidatos()).filter(function (x) { return x.id === p[0]; })[0]; ics(cc, p[1], p[2]); t.textContent = 'Baixado'; }
+    else if (t.dataset.del) { EST.novos = EST.novos.filter(function (x) { return x.id !== t.dataset.del; }); salvar(); fechar(); tudo(); }
     else if (t.dataset.add) { EST.add[t.dataset.add] = 1; salvar(); tudo(); abrirPerfil('expansor'); }
   });
 }

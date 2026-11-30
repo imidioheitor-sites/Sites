@@ -58,6 +58,7 @@
         <button data-fc="status" data-v="atrasado">Atrasados</button><button data-fc="status" data-v="semana">Esta semana</button><button data-fc="status" data-v="ok">Em dia</button>
         <small id="f-cont"></small>
       </div>
+      <div class="acoes-cat"><button class="b" id="btn-novo" type="button">+ Novo contato</button><button class="b suave" id="btn-backup" type="button">Baixar backup</button><button class="b suave" id="btn-restaurar" type="button">Restaurar backup</button><input id="f-restaurar" type="file" accept="application/json" hidden></div>
       <div id="lista" class="lista"></div>
     </section>
 
@@ -120,6 +121,31 @@
     </div>
   </aside>
 
+  <aside id="novo" class="gaveta" aria-hidden="true" aria-label="Novo contato">
+    <button class="x" aria-label="Fechar">×</button>
+    <div class="g-corpo"><p class="mini">Catálogo</p><h2>Novo contato</h2>
+      <form id="n-form" class="n-form" autocomplete="off">
+        <label>Nome<input id="n-nome" required></label>
+        <label>Organização<input id="n-org"></label>
+        <label>E-mail<input id="n-email" type="email"></label>
+        <label>Origem<input id="n-origem" list="n-origens" placeholder="Professor, Colega, Estágio…"><datalist id="n-origens"><option>Professor</option><option>Colega</option><option>Pesquisa</option><option>Estágio 2027</option><option>Clube</option><option>Staff</option><option>LinkedIn</option><option>Evento</option><option>Família</option></datalist></label>
+        <label>Ramo (quarto no Hotel)<select id="n-ramo"></select></label>
+        <label>Papel<input id="n-papel" placeholder="O que essa pessoa faz"></label>
+        <label>Em que contexto é útil (separe por vírgula)<input id="n-ctx" placeholder="pesquisa, carta de recomendação"></label>
+        <label>Último contato<input id="n-ultimo" type="date"></label>
+        <label>Laço (0-100)<input id="n-laco" type="number" min="0" max="100" value="50"></label>
+        <label>Utilidade (0-100)<input id="n-util" type="number" min="0" max="100" value="50"></label>
+        <label>Acessibilidade (0-100)<input id="n-acess" type="number" min="0" max="100" value="50"></label>
+        <button class="b" type="submit">Adicionar ao catálogo</button>
+      </form>
+      <h4>Importar vários de uma vez</h4>
+      <p class="nota">Uma pessoa por linha, colunas separadas por ponto e vírgula (ou cole direto do Excel): nome; organização; e-mail; origem; ramo; contextos (vírgula); laço; utilidade; acessibilidade; último contato (AAAA-MM-DD). Só o nome é obrigatório.</p>
+      <textarea id="n-lote" rows="6" placeholder="Maria Souza; Google; maria@x.com; LinkedIn; negócios; produto, mentoria; 40; 80; 60; 2026-10-15"></textarea>
+      <button class="b suave" id="n-importar" type="button">Importar lista</button>
+      <p id="n-msg" class="nota" role="status"></p>
+    </div>
+  </aside>
+
   <aside id="contato" class="gaveta" aria-hidden="true" aria-label="Contato">
     <button class="x" aria-label="Fechar">×</button>
     <div class="g-corpo"><p class="mini" id="c-org"></p><h2 id="c-nome"></h2><div id="c-corpo"></div></div>
@@ -128,6 +154,7 @@
 
 <script src="js/three.min.js"></script>
 <script src="fx/glass-artifact.js"></script>
+<script src="data/contatos.enc.js"></script>
 <script src="js/bots.js"></script>
 <script src="js/hotel.js"></script>
 <script src="js/app.js"></script>

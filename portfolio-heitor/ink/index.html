@@ -35,8 +35,8 @@ body.scroll-mode{overflow-y:auto} body:not(.scroll-mode){overflow:hidden}
 .hud .label small{display:block;margin-top:.7em;font-size:.42em;font-weight:400;text-transform:none;color:var(--muted);transition:opacity .6s}
 .hud .label .caret{display:inline-block;width:.08em}
 .hud .formula{position:absolute;left:50%;top:86.4%;transform:translate(-50%,-50%);text-align:center;transition:opacity .45s ease}
-.hud .formula .katex{font-size:clamp(11px,1.12vw,22px);color:var(--ui)}
-.hud .formula small{display:block;margin-top:.35em;font-size:clamp(5px,.36vw,8px);color:var(--muted);white-space:nowrap}
+.hud .formula .katex{font-size:clamp(15px,1.6vw,30px);color:var(--ui)}
+.hud .formula small{display:block;margin-top:.35em;font-size:clamp(9px,.6vw,12px);color:var(--muted);white-space:nowrap}
 .hud .crumb{position:absolute;left:3.1%;bottom:3.1%;font-size:clamp(7px,.6vw,12px);font-weight:500;text-transform:uppercase;letter-spacing:.02em}
 .hud .crumb span{margin:0 .45em;color:var(--ui)}
 .hud .brand{position:absolute;right:2.2%;bottom:2.6%;display:flex;gap:1.4vw;align-items:flex-end}
@@ -64,6 +64,13 @@ body.scroll-mode{overflow-y:auto} body:not(.scroll-mode){overflow:hidden}
 #drop{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 85%,transparent);border:2px dashed var(--ui);font:500 13px var(--font);letter-spacing:.1em;text-transform:uppercase}
 #drop.on{display:flex}
 #status{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;font:500 10px var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.hud .formula.anch{left:0;top:0;transform:none;text-align:left;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--bg) 82%,transparent);transition:opacity .45s ease;will-change:transform}
+.hud .formula.anch .katex{font-size:clamp(20px,2.3vw,40px)}
+.hud .formula.anch small{font-size:clamp(10px,.8vw,14px);white-space:normal;max-width:24em;margin-top:.55em;line-height:1.35}
+#lead{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible;transition:opacity .45s ease}
+#lead line{stroke:var(--ui);stroke-width:1.2;stroke-dasharray:4 4}
+#lead circle.pt{fill:var(--ui)} #lead circle.ring{fill:none;stroke:var(--ui);stroke-width:1.2}
+@media (max-width:600px){ .hud .formula.anch .katex{font-size:20px} .hud .formula.anch small{font-size:10px;max-width:15em} }
 @media (max-width:600px){ .hud .title{font-size:11px} .hud .label{font-size:11px;top:62%} .hud .formula .katex{font-size:13px} .hud .crumb{font-size:8px} }
 </style>
 </head>
@@ -95,6 +102,7 @@ body.scroll-mode{overflow-y:auto} body:not(.scroll-mode){overflow:hidden}
   <div class="crumb" id="crumb"></div>
   <div class="brand"><div class="flag" id="flag"></div><div class="logo" id="logo"></div></div>
 </div>
+<svg id="lead" aria-hidden="true" style="opacity:0"><line id="leadLine"/><circle class="ring" id="leadRing" r="9"/><circle class="pt" id="leadPt" r="3"/></svg>
 <div id="status"></div>
 <button id="panelBtn" aria-controls="panel">⚙ Modelo</button>
 <div id="panel" role="dialog" aria-label="Configurar modelo">
@@ -160,12 +168,12 @@ const DEMOS = {
     title:'MODEL ROCKET', titleSub:'Designed and built by Heitor Imídio · A–C class motor · 18 mm motor mount · Ø 24.8 mm',
     crumb:['HEITOR IMÍDIO','FROM EXPERIMENT TO ROCKET'], logo:['HI','ND'], flag:['#009c3b','#ffdf00','#002776'],
     sections:[
-      {title:'MODEL ROCKET', sub:'Built by Heitor Imídio · five parts, four fins.', az:30, el:12, dist:1.1, style:'field', formula:'\\Delta v = v_e \\ln\\frac{m_0}{m_f}', fsub:'Tsiolkovsky: velocity change from exhaust speed and mass ratio.', drift:6},
-      {title:'NOSE CONE', sub:'Ogive profile · 4.0 in', focus:'Cone', az:-40, el:18, dist:1.3, style:'ink', formula:'D = \\tfrac{1}{2}\\rho V^2 C_D A', fsub:'Drag depends on air density, speed, drag coefficient and frontal area.', drift:4},
-      {title:'EXPLODED VIEW', sub:'Cone · plug · body · motor mount', az:20, el:8, dist:1.25, explode:0.55, style:'wire', formula:'F = \\dot m\\, v_e + (p_e - p_0)A_e', fsub:'Thrust: momentum flux plus pressure term at the nozzle exit.', drift:3},
-      {title:'FINS', sub:'Swept trapezoid · ×4', focus:'Fin1', az:-70, el:-12, dist:2.2, off:[0,0.2,0], style:'ink', formula:'\\frac{x_{CP}-x_{CG}}{d} \\geq 1', fsub:'Static margin: centre of pressure at least one calibre behind the CG.', drift:-5},
-      {title:'MOTOR MOUNT', sub:'Standard 18 mm A/B/C motor', focus:'Base', az:150, el:-28, dist:2.0, style:'ink', formula:'I = \\int F\\,dt', fsub:'Total impulse defines the motor class.', drift:5},
-      {title:'NEXT STOP: PROJECTS', sub:'Scroll to land', az:35, el:-8, dist:1.05, style:'ink', formula:'\\Delta v = v_e \\ln\\frac{m_0}{m_f}', fsub:'Tsiolkovsky: velocity change from exhaust speed and mass ratio.', drift:5}
+      {title:'MODEL ROCKET', sub:'Built by Heitor Imídio · five parts, four fins.', az:30, el:12, dist:1.1, style:'field', formula:'\\Delta v = v_e \\ln\\frac{m_0}{m_f}', fsub:'Tsiolkovsky: velocity change from exhaust speed and mass ratio.', anchor:'Body', drift:6},
+      {title:'NOSE CONE', sub:'Ogive profile · 4.0 in', focus:'Cone', az:-40, el:18, dist:1.3, style:'ink', formula:'D = \\tfrac{1}{2}\\rho V^2 C_D A', fsub:'Drag depends on air density, speed, drag coefficient and frontal area.', anchor:'Cone', aty:0.75, drift:4},
+      {title:'EXPLODED VIEW', sub:'Cone · plug · body · motor mount', az:20, el:8, dist:1.25, explode:0.55, style:'wire', formula:'F = \\dot m\\, v_e + (p_e - p_0)A_e', fsub:'Thrust: momentum flux plus pressure term at the nozzle exit.', anchor:'Body', aty:0.08, drift:3},
+      {title:'FINS', sub:'Swept trapezoid · ×4', focus:'Fin1', az:-70, el:-12, dist:2.2, off:[0,0.2,0], style:'ink', formula:'\\frac{x_{CP}-x_{CG}}{d} \\geq 1', fsub:'Static margin: centre of pressure at least one calibre behind the CG.', anchor:'Fin1|Fin2|Fin3|Fin4', drift:-5},
+      {title:'MOTOR MOUNT', sub:'Standard 18 mm A/B/C motor', focus:'Base', az:150, el:-28, dist:2.0, style:'ink', formula:'I = \\int F\\,dt', fsub:'Total impulse defines the motor class.', anchor:'Base', drift:5},
+      {title:'NEXT STOP: PROJECTS', sub:'Scroll to land', az:35, el:-8, dist:1.05, style:'ink', formula:'\\Delta v = v_e \\ln\\frac{m_0}{m_f}', fsub:'Tsiolkovsky: velocity change from exhaust speed and mass ratio.', anchor:'Body', drift:5}
     ]}
 };
 /* Seções genéricas para qualquer modelo novo (sem configuração) */
@@ -469,6 +477,33 @@ function resize(){
 }
 addEventListener('resize',resize);
 
+
+/* equação presa à peça: projeta o ponto da peça na tela e leva a fórmula + linha-guia junto */
+const anc={ v:new THREE.Vector3(), b:new THREE.Box3(), x:-1, y:-1, on:false, side:1 };
+function anchorFormula(){
+  const s=SECTIONS[curLabel], box=$('formula'), lead=$('lead');
+  let o = null;
+  if(s && s.anchor && model){
+    const names=s.anchor.split('|');
+    if(names.length===1) o=model.getObjectByName(names[0]);
+    else { let best=-1; names.forEach(n=>{ const q=model.getObjectByName(n); if(!q) return; anc.b.setFromObject(q); anc.b.getCenter(anc.v).project(camera); const d=Math.abs(anc.v.x)+Math.max(0,-anc.v.z)*0; if(d>best){ best=d; o=q; } }); }
+  }
+  if(!o){ if(anc.on){ anc.on=false; box.classList.remove('anch'); box.style.transform=''; lead.style.opacity=0; } return; }
+  anc.b.setFromObject(o); const ty=s.aty??0.5;
+  anc.v.set((anc.b.min.x+anc.b.max.x)/2, anc.b.min.y+(anc.b.max.y-anc.b.min.y)*ty, (anc.b.min.z+anc.b.max.z)/2).project(camera);
+  const W=innerWidth, H=innerHeight, px=(anc.v.x*.5+.5)*W, py=(-anc.v.y*.5+.5)*H;
+  if(!anc.on){ anc.on=true; box.classList.add('anch'); anc.x=px; anc.y=py; }
+  anc.x+=(px-anc.x)*.25; anc.y+=(py-anc.y)*.25;
+  const bw=box.offsetWidth, bh=box.offsetHeight, gap=Math.max(70,W*.09);
+  if(anc.x<W*.42) anc.side=1; else if(anc.x>W*.58) anc.side=-1;
+  let bx = anc.side>0 ? anc.x+gap : anc.x-gap-bw, by = anc.y-gap*.6-bh;
+  bx=Math.max(12,Math.min(W-bw-12,bx)); by=Math.max(H*.1,Math.min(H-bh-12,by));
+  box.style.transform=`translate(${bx.toFixed(1)}px,${by.toFixed(1)}px)`;
+  const lx = anc.side>0 ? bx : bx+bw, ly = by+bh*.45;
+  const L=$('leadLine'); L.setAttribute('x1',lx); L.setAttribute('y1',ly); L.setAttribute('x2',anc.x); L.setAttribute('y2',anc.y);
+  ['leadRing','leadPt'].forEach(id=>{ $(id).setAttribute('cx',anc.x); $(id).setAttribute('cy',anc.y); });
+  lead.style.opacity=box.style.opacity===''?1:box.style.opacity;
+}
 function frame(){
   const dt=Math.min(clock.getDelta(),0.1); U.uTime.value+=dt; autoT+=dt;
   if(mixer) mixer.update(dt);
@@ -505,6 +540,7 @@ function frame(){
   renderer.autoClear=true; renderer.render(scene,camera);
   // passe 3: contornos
   renderer.autoClear=false; renderer.render(inkScene,orthoCam); renderer.autoClear=true;
+  anchorFormula();
   requestAnimationFrame(frame);
 }
 let colorTick=0; function readColorsLazy(){ if(colorTick--<=0){ colorTick=30; readColors(); edgeMat.color.copy(U.uInk.value); wireMat.color.copy(U.uInk.value); } }

@@ -659,3 +659,11 @@ body.color .hero-video{filter:none}
 .ct-phone .ip-hello b{font-size:22px}.ct-phone .ip-number{font-size:14px}
 .ct-phone .ip-apps .ip-app i{width:62px;height:62px}
 @media (max-width:1000px){.ct-grid{grid-template-columns:1fr}.ct-card.ct-phone{min-height:0;padding:20px 0 40px}.ct-phone .iphone{width:min(290px,72vw)}}
+/* Liquid glass do kit (js/liquid.js): brilho diagonal + aro de luz do GlassSurface */
+.lg{isolation:isolate}
+.lg>.lg-sheen,.lg>.lg-rim{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0}
+.lg>.lg-sheen{background:linear-gradient(135deg,rgba(255,255,255,.30) 0%,transparent 42%,transparent 64%,rgba(255,255,255,.12) 100%)}
+.lg>.lg-rim{padding:1.5px;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.08) 45%,rgba(255,255,255,.05) 60%,rgba(255,255,255,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.lg>:not(.lg-sheen):not(.lg-rim){position:relative;z-index:1}
+.lg.lg-svg{box-shadow:0 0 2px 1px rgba(255,255,255,.35) inset,0 0 10px 4px rgba(255,255,255,.15) inset,0 4px 16px rgba(17,17,26,.08),0 16px 56px rgba(17,17,26,.10)}
+@media (prefers-reduced-transparency:reduce){.lg>.lg-sheen{display:none}}

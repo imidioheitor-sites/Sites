@@ -396,6 +396,6 @@ window.__hi = { ignite, setProject, ink, ink2, layout };
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
     linkedin: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M4.500 3A2 2 0 1 0 4.500 7 2 2 0 0 0 4.500 3ZM3 9h3v12H3Zm6 0h2.900v1.700c.5-.9 1.700-2 3.600-2 3.500 0 4 2.300 4 5.300V21h-3v-6c0-1.400 0-3.200-2-3.200s-2.300 1.500-2.300 3.100V21H9Z"/></svg>'
   };
-  const items = [['instagram', 'Instagram', X.instagram, 'linear-gradient(45deg,#f9a03c,#e1306c,#6b3cff)'], ['whatsapp', 'WhatsApp', X.whatsapp, '#25d366'], ['phone', LANG === 'pt' ? 'Ligar' : 'Call', X.phone, '#34c759'], ['mail', 'E-mail', 'mailto:himidio@nd.edu', '#3b82f6'], ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/heitor-imidio/', '#0a66c2']];
+  const items = [['instagram', 'Instagram', X.instagram, 'linear-gradient(45deg,#f9a03c,#e1306c,#6b3cff)'], ['whatsapp', 'WhatsApp', X.whatsapp, '#25d366'], ['phone', '<span class="pt">Ligar</span><span class="en">Call</span>', X.phone, '#34c759'], ['mail', 'E-mail', 'mailto:himidio@nd.edu', '#3b82f6'], ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/heitorimidio/', '#0a66c2']];
   apps.innerHTML = items.filter(it => it[2]).map(([k, n, href, bg]) => `<${href ? `a href="${href}" ${href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}` : 'span aria-disabled="true"'} class="ip-app${href ? '' : ' off'}"><i style="background:${bg}">${ic[k]}</i><em>${n}</em></${href ? 'a' : 'span'}>`).join('');
 })();

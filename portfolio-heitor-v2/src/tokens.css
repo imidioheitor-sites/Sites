@@ -1,0 +1,450 @@
+/* Paleta Grafite & Cobre v2 — gerada de palette.json.
+   Base: capa 'Model Context Protocol Servers in Practice' (R01). Extensões: referências R02–R26 (pasta referencias/). */
+:root {
+
+  /* Grafite (base, ~88%) */
+  --graphite-950: #0A0A0C; /* capa: Fundo mais profundo, sombra da lombada */
+  --graphite-900: #1E1E21; /* capa: Sombra projetada dos painéis / rodapé escuro */
+  --graphite-850: #242428; /* capa: Base inferior da capa, faixas escuras */
+  --graphite-800: #2D2D31; /* capa: FUNDO PRINCIPAL da capa */
+  --graphite-750: #333339; /* capa: Superfície de painel/card */
+  --graphite-700: #3A3B42; /* capa: Painel iluminado / hover de card */
+  --graphite-600: #46474D; /* capa: Borda/aresta superior dos painéis */
+  --graphite-500: #5E5E62; /* capa: Texto desativado / linhas finas */
+  --graphite-400: #8C8F94; /* capa: Linha do vidro, ícones, texto terciário */
+  --graphite-300: #B9B9BC; /* capa: Texto suave sobre grafite */
+  --graphite-200: #DCDCDF; /* derivada: Texto de apoio claro */
+  --graphite-100: #EDEDEF; /* derivada: Superfície clara (modo claro) */
+  --graphite-50: #FDFDFD; /* capa: BRANCO DO TÍTULO */
+
+  /* Cobre (acento da marca, ~3%) */
+  --copper-900: #3B281C; /* derivada: Cobre queimado, fundo de badge escuro */
+  --copper-800: #5A3D2B; /* derivada: Cobre profundo, sombra de botão */
+  --copper-700: #7E573E; /* derivada: Cobre escuro, pressed */
+  --copper-600: #94684C; /* capa: Fio de cobre fino da capa */
+  --copper-500: #A47556; /* capa: COBRE PRINCIPAL das barrinhas (mediana de 6141 px) */
+  --copper-400: #B98B6B; /* capa: Cobre claro, hover */
+  --copper-300: #D1A584; /* derivada: Cobre polido, texto em destaque sobre grafite */
+  --copper-200: #E6C7AE; /* derivada: Reflexo metálico */
+  --copper-100: #F4E4D7; /* derivada: Tinta de cobre para fundo claro */
+
+  /* Pátina (sucesso) */
+  --patina-700: #2F5551; /* derivada: Pátina escura */
+  --patina-500: #4F857D; /* derivada: Verdete do cobre oxidado (sucesso) */
+  --patina-300: #8DBDB4; /* derivada: Pátina clara, texto sobre grafite */
+
+  /* Aço (informação) */
+  --steel-700: #3E4C5C; /* derivada: Aço azulado escuro */
+  --steel-500: #6E8399; /* derivada: Aço/titânio frio (informação) */
+  --steel-300: #A9BACB; /* derivada: Aço claro, texto sobre grafite */
+
+  /* Latão (aviso) */
+  --brass-700: #6E5A2E; /* derivada: Latão escuro */
+  --brass-500: #B8975A; /* derivada: Latão envelhecido (aviso) */
+  --brass-300: #DCC48F; /* derivada: Latão claro */
+
+  /* Óxido (erro) */
+  --oxide-700: #6B2E27; /* derivada: Óxido escuro */
+  --oxide-500: #B5564A; /* derivada: Óxido de ferro (erro) */
+  --oxide-300: #E09A8F; /* derivada: Óxido claro, texto de erro */
+
+  /* Laranja sinal */
+  --orange-900: #4A1A0C; /* derivada: Laranja queimado, fundo de badge */
+  --orange-800: #994C29; /* R16: Ferrugem (óculos da hero 'Zenrixa') */
+  --orange-700: #C2410C; /* derivada: Laranja escuro, pressed */
+  --orange-600: #E54C00; /* R23: Laranja editorial do toca-discos TP-7 */
+  --orange-500: #FA5630; /* R08: LARANJA SINAL: bloco do '01 Anniversary', 'AIR', 'lab.' (média R05/R08/R20/R26) */
+  --orange-400: #F66802; /* R11: Laranja cádmio do fundo '/prompt' e casaco 'SONNY' */
+  --orange-300: #F7833D; /* R02: Laranja do botão 'Polished Chips' do styleguide */
+  --orange-200: #FBB98A; /* derivada: Pêssego claro */
+  --orange-100: #FEEDE2; /* derivada: Tinta laranja para fundo claro */
+
+  /* Petróleo / turquesa */
+  --teal-900: #062B2A; /* derivada: Petróleo profundo */
+  --teal-800: #03494B; /* R11: Sombra do suéter petróleo */
+  --teal-700: #057C73; /* R11: PETRÓLEO do suéter '/prompt' */
+  --teal-600: #2D8D83; /* R11: Petróleo médio (luz no suéter) */
+  --teal-500: #05AEA8; /* R17: TURQUESA do portfólio 'Hello! / VAPOS' */
+  --teal-300: #6FE0DA; /* derivada: Turquesa clara */
+  --teal-200: #90FEFE; /* R17: Brilho neon turquesa (realces) */
+  --teal-100: #DDF7F5; /* derivada: Tinta turquesa para fundo claro */
+
+  /* Esmeralda / menta */
+  --green-900: #0E3A20; /* derivada: Verde floresta profundo */
+  --green-800: #1C6135; /* R18: Folha verde escura (cena 'Vision Pro') */
+  --green-700: #107D62; /* R18: ESMERALDA do card 3D 'Vision Pro' */
+  --green-500: #6FBF98; /* derivada: Menta média */
+  --green-300: #B4E0C9; /* R15: MENTA 'Primary' do Product UI Styleguide */
+  --green-100: #E6F4EC; /* derivada: Tinta menta para fundo claro */
+
+  /* Âmbar / amarelo */
+  --amber-800: #8A5A2B; /* derivada: Âmbar escuro */
+  --amber-700: #C37E47; /* R22: Caramelo do 'FINISHED' editorial */
+  --amber-600: #E99B4E; /* R18: Damasco do card 'Premium button' */
+  --amber-500: #EBAE4A; /* R18: ÂMBAR do card dourado 'Vision Pro' */
+  --amber-400: #F8CA76; /* R02: Amarelo quente do slider do styleguide */
+  --amber-300: #F8DE82; /* R02: Amarelo manteiga */
+  --amber-100: #FBF1D6; /* derivada: Tinta âmbar para fundo claro */
+
+  /* Vermelho */
+  --red-900: #4A0207; /* derivada: Vinho profundo */
+  --red-800: #610F11; /* R20: Bordô do casaco 'AIR' */
+  --red-700: #81030D; /* R04: VERMELHO do casaco 'LUNA VEXX' (sombra) */
+  --red-600: #AA3D3C; /* R21: Vermelho tijolo do 'ANY.' editorial */
+  --red-500: #D23D2D; /* R04: Vermelho vivo do casaco 'LUNA VEXX' */
+  --red-300: #F6A587; /* R04: Salmão (luz no vermelho) */
+  --red-100: #FCE3D9; /* derivada: Tinta vermelha para fundo claro */
+
+  /* Terracota / rosé / carmim */
+  --rose-900: #432725; /* R03: Marrom-rosado profundo do pôster Adobe */
+  --rose-700: #733A34; /* R03: Terracota escuro do pôster Adobe */
+  --rose-600: #8C473E; /* R03: TERRACOTA do fundo do pôster Adobe */
+  --rose-500: #AC0744; /* R21: Carmim-magenta do 'ANY.' */
+  --rose-400: #B08F86; /* R03: Rosé acinzentado */
+  --rose-300: #DE8E8A; /* R15: Rosa 'pastel' do styleguide */
+  --rose-200: #D5AFA7; /* R03: Nude rosado */
+
+  /* Azul-marinho */
+  --navy-950: #060A15; /* R13: Azul-noite quase preto */
+  --navy-900: #0B1324; /* R13: Fundo azul-marinho escuro 'Creativity' */
+  --navy-800: #11213A; /* R13: AZUL-MARINHO do fundo 'Creativity' */
+  --navy-700: #154254; /* R20: Azul-petróleo do 'AIR' */
+  --navy-600: #264571; /* R13: Marinho iluminado */
+  --navy-500: #3F5F8E; /* derivada: Marinho médio */
+  --navy-300: #8EA3C4; /* derivada: Marinho claro, texto sobre marinho */
+  --navy-100: #E3E8F1; /* derivada: Tinta marinho para fundo claro */
+
+  /* Azul elétrico */
+  --blue-700: #1A319F; /* R10: Cobalto do liquid glass */
+  --blue-600: #1363CD; /* R09: AZUL ELÉTRICO do toggle 'Vertical 2:3' */
+  --blue-500: #4A91E0; /* R09: Azul médio do slider */
+  --blue-400: #58C0F5; /* R06: Azul-céu do cursor 'blur out' */
+  --blue-300: #9FB8D7; /* R07: Azul neumórfico (ícones 'NEU-MORPHISM') */
+  --blue-100: #E2ECF8; /* derivada: Tinta azul para fundo claro */
+
+  /* Violeta / lavanda */
+  --iris-700: #4B3BB0; /* derivada: Violeta profundo */
+  --iris-500: #7B64EA; /* R25: VIOLETA do 'Liquid Glass Kit' */
+  --iris-300: #98AAEF; /* R25: Lavanda do 'Liquid Glass Kit' */
+  --iris-100: #ECEBFD; /* derivada: Tinta lavanda */
+
+  /* Neon do liquid glass (só gradientes e brilhos) */
+  --neon-magenta: #A93A73; /* R10: Borda neon magenta do liquid glass */
+  --neon-orchid: #B668AC; /* R10: Orquídea do botão 'Secondary' */
+  --neon-cyan: #47BEE1; /* R10: Ciano do botão 'Icon button' */
+  --neon-aqua: #57C0BD; /* R25: Água do botão 'Secondary' verde */
+  --neon-sky: #78BBD3; /* R25: Céu do 'Liquid Glass Kit' */
+  --neon-lime: #69AD75; /* R10: Verde do botão 'Select' */
+  --neon-gold: #D0B356; /* R10: Dourado do liquid glass */
+  --neon-peach: #F3905F; /* R10: Pêssego do liquid glass */
+
+  /* Névoa (neutro claro frio) */
+  --mist-50: #FCFCFC; /* R26: Branco frio do 'lab.' */
+  --mist-100: #F4F5F6; /* R02: Superfície do styleguide */
+  --mist-200: #E5E6EB; /* R07: FUNDO NEUMÓRFICO */
+  --mist-300: #D0D4DB; /* R07: Sombra neumórfica */
+  --mist-400: #B6B6BA; /* R19: Cinza claro 'Mindly' */
+  --mist-500: #89898C; /* R16: Cinza médio 'Zenrixa' */
+  --mist-700: #5F6C77; /* R07: Texto neumórfico azulado */
+
+  /* Papel (neutro claro quente) */
+  --paper-50: #FFF3E3; /* R21: Creme do 'ANY.' editorial */
+  --paper-100: #EFECE6; /* R15: Papel claro do styleguide */
+  --paper-200: #E8E3DD; /* R15: PAPEL do Product UI Styleguide */
+  --paper-300: #DDD8CE; /* R15: Papel sombreado */
+  --paper-400: #C3B3A2; /* R18: Areia da cena 'Vision Pro' */
+  --paper-500: #AAA89E; /* R15: Cinza quente */
+  --paper-700: #7E746C; /* R15: Marrom-cinza do texto do styleguide */
+
+  /* Pedra (neutro escuro) */
+  --stone-950: #070606; /* R16: Preto do 'Zenrixa' */
+  --stone-900: #151515; /* R06: Preto do retrato 'blur out' */
+  --stone-800: #1D1E1E; /* R12: Pedra escura 'iceland' */
+  --stone-700: #3E413F; /* R12: Rocha 'iceland' */
+  --stone-600: #4A4E4A; /* R12: Musgo acinzentado 'iceland' */
+  --stone-500: #676D6B; /* R12: Pedra média */
+  --stone-300: #A5AEA8; /* R12: Névoa sobre pedra */
+
+  /* semânticas (tema escuro = padrão, fiel à capa) */
+  --color-bg: var(--graphite-800);
+  --color-bg-deep: var(--graphite-950);
+  --color-bg-sunken: var(--graphite-850);
+  --color-surface: var(--graphite-750);
+  --color-surface-raised: var(--graphite-700);
+  --color-border: var(--graphite-600);
+  --color-border-subtle: var(--graphite-750);
+  --color-line-glass: var(--graphite-400);
+  --color-text: var(--graphite-50);
+  --color-text-muted: var(--graphite-300);
+  --color-text-subtle: var(--graphite-400);
+  --color-text-disabled: var(--graphite-500);
+  --color-accent: var(--copper-500);
+  --color-accent-hover: var(--copper-400);
+  --color-accent-active: var(--copper-700);
+  --color-accent-text: var(--copper-300);
+  --color-on-accent: var(--graphite-950);
+  --color-accent-tint: var(--copper-900);
+  --color-success: var(--patina-500);
+  --color-success-text: var(--patina-300);
+  --color-info: var(--steel-500);
+  --color-info-text: var(--steel-300);
+  --color-warning: var(--brass-500);
+  --color-warning-text: var(--brass-300);
+  --color-danger: var(--oxide-500);
+  --color-danger-text: var(--oxide-300);
+  --color-focus-ring: var(--copper-300);
+  --color-shadow: var(--graphite-900);
+  --gradient-bg: linear-gradient(180deg,#2D2D31 0%,#2A2A2E 55%,#222124 100%);
+  --gradient-copper-metal: linear-gradient(135deg,#7E573E 0%,#B98B6B 45%,#E6C7AE 55%,#A47556 100%);
+  --gradient-glass: linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+  --gradient-neon-glass: linear-gradient(120deg,#A93A73 0%,#7B64EA 30%,#47BEE1 55%,#69AD75 78%,#D0B356 100%);
+  --gradient-sunset: linear-gradient(135deg,#E54C00 0%,#FA5630 40%,#EBAE4A 100%);
+  --gradient-teal-orange: linear-gradient(135deg,#057C73 0%,#057C73 50%,#F66802 50%,#F66802 100%);
+  --shadow-panel: 0 1px 0 rgba(255,255,255,.06) inset, 0 18px 40px -12px rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.35);
+  --shadow-floating: 0 30px 60px -20px rgba(0,0,0,.75);
+  --shadow-glass-edge: 0 0 0 1px rgba(140,143,148,.55) inset;
+  --shadow-neu: 8px 8px 18px #C3C8D0, -8px -8px 18px #FFFFFF;
+  --shadow-neu-inset: inset 5px 5px 10px #C3C8D0, inset -5px -5px 10px #FFFFFF;
+  color-scheme: dark;
+}
+
+/* tema claro opcional: <html data-theme="light"> */
+:root[data-theme="light"] {
+  --color-bg: var(--graphite-100);
+  --color-bg-deep: var(--graphite-200);
+  --color-bg-sunken: var(--graphite-200);
+  --color-surface: var(--graphite-50);
+  --color-surface-raised: var(--graphite-50);
+  --color-border: var(--graphite-300);
+  --color-border-subtle: var(--graphite-200);
+  --color-line-glass: var(--graphite-400);
+  --color-text: var(--graphite-900);
+  --color-text-muted: var(--graphite-600);
+  --color-text-subtle: var(--graphite-500);
+  --color-text-disabled: var(--graphite-400);
+  --color-accent: var(--copper-700);
+  --color-accent-hover: var(--copper-800);
+  --color-accent-active: var(--copper-900);
+  --color-accent-text: var(--copper-700);
+  --color-on-accent: var(--graphite-50);
+  --color-accent-tint: var(--copper-100);
+  --color-success: var(--patina-700);
+  --color-success-text: var(--patina-700);
+  --color-info: var(--steel-700);
+  --color-info-text: var(--steel-700);
+  --color-warning: var(--brass-700);
+  --color-warning-text: var(--brass-700);
+  --color-danger: var(--oxide-700);
+  --color-danger-text: var(--oxide-700);
+  --color-focus-ring: var(--copper-700);
+  --color-shadow: var(--graphite-300);
+  --gradient-bg: linear-gradient(180deg,#F4F4F5,#EDEDEF);
+  --shadow-panel: 0 1px 0 rgba(255,255,255,.7) inset, 0 12px 30px -14px rgba(30,30,33,.25);
+  color-scheme: light;
+}
+
+/* clima "sinal": Grafite + laranja sinal (R08, R20, R23, R26) — <html data-mood="sinal"> */
+:root[data-mood="sinal"], [data-mood="sinal"] {
+  --color-bg: var(--graphite-800);
+  --color-bg-deep: var(--graphite-950);
+  --color-bg-sunken: var(--graphite-850);
+  --color-surface: var(--graphite-750);
+  --color-surface-raised: var(--graphite-700);
+  --color-border: var(--graphite-600);
+  --color-border-subtle: var(--graphite-750);
+  --color-line-glass: var(--graphite-400);
+  --color-text: var(--graphite-50);
+  --color-text-muted: var(--graphite-300);
+  --color-text-subtle: var(--graphite-400);
+  --color-text-disabled: var(--graphite-500);
+  --color-accent: var(--orange-500);
+  --color-accent-hover: var(--orange-400);
+  --color-accent-active: var(--orange-700);
+  --color-accent-text: var(--orange-300);
+  --color-on-accent: var(--graphite-950);
+  --color-accent-tint: var(--orange-900);
+  --color-success: var(--patina-500);
+  --color-success-text: var(--patina-300);
+  --color-info: var(--steel-500);
+  --color-info-text: var(--steel-300);
+  --color-warning: var(--brass-500);
+  --color-warning-text: var(--brass-300);
+  --color-danger: var(--oxide-500);
+  --color-danger-text: var(--oxide-300);
+  --color-focus-ring: var(--orange-300);
+  --color-shadow: var(--graphite-900);
+  --gradient-bg: linear-gradient(180deg,#2D2D31 0%,#2A2A2E 55%,#222124 100%);
+  color-scheme: dark;
+}
+
+/* clima "petroleo": Preto-petróleo + turquesa (R17, R11) — <html data-mood="petroleo"> */
+:root[data-mood="petroleo"], [data-mood="petroleo"] {
+  --color-bg: var(--stone-900);
+  --color-bg-deep: var(--stone-950);
+  --color-bg-sunken: var(--teal-900);
+  --color-surface: var(--stone-800);
+  --color-surface-raised: var(--stone-700);
+  --color-border: var(--stone-600);
+  --color-border-subtle: var(--graphite-750);
+  --color-line-glass: var(--graphite-400);
+  --color-text: var(--graphite-50);
+  --color-text-muted: var(--graphite-300);
+  --color-text-subtle: var(--graphite-400);
+  --color-text-disabled: var(--graphite-500);
+  --color-accent: var(--teal-500);
+  --color-accent-hover: var(--teal-300);
+  --color-accent-active: var(--teal-700);
+  --color-accent-text: var(--teal-300);
+  --color-on-accent: var(--stone-950);
+  --color-accent-tint: var(--teal-900);
+  --color-success: var(--patina-500);
+  --color-success-text: var(--patina-300);
+  --color-info: var(--steel-500);
+  --color-info-text: var(--steel-300);
+  --color-warning: var(--brass-500);
+  --color-warning-text: var(--brass-300);
+  --color-danger: var(--oxide-500);
+  --color-danger-text: var(--oxide-300);
+  --color-focus-ring: var(--teal-200);
+  --color-shadow: var(--graphite-900);
+  --gradient-bg: linear-gradient(180deg,#181A19,#101312);
+  color-scheme: dark;
+}
+
+/* clima "noturno": Azul-marinho + cobre (R13, R20) — <html data-mood="noturno"> */
+:root[data-mood="noturno"], [data-mood="noturno"] {
+  --color-bg: var(--navy-900);
+  --color-bg-deep: var(--navy-950);
+  --color-bg-sunken: var(--navy-950);
+  --color-surface: var(--navy-800);
+  --color-surface-raised: var(--navy-700);
+  --color-border: var(--navy-600);
+  --color-border-subtle: var(--graphite-750);
+  --color-line-glass: var(--navy-300);
+  --color-text: var(--graphite-50);
+  --color-text-muted: var(--navy-300);
+  --color-text-subtle: var(--navy-300);
+  --color-text-disabled: var(--navy-500);
+  --color-accent: var(--copper-500);
+  --color-accent-hover: var(--copper-400);
+  --color-accent-active: var(--copper-700);
+  --color-accent-text: var(--copper-300);
+  --color-on-accent: var(--graphite-950);
+  --color-accent-tint: var(--copper-900);
+  --color-success: var(--patina-500);
+  --color-success-text: var(--patina-300);
+  --color-info: var(--steel-500);
+  --color-info-text: var(--steel-300);
+  --color-warning: var(--brass-500);
+  --color-warning-text: var(--brass-300);
+  --color-danger: var(--oxide-500);
+  --color-danger-text: var(--oxide-300);
+  --color-focus-ring: var(--copper-300);
+  --color-shadow: var(--graphite-900);
+  --gradient-bg: linear-gradient(180deg,#11213A,#0B1324);
+  color-scheme: dark;
+}
+
+/* clima "vidro": Liquid glass: noite + violeta e neon (R10, R25) — <html data-mood="vidro"> */
+:root[data-mood="vidro"], [data-mood="vidro"] {
+  --color-bg: var(--navy-950);
+  --color-bg-deep: var(--stone-950);
+  --color-bg-sunken: var(--navy-900);
+  --color-surface: var(--navy-900);
+  --color-surface-raised: var(--navy-800);
+  --color-border: var(--navy-600);
+  --color-border-subtle: var(--graphite-750);
+  --color-line-glass: var(--graphite-400);
+  --color-text: var(--graphite-50);
+  --color-text-muted: var(--graphite-300);
+  --color-text-subtle: var(--graphite-400);
+  --color-text-disabled: var(--graphite-500);
+  --color-accent: var(--iris-500);
+  --color-accent-hover: var(--iris-300);
+  --color-accent-active: var(--iris-700);
+  --color-accent-text: var(--iris-300);
+  --color-on-accent: var(--graphite-50);
+  --color-accent-tint: var(--navy-800);
+  --color-success: var(--patina-500);
+  --color-success-text: var(--patina-300);
+  --color-info: var(--steel-500);
+  --color-info-text: var(--steel-300);
+  --color-warning: var(--brass-500);
+  --color-warning-text: var(--brass-300);
+  --color-danger: var(--oxide-500);
+  --color-danger-text: var(--oxide-300);
+  --color-focus-ring: var(--neon-cyan);
+  --color-shadow: var(--graphite-900);
+  --gradient-bg: radial-gradient(120% 80% at 80% 0%,#1D2B36 0%,#060A15 60%);
+  color-scheme: dark;
+}
+
+/* clima "nevoa": Neumorfismo claro + azul elétrico (R07, R09, R16) — <html data-mood="nevoa"> */
+:root[data-mood="nevoa"], [data-mood="nevoa"] {
+  --color-bg: var(--mist-200);
+  --color-bg-deep: var(--mist-300);
+  --color-bg-sunken: var(--mist-300);
+  --color-surface: var(--mist-100);
+  --color-surface-raised: var(--mist-50);
+  --color-border: var(--mist-300);
+  --color-border-subtle: var(--mist-200);
+  --color-line-glass: var(--mist-400);
+  --color-text: var(--stone-900);
+  --color-text-muted: var(--mist-700);
+  --color-text-subtle: var(--mist-700);
+  --color-text-disabled: var(--mist-400);
+  --color-accent: var(--blue-600);
+  --color-accent-hover: var(--blue-700);
+  --color-accent-active: var(--blue-700);
+  --color-accent-text: var(--blue-600);
+  --color-on-accent: var(--mist-50);
+  --color-accent-tint: var(--blue-100);
+  --color-success: var(--patina-700);
+  --color-success-text: var(--patina-700);
+  --color-info: var(--steel-700);
+  --color-info-text: var(--steel-700);
+  --color-warning: var(--brass-700);
+  --color-warning-text: var(--brass-700);
+  --color-danger: var(--oxide-700);
+  --color-danger-text: var(--oxide-700);
+  --color-focus-ring: var(--blue-500);
+  --color-shadow: var(--mist-300);
+  --gradient-bg: linear-gradient(180deg,#E9EAEE,#E1E3E8);
+  color-scheme: light;
+  --shadow-panel: var(--shadow-neu);
+}
+
+/* clima "papel": Editorial claro: papel + preto + laranja (R15, R22, R23, R18) — <html data-mood="papel"> */
+:root[data-mood="papel"], [data-mood="papel"] {
+  --color-bg: var(--paper-100);
+  --color-bg-deep: var(--paper-200);
+  --color-bg-sunken: var(--paper-200);
+  --color-surface: var(--paper-50);
+  --color-surface-raised: var(--mist-50);
+  --color-border: var(--paper-300);
+  --color-border-subtle: var(--paper-200);
+  --color-line-glass: var(--paper-400);
+  --color-text: var(--stone-950);
+  --color-text-muted: var(--stone-700);
+  --color-text-subtle: var(--paper-700);
+  --color-text-disabled: var(--paper-500);
+  --color-accent: var(--orange-600);
+  --color-accent-hover: var(--orange-700);
+  --color-accent-active: var(--orange-800);
+  --color-accent-text: var(--orange-800);
+  --color-on-accent: var(--stone-950);
+  --color-accent-tint: var(--orange-100);
+  --color-success: var(--green-700);
+  --color-success-text: var(--green-800);
+  --color-info: var(--steel-700);
+  --color-info-text: var(--steel-700);
+  --color-warning: var(--brass-700);
+  --color-warning-text: var(--brass-700);
+  --color-danger: var(--oxide-700);
+  --color-danger-text: var(--oxide-700);
+  --color-focus-ring: var(--orange-600);
+  --color-shadow: var(--paper-300);
+  --gradient-bg: linear-gradient(180deg,#F1EEE8,#E8E3DD);
+  color-scheme: light;
+  --shadow-panel: 0 1px 0 rgba(255,255,255,.7) inset, 0 12px 30px -14px rgba(60,50,40,.25);
+}

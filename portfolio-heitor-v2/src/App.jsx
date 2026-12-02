@@ -293,7 +293,7 @@ function Lab() {
       <div className="v2-ink glass" data-heitor="ink-model-viewer">
         <iframe title="Ink model viewer" src={`${BASE}ink/index.html?demo=${m}&hud=0`} loading="lazy" />
       </div>
-      <div className="v2-chips"><button className={m === 'rocket' ? 'on' : ''} onClick={() => setM('rocket')}>{tr(T['ink.m3'], l)}</button><button className={m === 'astronaut' ? 'on' : ''} onClick={() => setM('astronaut')}>{tr(T['ink.m1'], l)}</button></div>
+      <div className="v2-chips"><button className={m === 'rocket' ? 'on' : ''} onClick={() => setM('rocket')}>{tr(T['ink.m3'], l)}</button></div>
       <div className="v2-muon glass">
         <img src={IMG('muon-still.jpg')} alt="" className="duo" />
         <div>

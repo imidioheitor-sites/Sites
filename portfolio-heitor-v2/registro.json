@@ -1,0 +1,57 @@
+{
+ "slug": "portfolio-heitor-v2",
+ "inicio": "2026-12-02T01:27:39-03:00",
+ "pesquisa": {
+  "arquivo": "01-dossie.md",
+  "motor": "dados conferidos da v1"
+ },
+ "conteudo": {
+  "arquivo": "02-conteudo-aprovado.md",
+  "aprovado_por": "mesmo agente (sem Revisor separado)"
+ },
+ "design": {
+  "arquivo": "03-design.md",
+  "estilo": "duoglass",
+  "imagens_referencia": [
+   "referencias/kit-ia-heitor/02-dezessete-modelos-de-site/telas/duoglass.jpg"
+  ],
+  "template": "referencias/kit-ia-heitor/02-dezessete-modelos-de-site/site/src/models/DuoGlass.jsx",
+  "mockups": [
+   "revisoes/prints/d-inicio.png",
+   "revisoes/prints/m-inicio.png"
+  ]
+ },
+ "efeitos_reactbits": [
+  "GlassSurface",
+  "SplitText",
+  "DecryptedText",
+  "ScrollVelocity",
+  "Magnet",
+  "CountUp",
+  "GlareHover",
+  "ScrollReveal",
+  "ShinyText",
+  "ClickSpark"
+ ],
+ "efeitos_heitor": [
+  "ink-model-viewer",
+  "tilted-card",
+  "liquid-glass"
+ ],
+ "abas": [
+  "Início",
+  "Conquistas",
+  "Projetos",
+  "Laboratório",
+  "Eu",
+  "Contato"
+ ],
+ "hero": "5 cenas de fotos reais controladas pela rolagem com Lenis (frames Wan pendentes)",
+ "funcionalidade_especial": "Monte a conversa (e-mail pré-preenchido)",
+ "bloqueios": [
+  "design sem carimbo anterior ao código",
+  "Revisor separado não rodou",
+  "hero sem frames Wan (aguardando lote aprovado)",
+  "Vercel bloqueada: só prévia privada"
+ ]
+}

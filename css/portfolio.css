@@ -107,3 +107,27 @@
 @keyframes crwPulse{50%{opacity:.25}}
 @media(max-width:700px){.crw-dock{left:12px;bottom:12px;height:26px}}
 .me-grid[data-n="1"]{grid-template-columns:minmax(0,640px);justify-content:center}
+
+/* mesa de fotos (polaroides arrastáveis, modelo do site do Colin) */
+.pdesk{--pw:200px;position:relative;margin-top:24px;height:900px;border-radius:28px;border:1px dashed rgba(0,0,0,.16);background:radial-gradient(circle at 50% 30%,#f6f3ec,#e3ded3 78%);overflow:hidden}
+.pola{position:absolute;left:0;top:0;width:var(--pw);margin:0;background:#fcfbf7;padding:9px 9px 12px;border-radius:3px;box-shadow:0 14px 30px rgba(40,30,20,.2);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.pola.drag{cursor:grabbing;transition:box-shadow .2s;box-shadow:0 34px 60px rgba(40,30,20,.32)}
+.pola.on{box-shadow:0 0 0 2px #e85a1e,0 18px 36px rgba(40,30,20,.24)}
+.pola img{display:block;width:100%;aspect-ratio:1;object-fit:cover;pointer-events:none;border-radius:1px}
+.pola figcaption{display:grid;gap:2px;padding:9px 2px 0}
+.pola figcaption .mono{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#b8400f}
+.pola figcaption b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:17px;line-height:1.1;color:#1d1a17}
+.pdesk-hint{position:absolute;right:18px;bottom:14px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.45;pointer-events:none}
+.pdesk-cap{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 10px;max-width:780px;margin:18px auto 0;text-align:center;font-size:15px;line-height:1.5;min-height:3.2em}
+.pdesk-cap .mono{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#b8400f;background:rgba(232,90,30,.12);padding:3px 9px;border-radius:999px}
+.pdesk-cap b{font-weight:600}
+.pdesk-cap span:last-child{flex-basis:100%;opacity:.78}
+@media(max-width:560px){.pola figcaption b{font-size:14px}.pola{padding:6px 6px 9px}}
+@media(pointer:coarse){.pola{touch-action:pan-y}}
+/* um só estilo de cursor no site: os cursores que montam as seções usam o mesmo visual do enxame (cores, etiqueta e caixa azul) */
+.crw svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.crw span{left:14px;top:18px;padding:3px 8px;font:600 11px var(--sans);opacity:1}
+.crw-box{border-color:#0d99ff;background:rgba(13,153,255,.08)}
+.crw-box i{width:7px;height:7px;border-color:#0d99ff}
+.crw-box em{background:#0d99ff}
+.crw-tap{border-color:#0d99ff}

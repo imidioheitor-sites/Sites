@@ -148,7 +148,49 @@ const GT = [
   { pt: 'Dentro do CERN', en: 'Inside CERN' }, { pt: 'Medalha no IYPT', en: 'Medal at the IYPT' }, { pt: 'Harvard Model UN', en: 'Harvard Model UN' }, { pt: 'Xadrez gigante', en: 'Giant chess' },
   { pt: 'Plenária do HACIA', en: 'HACIA plenary' }, { pt: 'Prêmio de Model UN', en: 'Model UN award' }, { pt: 'Data center do CERN', en: 'CERN data centre' }, { pt: 'Time do Colégio Arena', en: 'Colégio Arena team' }, { pt: 'Rede da Fundação Estudar', en: 'Fundação Estudar network' }, { pt: 'Conversa no evento', en: 'Conversation at the event' }, { pt: 'Ouvindo em sala', en: 'Listening in class' }];
 const gl = o => typeof o === 'string' ? o : o[LANG === 'pt' ? 'pt' : 'en'];
-$('#gallery').innerHTML = GAL.map(([im, , alt, tag, ctx, pos], i) => `<figure class="gtile"><img src="img/${im}.jpg" alt="${alt}" loading="lazy" style="object-position:${pos}"><figcaption><span class="mono">${gl(tag)}</span><b>${GT[i][LANG === 'pt' ? 'pt' : 'en']}</b><small>${gl(ctx)}</small></figcaption></figure>`).join('');
+/* Mesa de fotos (mesmo modelo do site do Colin): polaroides espalhadas que dá para arrastar; tocar numa mostra a história embaixo */
+(() => {
+  const desk = $('#gallery'), cap = $('#pdeskCap'); if (!desk) return;
+  const pt = LANG === 'pt', tt = i => GT[i][pt ? 'pt' : 'en'];
+  desk.innerHTML = GAL.map(([im, , alt, tag, , pos], i) => `<figure class="pola" data-i="${i}"><img src="img/${im}.jpg" alt="${alt}" loading="lazy" draggable="false" style="object-position:${pos}"><figcaption><span class="mono">${gl(tag)}</span><b>${tt(i)}</b></figcaption></figure>`).join('') +
+    `<div class="pdesk-hint mono">${pt ? 'arraste as fotos · toque para ler a história' : 'drag the prints · tap to read the story'}</div>`;
+  const P = [...desk.querySelectorAll('.pola')]; let zTop = 10, lastW = 0;
+  function show(i) {
+    P.forEach(p => p.classList.toggle('on', +p.dataset.i === i));
+    cap.innerHTML = `<span class="mono">${gl(GAL[i][3])}</span><b>${tt(i)}</b><span>${gl(GAL[i][4])}</span>`;
+  }
+  const place = el => { el.style.transform = `translate(${el._x}px,${el._y}px) rotate(${el._r}deg)`; };
+  function scatter() {
+    const W = desk.clientWidth; if (!W || W === lastW) return; lastW = W;
+    const cols = W < 560 ? 2 : W < 900 ? 3 : W < 1150 ? 4 : 5;
+    const pw = Math.min(230, Math.max(132, W / cols * .78)), rows = Math.ceil(P.length / cols), rowH = pw * 1.05;
+    desk.style.setProperty('--pw', pw + 'px'); desk.style.height = Math.round(rowH * rows + pw * .55) + 'px';
+    P.forEach((el, i) => {
+      const c = i % cols, r = (i / cols) | 0, slot = W / cols;
+      el._x = Math.max(4, Math.min(W - pw - 4, (c + .5) * slot - pw / 2 + (Math.random() - .5) * slot * .25));
+      el._y = 18 + r * rowH + (Math.random() - .5) * 26; el._r = (Math.random() - .5) * 14; place(el);
+    });
+  }
+  scatter(); addEventListener('resize', () => { clearTimeout(scatter.t); scatter.t = setTimeout(scatter, 200); });
+  new ResizeObserver(() => scatter()).observe(desk);
+  P.forEach(el => {
+    let id = null, sx, sy, ox, oy, moved = 0;
+    el.addEventListener('pointerdown', e => {
+      id = e.pointerId; el.setPointerCapture(id); sx = e.clientX; sy = e.clientY; ox = el._x; oy = el._y; moved = 0;
+      el.style.zIndex = ++zTop; el.classList.add('drag'); try { Sfx.play('select', { vol: .2 }); } catch (err) {}
+    });
+    el.addEventListener('pointermove', e => {
+      if (id !== e.pointerId) return;
+      moved = Math.max(moved, Math.hypot(e.clientX - sx, e.clientY - sy));
+      el._x = ox + e.clientX - sx; el._y = oy + e.clientY - sy;
+      const tilt = Math.max(-12, Math.min(12, (e.movementX || 0) * .8));
+      el.style.transform = `translate(${el._x}px,${el._y}px) rotate(${el._r + tilt}deg) scale(1.05)`;
+    });
+    const up = () => { if (id === null) return; id = null; el.classList.remove('drag'); place(el); show(+el.dataset.i); try { Sfx.play('pop', { vol: .15 }); } catch (err) {} };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+  show(0);
+})();
 
 /* ═════════ Muon ═════════ */
 let muon = null;

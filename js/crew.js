@@ -26,9 +26,10 @@
     return out;
   }
 
-  const NAMES = ['Ada', 'Linus', 'Grace', 'Alan', 'Hedy', 'Ken', 'Joan', 'Tim', 'Radia', 'Margaret'];
-  const TONES = ['#111111', '#2b2b2b', '#444444', '#5d5d5d', '#1c1c1c', '#383838', '#505050', '#262626', '#3d3d3d', '#141414'];
-  const ARROW = c => `<svg width="20" height="20" viewBox="0 0 26 26" fill="none"><path d="M1.5 1.2L1.5 17.6L5.9 13.6L8.6 19.6L11.4 18.3L8.7 12.4L14.4 12.0Z" fill="${c}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  const NAMES = ['Ada', 'Linus', 'Grace', 'Alan', 'Margaret', 'Ken', 'Hedy', 'Tim', 'Joan', 'Radia'];
+  /* mesma paleta dos cursores do enxame (seção de tecnologia) e do site do Colin: um único estilo de cursor no site todo */
+  const TONES = ['#F24E1E', '#A259FF', '#1ABCFE', '#0ACF83', '#FFC700', '#E8467C', '#0D99FF', '#FF8A00', '#14AE5C', '#9747FF'];
+  const ARROW = c => `<svg width="22" height="22" viewBox="0 0 26 26" fill="none"><path d="M1.5 1.2L1.5 17.6L5.9 13.6L8.6 19.6L11.4 18.3L8.7 12.4L14.4 12.0Z" fill="${c}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 
   let layer, cursors = [], queue = [], built = new WeakSet(), pending = new Map(), mx = -999, my = -999, started = false;
 
@@ -70,7 +71,7 @@
   function buildJob(c, el) {
     const r0 = el.getBoundingClientRect();
     const fx = c.x, fy = c.y, bend = rand(-80, 80);
-    const fly = Math.min(420, 160 + Math.hypot(r0.left - fx, r0.top - fy) * .3), drag = 260;
+    const fly = Math.min(300, 120 + Math.hypot(r0.left - fx, r0.top - fy) * .22), drag = 180;
     let t = 0, box = null;
     return dt => {
       t += dt * 1000;
@@ -141,9 +142,9 @@
     }
     updDock(now);
     /* segurança: nada fica escondido mais de 2,8 s depois de entrar na tela */
-    pending.forEach((t0, el) => { if (now - t0 > 1200) reveal(el, 220); });
+    pending.forEach((t0, el) => { if (now - t0 > 700) reveal(el, 200); });
     /* varredura: qualquer bloco escondido que já está na tela (ou acima) por mais de 1,5 s aparece */
-    if (now - (sweepT || 0) > 400) { sweepT = now; cands.forEach(el => { if (built.has(el) || !el.classList.contains('cb-wait')) return; const r = el.getBoundingClientRect(); const vis = r.height > 0 && r.top < innerHeight * .92 && r.bottom > 0; if (r.bottom <= 0) { reveal(el, 0); return; } if (vis) { const t0 = seen.get(el) || now; seen.set(el, t0); if (now - t0 > 1500) reveal(el, 220); } else seen.delete(el); }); }
+    if (now - (sweepT || 0) > 400) { sweepT = now; cands.forEach(el => { if (built.has(el) || !el.classList.contains('cb-wait')) return; const r = el.getBoundingClientRect(); const vis = r.height > 0 && r.top < innerHeight * .92 && r.bottom > 0; if (r.bottom <= 0) { reveal(el, 0); return; } if (vis) { const t0 = seen.get(el) || now; seen.set(el, t0); if (now - t0 > 900) reveal(el, 200); } else seen.delete(el); }); }
     requestAnimationFrame(frame);
   }
   let sweepT = 0; const seen = new Map();

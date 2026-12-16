@@ -6,7 +6,7 @@
 (() => {
   const SEL = [
     '.ct-card:not(.ct-phone)', '.glassbtn', '.mplayer', '.hero-card', '.hero-foot', '.glass', '.rg-cap',
-    '#techStage .t-panel', '#proj .muon', '#proj .inkpanel', '.macpanel', '.s3item', '.p-guest', '#nav'
+    '#techStage .t-panel', '#proj .muon', '.macpanel', '.s3item', '.p-guest'
   ].join(',');
   const NS = 'http://www.w3.org/2000/svg';
   const RT = matchMedia('(prefers-reduced-transparency: reduce)').matches;

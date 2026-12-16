@@ -1,5 +1,6 @@
 /* Seções novas: foguete (transição), "eu como pessoa" (xadrez, piano, Spotify, frases) e contato com iPhone */
 import { Chess } from '../vendor/chess/chess.js';
+import { createBoard3D } from './chess3d.js';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -104,23 +105,22 @@ if (sp && CFG.spotify) sp.innerHTML = `<iframe title="Spotify" style="border:0;b
     });
   }
   const over = () => { if (!G.isGameOver()) return false; status.textContent = G.isCheckmate() ? (G.turn() === 'w' ? (PT() ? 'Xeque-mate. O Heitor venceu.' : 'Checkmate. Heitor wins.') : (PT() ? 'Xeque-mate. Você venceu!' : 'Checkmate. You win!')) : (PT() ? 'Empate.' : 'Draw.'); return true; };
+  let b3 = null; try { b3 = createBoard3D(host, { onSquare: sq => onSq(sq) }); } catch (err) { console.warn('chess3d', err); }
+  function kingSq() { for (const row of G.board()) for (const c of row) if (c && c.type === 'k' && c.color === G.turn()) return c.square; return null; }
   function draw() {
     const legal = sel ? G.moves({ square: sel, verbose: true }).map(m => m.to) : [];
-    host.innerHTML = G.board().map((row, r) => row.map((c, f) => {
-      const sq = 'abcdefgh'[f] + (8 - r), dark = (r + f) % 2;
-      return `<button class="sq ${dark ? 'd' : 'l'}${sel === sq ? ' sel' : ''}${legal.includes(sq) ? ' mv' : ''}${last && (last.from === sq || last.to === sq) ? ' lm' : ''}" data-sq="${sq}" aria-label="${sq}">${c ? `<span class="${c.color === 'w' ? 'cw' : 'cb'}">${c.color === 'w' ? UW[c.type] : U[c.type]}</span>` : ''}</button>`;
-    }).join('')).join('');
+    if (b3) b3.update(G.board(), { sel, legal, last, check: G.inCheck() ? kingSq() : null });
     if (!G.isGameOver()) status.textContent = G.inCheck() ? (PT() ? 'Xeque!' : 'Check!') : (G.turn() === 'w' ? (PT() ? 'Sua vez (brancas)' : 'Your move (white)') : (PT() ? 'Pensando…' : 'Thinking…'));
   }
-  host.addEventListener('click', async e => {
-    const b = e.target.closest('.sq'); if (!b || busy || G.turn() !== 'w' || G.isGameOver()) return;
-    const sq = b.dataset.sq, p = G.get(sq);
+  async function onSq(sq) {
+    if (busy || G.turn() !== 'w' || G.isGameOver()) return;
+    const p = G.get(sq);
     if (sel && sel !== sq) {
       let mv = null; try { mv = G.move({ from: sel, to: sq, promotion: 'q' }); } catch (err) { mv = null; }
-      if (mv) { last = mv; sel = null; busy = true; draw(); if (over()) { busy = false; return; } await new Promise(r => setTimeout(r, 350)); const em = await engineMove(); if (em) last = em; busy = false; draw(); over(); return; }
+      if (mv) { last = mv; sel = null; busy = true; draw(); if (over()) { busy = false; return; } await new Promise(r => setTimeout(r, 650)); const em = await engineMove(); if (em) last = em; busy = false; draw(); over(); return; }
     }
     sel = p && p.color === 'w' ? sq : null; draw();
-  });
+  }
   $('#chessNew').addEventListener('click', () => { G.reset(); sel = last = null; busy = false; pending = null; if (sf) sf.postMessage('stop'); draw(); });
   window.__chess = { G, engineMove, ready: () => sfReady };
   draw();
@@ -142,38 +142,79 @@ if (sp && CFG.spotify) sp.innerHTML = `<iframe title="Spotify" style="border:0;b
 /* grade da seção Eu conforme os cartões visíveis */
 (() => { const g = $('.me-grid'); if (!g) return; const n = $$('.me-card', g).filter(c => !c.hidden).length; g.dataset.n = n; })();
 
-/* ═════════ Livros: estante + livro em destaque ═════════ */
+/* ═════════ Livros: estante + livro que abre, com páginas virando e 5 trechos de cada um ═════════ */
 (() => {
   const shelf = document.getElementById('bkShelf'); if (!shelf) return;
   const L = () => document.body.classList.contains('lang-en') ? 'en' : 'pt';
+  const Q = (pt, en) => ({ pt, en });
   const B = [
     { t: { pt: 'Hábitos Atômicos', en: 'Atomic Habits' }, a: 'James Clear', y: '2018', k: { pt: 'Hábitos', en: 'Habits' }, c: ['#e0662f', '#a8401a'],
-      p: { pt: 'Melhorar 1% por dia e deixar o sistema trabalhar: sistemas valem mais do que metas.', en: 'Get 1% better every day and let the system do the work: systems beat goals.' } },
+      p: { pt: 'Melhorar 1% por dia e deixar o sistema trabalhar: sistemas valem mais do que metas.', en: 'Get 1% better every day and let the system do the work: systems beat goals.' },
+      q: [Q('Você não sobe ao nível das suas metas. Você cai ao nível dos seus sistemas.', 'You do not rise to the level of your goals. You fall to the level of your systems.'),
+        Q('Cada ação que você toma é um voto no tipo de pessoa que você quer se tornar.', 'Every action you take is a vote for the type of person you wish to become.'),
+        Q('Hábitos são os juros compostos do autoaperfeiçoamento.', 'Habits are the compound interest of self-improvement.'),
+        Q('Metas servem para definir uma direção, mas sistemas são o melhor jeito de progredir.', 'Goals are good for setting a direction, but systems are best for making progress.'),
+        Q('Seja o designer do seu mundo, e não apenas o consumidor dele.', 'Be the designer of your world and not merely the consumer of it.')] },
     { t: { pt: 'Psycho-Cybernetics', en: 'Psycho-Cybernetics' }, a: 'Maxwell Maltz', y: '1960', k: { pt: 'Mentalidade', en: 'Mindset' }, c: ['#2a4fa3', '#14295e'],
-      p: { pt: 'A autoimagem define o teto do que você tenta. Treinar a cabeça como se treina o corpo.', en: 'Your self-image sets the ceiling of what you attempt. Train the mind the way you train the body.' } },
+      p: { pt: 'A autoimagem define o teto do que você tenta. Treinar a cabeça como se treina o corpo.', en: 'Your self-image sets the ceiling of what you attempt. Train the mind the way you train the body.' },
+      q: [Q('A autoimagem é a chave da personalidade e do comportamento humanos.', 'The self-image is the key to human personality and human behavior.'),
+        Q('Agimos e sentimos não conforme as coisas são, mas conforme a imagem que nossa mente faz delas.', 'We act and feel, not according to what things are really like, but according to the image our mind holds of what they are like.'),
+        Q('O sistema nervoso não distingue uma experiência real de uma imaginada com nitidez.', 'Our nervous system cannot tell the difference between an actual experience and one that is vividly imagined.'),
+        Q('O cérebro e o sistema nervoso funcionam como um mecanismo que busca objetivos.', 'The brain and nervous system operate as a goal-striving mechanism.'),
+        Q('Dentro de você já existe o poder de fazer coisas que nunca sonhou ser possíveis.', 'Within you right now is the power to do things you never dreamed possible.')] },
     { t: { pt: 'Multivariable Calculus', en: 'Multivariable Calculus' }, a: 'James Stewart', y: '', k: { pt: 'Matemática', en: 'Mathematics' }, c: ['#2f7a4c', '#174a2c'],
-      p: { pt: 'Gradientes, integrais múltiplas e campos vetoriais: a matemática por trás de tudo que voa.', en: 'Gradients, multiple integrals and vector fields: the math behind everything that flies.' } },
+      p: { pt: 'Gradientes, integrais múltiplas e campos vetoriais: a matemática por trás de tudo que voa.', en: 'Gradients, multiple integrals and vector fields: the math behind everything that flies.' },
+      q: [Q('O gradiente aponta na direção de maior crescimento de uma função.', 'The gradient points in the direction of steepest increase of a function.'),
+        Q('Multiplicadores de Lagrange: no ótimo com restrição, ∇f = λ∇g.', 'Lagrange multipliers: at a constrained optimum, ∇f = λ∇g.'),
+        Q('Teorema de Green: a circulação na borda de uma região é uma integral dupla dentro dela.', 'Green’s theorem: circulation around a region’s boundary equals a double integral inside it.'),
+        Q('Teorema de Stokes: o rotacional na superfície encontra a circulação na borda.', 'Stokes’ theorem: the curl over a surface meets the circulation around its edge.'),
+        Q('Teorema da divergência: o fluxo que sai de um volume é a divergência dentro dele.', 'Divergence theorem: the flux out of a volume is the divergence inside it.')], note: true },
     { t: { pt: 'Antifrágil', en: 'Antifragile' }, a: 'Nassim Nicholas Taleb', y: '2012', k: { pt: 'Risco e incerteza', en: 'Risk & uncertainty' }, c: ['#2b2420', '#120e0c'],
-      p: { pt: 'Há coisas que ganham com o caos. Como construir projetos, e uma vida, que ficam mais fortes com o choque.', en: 'Some things gain from disorder. How to build projects, and a life, that get stronger from shocks.' } }
+      p: { pt: 'Há coisas que ganham com o caos. Como construir projetos, e uma vida, que ficam mais fortes com o choque.', en: 'Some things gain from disorder. How to build projects, and a life, that get stronger from shocks.' },
+      q: [Q('O vento apaga a vela e alimenta o fogo.', 'Wind extinguishes a candle and energizes fire.'),
+        Q('O frágil quer tranquilidade, o antifrágil cresce com a desordem, e o robusto não se importa muito.', 'The fragile wants tranquility, the antifragile grows from disorder, and the robust doesn’t care too much.'),
+        Q('Algumas coisas se beneficiam dos choques: prosperam e crescem quando expostas à volatilidade, ao acaso, à desordem e aos estressores.', 'Some things benefit from shocks; they thrive and grow when exposed to volatility, randomness, disorder, and stressors.'),
+        Q('Tudo ganha ou perde com a volatilidade. Fragilidade é o que perde com a volatilidade e a incerteza.', 'Everything gains or loses from volatility. Fragility is what loses from volatility and uncertainty.'),
+        Q('A antifragilidade vai além da resiliência: o resiliente resiste ao choque e fica igual; o antifrágil melhora.', 'Antifragility is beyond resilience or robustness. The resilient resists shocks and stays the same; the antifragile gets better.')] }
   ];
-  let cur = 0;
+  let cur = 0, opened = false, flipped = 0, timer = 0;
+  const $id = i => document.getElementById(i);
   const cover = (b, lg) => `<div class="bk-cover" style="--c1:${b.c[0]};--c2:${b.c[1]}"><span class="mono bk-cat">${b.k[lg]}</span><b>${b.t[lg]}</b><small>${b.a}</small></div>`;
-  function render() {
-    const lg = L();
-    shelf.innerHTML = B.map((b, i) => `<button class="bk-card${i === cur ? ' on' : ''}" type="button" data-i="${i}">${cover(b, lg)}<div class="bk-meta"><div><b>${b.t[lg]}</b><small>${b.a}</small></div><span class="mono bk-ok">● ${lg === 'pt' ? 'lido' : 'read'}</span></div></button>`).join('');
-    const b = B[cur], f = document.querySelector('#bk3d .bk-front');
-    f.innerHTML = cover(b, lg); document.querySelector('#bk3d .bk-spine').innerHTML = `<span>${b.t[lg]}</span>`;
-    document.querySelector('#bk3d').style.setProperty('--c1', b.c[0]); document.querySelector('#bk3d').style.setProperty('--c2', b.c[1]);
-    document.getElementById('bkK').textContent = b.k[lg]; document.getElementById('bkT').textContent = b.t[lg];
-    document.getElementById('bkA').textContent = (lg === 'pt' ? 'por ' : 'by ') + b.a; document.getElementById('bkP').textContent = b.p[lg];
-    document.getElementById('bkY').textContent = b.y;
+  const ob = $id('ob'), pages = $id('obPages'), cov = $id('obCover');
+  function build() {
+    const lg = L(), b = B[cur], pt = lg === 'pt';
+    ob.style.setProperty('--c1', b.c[0]); ob.style.setProperty('--c2', b.c[1]);
+    cov.querySelector('.ob-front').innerHTML = cover(b, lg);
+    cov.querySelector('.ob-inside').innerHTML = `<div class="ob-title"><span class="mono">${b.k[lg]}</span><b>${b.t[lg]}</b><i>${pt ? 'por ' : 'by '}${b.a}</i><em class="mono">${b.y || ''}</em></div>`;
+    pages.innerHTML = b.q.map((q, i) => `<div class="ob-pg" data-i="${i}" style="--z:${(5 - i) * .6}px"><div class="ob-face ob-r"><span class="ob-qm">“</span><p>${q[lg]}</p><small class="mono">${b.note ? (pt ? 'ideia' : 'idea') : '—'} ${b.note ? '' : b.a}</small><u class="mono">${i + 1}/5</u></div><div class="ob-face ob-b"><b class="mono">0${i + 1}</b><span class="mono">${b.t[lg]}</span><i>${b.note ? (pt ? 'Ideias' : 'Ideas') : (pt ? 'Trechos' : 'Passages')}</i></div></div>`).join('') + `<div class="ob-end"><span class="mono">${pt ? 'fim dos 5 trechos' : 'end of the 5 passages'}</span><i>${pt ? 'próximo livro →' : 'next book →'}</i></div>`;
+    $id('bkK').textContent = b.k[lg]; $id('bkT').textContent = b.t[lg]; $id('bkA').textContent = (pt ? 'por ' : 'by ') + b.a; $id('bkP').textContent = b.p[lg]; $id('bkY').textContent = b.y;
+    shelf.innerHTML = B.map((x, i) => `<button class="bk-card${i === cur ? ' on' : ''}" type="button" data-i="${i}">${cover(x, lg)}<div class="bk-meta"><div><b>${x.t[lg]}</b><small>${x.a}</small></div><span class="mono bk-ok">● ${pt ? 'lido' : 'read'}</span></div></button>`).join('');
+    apply();
   }
-  shelf.addEventListener('click', e => { const c = e.target.closest('.bk-card'); if (!c) return; cur = +c.dataset.i; const bk = document.querySelector('#bk3d .bk-book'); bk.classList.remove('flip'); void bk.offsetWidth; bk.classList.add('flip'); render(); });
-  const st = document.getElementById('bk3d');
-  st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); st.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 50 + 'deg'); st.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 18 + 'deg'); });
-  st.addEventListener('pointerleave', () => { st.style.removeProperty('--ry'); st.style.removeProperty('--rx'); });
-  new MutationObserver(render).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  render();
+  function apply() {
+    ob.classList.toggle('open', opened); cov.style.setProperty('--r', opened ? '-179deg' : '0deg');
+    pages.querySelectorAll('.ob-pg').forEach((pg, i) => { const f = i < flipped; pg.style.setProperty('--a', f ? '-179deg' : '0deg'); pg.style.setProperty('--zz', (f ? i : (5 - i)) * .6 + 'px'); pg.classList.toggle('fl', f); });
+    $id('obCount').textContent = (opened ? Math.min(5, flipped + 1) : 0) + ' / 5';
+  }
+  const sfx = n => { try { window.__hi && window.Sfx && window.Sfx.play(n, { vol: .35 }); } catch (e) {} };
+  /* modo automático: abre o livro, mostra um trecho a cada 5 s e passa para o próximo livro; pausa fora da tela; clique manual assume o controle */
+  let vis = false, auto = true;
+  const later = (ms) => { clearTimeout(timer); timer = setTimeout(function tick() { if (!auto) return; if (!vis) { timer = setTimeout(tick, 800); return; } next(true); }, ms); };
+  function next(a) {
+    clearTimeout(timer); if (a === false) auto = false;
+    if (!opened) { opened = true; sfx('swipe'); apply(); if (auto) later(5000); return; }
+    if (flipped < 4) { flipped++; sfx('swipe'); apply(); if (auto) later(5000); return; }
+    if (flipped === 4) { flipped = 5; sfx('swipe'); apply(); if (auto) later(2200); return; }
+    select((cur + 1) % B.length);
+  }
+  function prev() { clearTimeout(timer); if (flipped > 0) { flipped--; sfx('swipe'); } else if (opened) { opened = false; sfx('swipe'); } apply(); }
+  function select(i) { clearTimeout(timer); opened = false; flipped = 0; cur = i; build(); if (auto) later(900); }
+  shelf.addEventListener('click', e => { const c = e.target.closest('.bk-card'); if (c) { auto = true; select(+c.dataset.i); } });
+  $id('obNext').addEventListener('click', () => next(false)); $id('obPrev').addEventListener('click', prev);
+  ob.addEventListener('click', () => next(false));
+  let lastLg = L(); new MutationObserver(() => { if (L() !== lastLg) { lastLg = L(); build(); } }).observe(document.body, { attributes: true, attributeFilter: ['class'], attributeOldValue: false });
+  let first = true; new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && first) { first = false; later(700); } }, { threshold: .35 }).observe($id('bkFeat'));
+  build();
 })();
 
 /* ═════════ Contato: iPhone em 3D (espessura em camadas, gira com o mouse e flutua) ═════════ */

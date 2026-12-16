@@ -13,10 +13,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0d'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23ecebe7'%3EHI%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter-tight-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/portfolio.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 
 <script>document.body.className="bw locked"</script>
-<script>(function(){var of=window.fetch;window.fetch=function(u,o){if(typeof u==="string"&&/astronaut\.glb$/.test(u)){return of("models/astronaut.b64.txt").then(function(r){return r.text()}).then(function(t){var b=atob(t),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Response(a.buffer,{status:200,headers:{"Content-Type":"model/gltf-binary"}})})}return of.apply(this,arguments)}})()</script>
 
 
 <!-- ═════════ PORTAL DE IDIOMA ═════════ -->
@@ -183,7 +183,9 @@
 <section id="rocketGap" aria-label="Foguete">
   <div class="rg-stick">
     <iframe id="rocketInk" class="rg-ink" src="ink/index.html?demo=rocket&amp;mode=auto&amp;panel=0" title="Foguete-modelo em 3D" loading="lazy"></iframe>
-    <div class="rg-cap mono"><b><span class="pt">Foguete feito por mim</span><span class="en">A rocket I built</span></b><span class="pt">Projetei e montei este foguete-modelo.</span><span class="en">I designed and built this model rocket.</span></div>
+    <div class="rg-cap mono"><b><span class="pt">Experimento do IYPT · Módulo 3</span><span class="en">IYPT experiment · Module 3</span></b>
+      <span class="pt">O foguete-modelo do meu experimento no IYPT (módulo 3): mecânica e aerodinâmica na prática. Cada peça do modelo ao lado aponta para a física que a explica.</span><span class="en">The model rocket from my IYPT experiment (module 3): mechanics and aerodynamics in practice. Each part of the model points to the physics that explains it.</span>
+      <i class="rg-eq"><span class="pt">Empuxo: F = ṁ·vₑ + (pₑ − p₀)·Aₑ</span><span class="en">Thrust: F = ṁ·vₑ + (pₑ − p₀)·Aₑ</span></i></div>
   </div>
 </section>
 
@@ -231,22 +233,6 @@
       </div>
     </article>
 
-    <!-- foguete 3D -->
-    <article class="inkpanel" id="inkpanel">
-      <div class="ink-copy" data-lit>
-        <div class="mono kk" data-i18n="ink.k"></div>
-        <h3 data-i18n="ink.t"></h3>
-        <p data-i18n="ink.p"></p>
-        <div class="seg" id="inkModels">
-          <button class="on" data-m="rocket" data-i18n="ink.m3"></button>
-        </div>
-        <div class="seg" id="inkStyles">
-          <button class="on" data-s="ink" data-i18n="ink.s1"></button><button data-s="color" data-i18n="ink.s2"></button><button data-s="wire" data-i18n="ink.s3"></button>
-        </div>
-      </div>
-      <div class="ink-stage neu-in" id="inkStage" data-lit><canvas id="ink-panel"></canvas><span class="mono ink-cap" id="inkCap">ASTRONAUT · NASA</span></div>
-    </article>
-
     <!-- mural de projetos -->
     <div class="gallery" id="gallery" data-lit></div>
   </div>
@@ -262,7 +248,7 @@
       <div class="me-card" id="meMusic"><h3 class="mono"><span class="pt">Minhas músicas favoritas</span><span class="en">My favorite songs</span></h3>
         <div id="spotifyBox" class="spot-empty"><span class="pt">A playlist entra aqui assim que o Heitor mandar o link.</span><span class="en">The playlist goes here as soon as Heitor sends the link.</span></div></div>
       <div class="me-card" id="meChess"><h3 class="mono"><span class="pt">Jogue xadrez comigo</span><span class="en">Play me at chess</span></h3>
-        <div class="board" id="chessBoard"></div>
+        <div class="board3d" id="chessBoard" aria-label="Chess board"></div>
         <div class="chess-bar"><span class="mono" id="chessStatus"></span><button class="nbtn mono" id="chessNew" type="button"><span class="pt">Nova partida</span><span class="en">New game</span></button></div></div>
       <div class="me-card" id="mePiano"><h3 class="mono"><span class="pt">Ouça o Heitor tocar piano</span><span class="en">Hear Heitor play the piano</span></h3>
         <p class="me-note"><span class="pt">Aprendi sozinho, do mesmo jeito que aprendi inglês.</span><span class="en">Self-taught, the same way I learned English.</span></p>
@@ -285,13 +271,17 @@
       <p class="bk-lead"><span class="pt">Os livros que eu já li e indico para quem quer construir coisas difíceis: hábitos, cabeça, matemática e risco.</span><span class="en">Books I have read and recommend to anyone who wants to build hard things: habits, mindset, math and risk.</span></p>
     </div>
     <div class="bk-feat" id="bkFeat">
-      <div class="bk-3d" id="bk3d"><div class="bk-book"><div class="bk-front"></div><div class="bk-spine"></div><div class="bk-pages"></div><div class="bk-back"></div></div></div>
+      <div class="bk-stage" id="bk3d">
+        <div class="ob" id="ob"><div class="ob-spine"></div><div class="ob-left" id="obLeft"></div><div class="ob-pages" id="obPages"></div><div class="ob-cover" id="obCover"><div class="ob-front"></div><div class="ob-inside"></div></div></div>
+        <div class="ob-ctrl mono"><button id="obPrev" type="button" aria-label="prev">←</button><span id="obCount">0 / 5</span><button id="obNext" type="button" aria-label="next">→</button></div>
+      </div>
       <div class="bk-info">
         <div class="mono bk-k" id="bkK"></div>
         <h3 id="bkT"></h3>
         <div class="bk-by" id="bkA"></div>
         <p id="bkP"></p>
         <div class="bk-row mono"><span class="bk-read">● <span class="pt">Lido</span><span class="en">Read</span></span><span class="bk-rec">★ <span class="pt">Recomendo</span><span class="en">Recommended</span></span><span id="bkY"></span></div>
+        <p class="bk-note mono"><span class="pt">Abra o livro e vire as páginas: 5 trechos de cada um, de 5 em 5. Citações como costumam ser citadas.</span><span class="en">Open the book and turn the pages: 5 passages from each, five at a time. Quotes as they are commonly cited.</span></p>
       </div>
     </div>
     <div class="bk-shelf" id="bkShelf"></div>
@@ -379,6 +369,7 @@
 </main>
 
 <script src="js/data.js"></script>
+<script src="js/data-patch.js"></script>
 <script src="js/extras-config.js"></script>
 <script type="module" src="js/main.js"></script>
 <script type="module" src="js/extras.js"></script>

@@ -43,8 +43,25 @@
     const el = document.createElement('div'); el.className = 'crw';
     el.innerHTML = ARROW(TONES[i % TONES.length]) + `<span style="background:${TONES[i % TONES.length]}">${NAMES[i % NAMES.length]}</span>`;
     layer.appendChild(el);
-    const side = i % 2 ? innerWidth + 30 : -30;
-    return { el, x: side, y: rand(innerHeight * .2, innerHeight * .8), job: null, wander: null, i };
+    const dot = document.createElement('i'); dot.style.background = TONES[i % TONES.length]; dot.title = NAMES[i % NAMES.length]; dock.firstChild.appendChild(dot);
+    const p = dockPt(i);
+    return { el, dot, x: p.x, y: p.y, job: null, wander: null, i };
+  }
+
+  /* doca: uma pílula discreta no canto com a equipe; os cursores saem dela para construir e voltam para ela */
+  let dock, dockLbl, dockHide = 0;
+  function makeDock() {
+    dock = document.createElement('div'); dock.className = 'crw-dock';
+    dock.innerHTML = '<span class="crw-dots"></span><b></b>'; dockLbl = dock.lastChild; layer.appendChild(dock);
+  }
+  function dockPt(i) { const m = innerWidth < 700 ? 12 : 18, h = innerWidth < 700 ? 26 : 30; return { x: m + 12 + i * 11, y: innerHeight - m - h + 8 }; }
+  function updDock(now) {
+    const busy = cursors.filter(c => c.job && !c.tap).length, en = document.body.classList.contains('lang-en');
+    const left = cands.filter(e => !built.has(e)).length;
+    const txt = busy ? (en ? `${busy} building` : `${busy} construindo`) : left ? (en ? 'crew on standby' : 'equipe a postos') : (en ? 'site built ✓' : 'site montado ✓');
+    if (dockLbl.textContent !== txt) dockLbl.textContent = txt;
+    dock.classList.toggle('busy', busy > 0);
+    if (!left && !busy) { dockHide = dockHide || now; dock.classList.toggle('gone', now - dockHide > 2500); } else { dockHide = 0; dock.classList.remove('gone'); }
   }
 
   function boxEl() { const b = document.createElement('div'); b.className = 'crw-box'; b.innerHTML = '<i></i><i></i><i></i><i></i><em></em>'; layer.appendChild(b); return b; }
@@ -97,7 +114,7 @@
   function onTap(e) {
     if (e.button > 0) return;
     const X = e.clientX, Y = e.clientY; ripple(X, Y);
-    const free = cursors.filter(c => !c.job).sort((a, b) => Math.hypot(a.x - X, a.y - Y) - Math.hypot(b.x - X, b.y - Y)).slice(0, innerWidth < 700 ? 5 : 7);
+    const free = cursors.filter(c => !c.job).sort((a, b) => Math.hypot(a.x - X, a.y - Y) - Math.hypot(b.x - X, b.y - Y)).slice(0, innerWidth < 700 ? 4 : 7);
     free.forEach((c, k) => { c.job = tapJob(c, X, Y, k, free.length); c.tap = true; });
   }
 
@@ -113,23 +130,29 @@
       }
       if (c.job) { if (c.job(dt)) { c.job = null; c.tap = false; } }
       else {
-        /* sem trabalho: espera no cantinho inferior esquerdo, em fila, balançando de leve */
-        const col = c.i % 6, row = (c.i / 6) | 0;
-        const px = 22 + col * 15 + row * 8 + Math.sin(now / 900 + c.i) * 1.5, py = innerHeight - 70 - row * 22 - col * 4 + Math.cos(now / 1100 + c.i) * 1.5;
-        const k = Math.min(1, dt * 3.2); c.x += (px - c.x) * k; c.y += (py - c.y) * k;
+        /* sem trabalho: volta para a doca (a pílula no canto) e some dentro dela */
+        const d = dockPt(c.i);
+        const k = Math.min(1, dt * 6); c.x += (d.x - c.x) * k; c.y += (d.y - c.y) * k;
       }
-      c.el.classList.toggle('park', !c.job); c.el.classList.toggle('tap', !!c.tap);
+      const parked = !c.job && Math.hypot(c.x - dockPt(c.i).x, c.y - dockPt(c.i).y) < 40;
+      c.el.classList.toggle('park', !c.job); c.el.classList.toggle('home', parked); c.el.classList.toggle('tap', !!c.tap);
+      if (c.dot) c.dot.classList.toggle('on', !!c.job);
       c.el.style.transform = `translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0)`;
     }
+    updDock(now);
     /* segurança: nada fica escondido mais de 2,8 s depois de entrar na tela */
-    pending.forEach((t0, el) => { if (now - t0 > 2000) reveal(el, 220); });
+    pending.forEach((t0, el) => { if (now - t0 > 1200) reveal(el, 220); });
+    /* varredura: qualquer bloco escondido que já está na tela (ou acima) por mais de 1,5 s aparece */
+    if (now - (sweepT || 0) > 400) { sweepT = now; cands.forEach(el => { if (built.has(el) || !el.classList.contains('cb-wait')) return; const r = el.getBoundingClientRect(); const vis = r.height > 0 && r.top < innerHeight * .92 && r.bottom > 0; if (r.bottom <= 0) { reveal(el, 0); return; } if (vis) { const t0 = seen.get(el) || now; seen.set(el, t0); if (now - t0 > 1500) reveal(el, 220); } else seen.delete(el); }); }
     requestAnimationFrame(frame);
   }
+  let sweepT = 0; const seen = new Map();
 
   function begin() {
     if (OFF || started) return; started = true;
     layer = document.createElement('div'); layer.className = 'crw-layer'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer);
-    const n = innerWidth < 700 ? 6 : 12;
+    makeDock();
+    const n = innerWidth < 700 ? 4 : 7;
     for (let i = 0; i < n; i++) cursors.push(makeCursor(i));
     const io = new IntersectionObserver(es => es.forEach(e => {
       const el = e.target;

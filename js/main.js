@@ -104,16 +104,51 @@ if ($('#mosaic')) $('#mosaic').innerHTML = MOS.map(([im, c]) => `<figure class="
 
 /* ═════════ Galeria de momentos (fotos novas, legendas só com fatos confirmados) ═════════ */
 const GAL = [
-  ['orion', LANG === 'pt' ? 'Órion Business & Health Complex' : 'Órion Business & Health Complex', 'Heitor de blazer laranja e óculos em frente ao Órion Business & Health Complex', '50% 30%'],
-  ['embraer-ita', LANG === 'pt' ? 'Ao lado de fuselagem Embraer · ITA' : 'Next to an Embraer · ITA fuselage', 'Heitor sentado ao lado de uma fuselagem de avião Embraer', '50% 55%'],
-  ['sala-apresentacao', LANG === 'pt' ? 'Apresentando a parte experimental' : 'Presenting the experimental part', 'Heitor apresentando em sala diante de um slide sobre a parte experimental', '50% 40%'],
-  ['zurique-rio', LANG === 'pt' ? 'Zurique, Suíça' : 'Zurich, Switzerland', 'Heitor de jaqueta vermelha à beira do rio em Zurique', '50% 45%'],
-  ['zurique-museu', LANG === 'pt' ? 'Museu Nacional Suíço, Zurique' : 'Swiss National Museum, Zurich', 'Heitor de jaqueta vermelha no pátio do Museu Nacional Suíço, em Zurique', '50% 60%'],
-  ['sala-1', LANG === 'pt' ? 'Em sala de aula' : 'In the classroom', 'Heitor de blazer preto em sala de aula', '50% 30%'],
-  ['sala-2', LANG === 'pt' ? 'Em sala de aula' : 'In the classroom', 'Heitor de blazer preto em sala de aula, mãos sob o queixo', '50% 40%'],
-  ['estudar-gala', LANG === 'pt' ? 'Gala do Prep · Fundação Estudar' : 'Prep Gala · Fundação Estudar', 'Heitor sorrindo em uma selfie no local da gala do Prep da Fundação Estudar', '50% 35%'],
-  ['aero-museu', LANG === 'pt' ? 'Em um museu de aviação' : 'At an aviation museum', 'Heitor de perfil, de blazer preto, diante de aviões em um museu ao ar livre', '50% 50%']];
-$('#gallery').innerHTML = GAL.map(([im, c, alt, pos]) => `<figure class="gtile"><img src="img/${im}.jpg" alt="${alt}" loading="lazy" style="object-position:${pos}"><span>${c}</span></figure>`).join('');
+  ['orion', 'Órion Business & Health Complex', 'Heitor de blazer laranja e óculos em frente ao Órion Business & Health Complex',
+    'Goiânia', { pt: 'Em frente ao Órion Business & Health Complex, em Goiânia, a cidade onde cresci antes de ir para a Notre Dame.', en: 'In front of the Órion Business & Health Complex in Goiânia, the city I grew up in before Notre Dame.' }, '50% 30%'],
+  ['embraer-ita', null, 'Heitor sentado ao lado de uma fuselagem de avião Embraer',
+    'Embraer · ITA', { pt: 'Ao lado de uma fuselagem da Embraer, na visita ao ITA. Aviação e aeroespacial são o que eu quero construir.', en: 'Next to an Embraer fuselage on a visit to ITA. Aviation and aerospace are what I want to build.' }, '50% 55%'],
+  ['sala-apresentacao', null, 'Heitor apresentando em sala diante de um slide sobre a parte experimental',
+    { pt: 'Apresentação', en: 'Presenting' }, { pt: 'Apresentando a parte experimental de um projeto de física. Explicar o que se mediu faz parte do método.', en: 'Presenting the experimental part of a physics project. Explaining what you measured is part of the method.' }, '50% 40%'],
+  ['zurique-rio', null, 'Heitor de jaqueta vermelha à beira do rio em Zurique',
+    { pt: 'Suíça', en: 'Switzerland' }, { pt: 'Zurique, Suíça, a poucas horas do CERN, em Genebra, onde meu time foi o primeiro brasileiro de ensino médio convidado.', en: 'Zurich, Switzerland, a few hours from CERN in Geneva, where my team was the first Brazilian high-school team invited.' }, '50% 45%'],
+  ['zurique-museu', null, 'Heitor de jaqueta vermelha no pátio do Museu Nacional Suíço, em Zurique',
+    { pt: 'Suíça', en: 'Switzerland' }, { pt: 'No pátio do Museu Nacional Suíço, em Zurique.', en: 'In the courtyard of the Swiss National Museum in Zurich.' }, '50% 60%'],
+  ['sala-1', null, 'Heitor de blazer preto em sala de aula',
+    { pt: 'Sala de aula', en: 'Classroom' }, { pt: 'Em sala de aula, o lugar onde o resto do portfólio começou.', en: 'In class, where the rest of this portfolio started.' }, '50% 30%'],
+  ['estudar-gala', null, 'Heitor sorrindo em uma selfie no local da gala do Prep da Fundação Estudar',
+    'Fundação Estudar', { pt: 'Montagem da gala de 15 anos do Prep, em São Paulo (maio de 2026), que co-apresentei para mais de 300 convidados e ajudou a arrecadar cerca de R$ 2 milhões.', en: 'Setup of the Prep 15th-anniversary gala in São Paulo (May 2026), which I co-hosted for 300+ guests and helped raise about R$2 million.' }, '50% 35%'],
+  ['aero-museu', null, 'Heitor de perfil, de blazer preto, diante de aviões em um museu ao ar livre',
+    { pt: 'Aviação', en: 'Aviation' }, { pt: 'Num museu de aviação ao ar livre: aviação e modelismo de foguetes estão entre os meus interesses.', en: 'At an open-air aviation museum: aviation and model rocketry are among my interests.' }, '50% 50%'],
+  ['cern-2', null, 'Heitor de capacete laranja dentro do CERN',
+    'CERN', { pt: 'Dentro do CERN, em Genebra, com o time do BL4S, o primeiro time brasileiro de ensino médio convidado.', en: 'Inside CERN in Geneva with our BL4S team, the first Brazilian high-school team invited.' }, '50% 30%'],
+  ['iypt-1', null, 'Heitor sorrindo com uma medalha no pescoço em um torneio de física',
+    'IYPT', { pt: 'Com a medalha no IYPT, o torneio de física em que fui capitão do time ouro do Brasil.', en: 'With the medal at the IYPT, the physics tournament where I captained Brazil\'s gold team.' }, '50% 30%'],
+  ['harvard-1', null, 'Delegação de alunos segurando a bandeira da escola em Harvard',
+    'Harvard MUN', { pt: 'Com a delegação da escola no Harvard Model United Nations, em Boston.', en: 'With our school delegation at Harvard Model United Nations in Boston.' }, '50% 50%'],
+  ['chess-1', null, 'Heitor e uma colega segurando uma peça gigante de xadrez em um tabuleiro no chão',
+    { pt: 'Xadrez', en: 'Chess' }, { pt: 'Xadrez gigante: o jogo que uso para pensar com calma.', en: 'Giant chess: the game I use to think calmly.' }, '50% 40%'],
+  ['hacia-2', null, 'Plenária com bandeiras dos países das Américas atrás da mesa diretora',
+    'HACIA · Panamá', { pt: 'A plenária do HACIA, no Panamá, a simulação das Américas onde fui eleito melhor delegado.', en: 'The HACIA plenary in Panama, the Americas simulation where I was named Best Delegate.' }, '50% 45%'],
+  ['harvard-6', null, 'Heitor de blazer laranja sorrindo e segurando um certificado com o emblema da ONU',
+    'Model UN', { pt: 'Com um certificado de premiação de Model UN. Debate me ensinou a defender uma ideia e a ouvir a melhor versão da oposta.', en: 'Holding a Model UN award certificate. Debate taught me to defend an idea and hear the strongest version of the other side.' }, '50% 30%'],
+  ['cern-4', null, 'Fileiras de servidores no centro de dados do CERN',
+    'CERN', { pt: 'O centro de dados do CERN, onde os dados dos experimentos viram física. Foi aqui que eu entendi o tamanho do problema de dados.', en: 'CERN\'s data centre, where experiment data turns into physics. This is where I saw how big the data problem is.' }, '50% 50%'],
+  ['arena-3', null, 'Time do Colégio Arena posando com a bandeira do Olimpo diante de um slide da equipe Power LagRangers',
+    'Colégio Arena', { pt: 'Com o time Power LagRangers, do Colégio Arena, numa competição de ciências.', en: 'With the Power LagRangers team from Colégio Arena at a science competition.' }, '50% 40%'],
+  ['estudar-1', null, 'Grupo grande de jovens com crachás posando em um evento',
+    'Fundação Estudar', { pt: 'Com outros jovens da rede da Fundação Estudar, a comunidade que mudou o meu caminho.', en: 'With other young people from the Fundação Estudar network, the community that changed my path.' }, '50% 40%'],
+  ['estudar-3', null, 'Heitor de blazer preto conversando com uma participante em um evento',
+    { pt: 'Networking', en: 'Networking' }, { pt: 'Conversando com outros participantes num evento da Fundação Estudar.', en: 'Talking with other participants at a Fundação Estudar event.' }, '60% 35%'],
+  ['sala-2', null, 'Heitor de terno, sentado numa carteira, prestando atenção na aula',
+    { pt: 'Sala de aula', en: 'Classroom' }, { pt: 'Ouvindo uma apresentação em sala. Antes de construir, eu escuto.', en: 'Listening to a presentation in class. Before building, I listen.' }, '50% 35%']];
+const GT = [
+  { pt: 'Órion Business & Health Complex', en: 'Órion Business & Health Complex' }, { pt: 'Embraer · ITA', en: 'Embraer · ITA' }, { pt: 'Apresentando a parte experimental', en: 'Presenting the experimental part' }, { pt: 'Zurique, Suíça', en: 'Zurich, Switzerland' },
+  { pt: 'Museu Nacional Suíço, Zurique', en: 'Swiss National Museum, Zurich' }, { pt: 'Em sala de aula', en: 'In the classroom' }, { pt: 'Gala do Prep · Fundação Estudar', en: 'Prep Gala · Fundação Estudar' }, { pt: 'Em um museu de aviação', en: 'At an aviation museum' },
+  { pt: 'Dentro do CERN', en: 'Inside CERN' }, { pt: 'Medalha no IYPT', en: 'Medal at the IYPT' }, { pt: 'Harvard Model UN', en: 'Harvard Model UN' }, { pt: 'Xadrez gigante', en: 'Giant chess' },
+  { pt: 'Plenária do HACIA', en: 'HACIA plenary' }, { pt: 'Prêmio de Model UN', en: 'Model UN award' }, { pt: 'Data center do CERN', en: 'CERN data centre' }, { pt: 'Time do Colégio Arena', en: 'Colégio Arena team' }, { pt: 'Rede da Fundação Estudar', en: 'Fundação Estudar network' }, { pt: 'Conversa no evento', en: 'Conversation at the event' }, { pt: 'Ouvindo em sala', en: 'Listening in class' }];
+const gl = o => typeof o === 'string' ? o : o[LANG === 'pt' ? 'pt' : 'en'];
+$('#gallery').innerHTML = GAL.map(([im, , alt, tag, ctx, pos], i) => `<figure class="gtile"><img src="img/${im}.jpg" alt="${alt}" loading="lazy" style="object-position:${pos}"><figcaption><span class="mono">${gl(tag)}</span><b>${GT[i][LANG === 'pt' ? 'pt' : 'en']}</b><small>${gl(ctx)}</small></figcaption></figure>`).join('');
 
 /* ═════════ Muon ═════════ */
 let muon = null;

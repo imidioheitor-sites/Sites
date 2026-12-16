@@ -106,3 +106,4 @@
 .crw-dock.busy b::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#2fa36b;vertical-align:1px;animation:crwPulse 1s infinite}
 @keyframes crwPulse{50%{opacity:.25}}
 @media(max-width:700px){.crw-dock{left:12px;bottom:12px;height:26px}}
+.me-grid[data-n="1"]{grid-template-columns:minmax(0,640px);justify-content:center}

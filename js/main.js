@@ -44,7 +44,7 @@ applyLang();
 let ink = null, inkReady = false;
 try {
   ink = new Ink($('#ink-bg'), { paper: '#ecebe7', ink: '#111', lineWidth: 1.15, parallax: 0.025 });
-  ink.show('astro', 'models/golden-dome.glb').catch(() => ink.show('astro2', 'models/astronaut.glb')).then(() => { inkReady = true; layout(); }).catch(e => console.warn('ink', e));
+  ink.show('astro', 'models/astronaut.glb').then(() => { inkReady = true; layout(); }).catch(e => console.warn('ink', e));
 } catch (e) { console.warn('WebGL indisponível', e); }
 
 /* ═════════ Conquistas (carrossel) ═════════ */

@@ -19,42 +19,42 @@ def lathe(profile,c,s=48):
     return col(m,c)
 
 # podium / building top slab
-cyl(2.9,0.25,-4.2,CREAM,s=48)
-cyl(2.6,0.2,-3.95,CREAM,s=48)
+cyl(2.9,0.25,-4.2,CREAM,s=32)
+cyl(2.6,0.2,-3.95,CREAM,s=32)
 # drum with columns and windows
 y0=-3.75; H=2.2; R=2.2; N=16
-cyl(R,H,y0,CREAM,s=64)
+cyl(R,H,y0,CREAM,s=32)
 for i in range(N):
     a=2*np.pi*(i+0.5)/N
     x,z=np.cos(a)*(R+0.04),np.sin(a)*(R+0.04)
-    cyl(0.13,H,y0,CREAM,x,z,s=10)
+    cyl(0.13,H,y0,CREAM,x,z,s=8)
     # window between columns
     a2=2*np.pi*i/N
     wx,wz=np.cos(a2)*(R+0.02),np.sin(a2)*(R+0.02)
     w=box(extents=[0.05,H*0.55,0.34]); w.apply_transform(trimesh.transformations.rotation_matrix(-a2,[0,1,0]))
     w.apply_translation([wx,y0+H*0.5,wz]); col(w,BLUE)
 # entablature rings
-cyl(R+0.18,0.18,y0+H,CREAM,s=64); cyl(R+0.1,0.12,y0+H+0.18,CREAM,s=64)
+cyl(R+0.18,0.18,y0+H,CREAM,s=32); cyl(R+0.1,0.12,y0+H+0.18,CREAM,s=32)
 yb=y0+H+0.3
 # gold dome (slightly pointed ogive profile)
 prof=[(0.001,yb)]
-Rd=R+0.02; Hd=2.7
-for t in np.linspace(0,1,14):
+Rd=R+0.02; Hd=3.0
+for t in np.linspace(0,1,10):
     a=t*np.pi/2*0.97
     prof.append((Rd*np.cos(a)*(1-0.12*t),yb+Hd*np.sin(a)))
 prof.append((0.001,prof[-1][1]))
 # need closed profile starting on axis
-lathe(prof,GOLD,64)
+lathe(prof,GOLD,32)
 top=prof[-1][1]
 # ribs on dome
-for i in range(24):
-    a=2*np.pi*i/24
-    pts=[(p[0]+0.015,p[1]) for p in prof[1:-1]]
+for i in range(16):
+    a=2*np.pi*i/16
+    pts=[(p[0]+0.015,p[1]) for p in prof[1:-1:2]]+[(prof[-2][0]+0.015,prof[-2][1])]
     for p,q in zip(pts[:-1],pts[1:]):
         L=np.hypot(q[0]-p[0],q[1]-p[1])
-        r=ycyl(0.02,L,5)
+        r=ycyl(0.025,L,4)
         ang=np.arctan2(q[0]-p[0],q[1]-p[1])
-        r.apply_transform(trimesh.transformations.rotation_matrix(ang,[0,0,1]))
+        r.apply_transform(trimesh.transformations.rotation_matrix(-ang,[0,0,1]))
         r.apply_translation([(p[0]+q[0])/2,(p[1]+q[1])/2,0])
         r.apply_transform(trimesh.transformations.rotation_matrix(a,[0,1,0]))
         col(r,GOLD2)
@@ -63,24 +63,20 @@ yl=top-0.05
 cyl(0.5,0.12,yl,GOLD2,s=24)
 for i in range(8):
     a=2*np.pi*i/8
-    cyl(0.05,0.7,yl+0.12,GOLD2,np.cos(a)*0.4,np.sin(a)*0.4,8)
+    cyl(0.05,0.7,yl+0.12,GOLD2,np.cos(a)*0.4,np.sin(a)*0.4,6)
 cyl(0.34,0.7,yl+0.12,BLUE,s=16)
 cyl(0.5,0.1,yl+0.82,GOLD2,s=24)
 cap=cone(radius=0.45,height=0.45,sections=24); cap.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2,[1,0,0])); cap.apply_translation([0,yl+0.92+0.225,0]); col(cap,GOLD2)
-# pedestal and statue
+# pedestal and statue (Nossa Senhora, bracos abertos para baixo, coroa)
 yp=yl+1.37
-cyl(0.2,0.2,yp,GOLD,s=16)
-rb=lathe([(0.001,yp+0.2),(0.2,yp+0.2),(0.16,yp+0.55),(0.1,yp+0.95),(0.07,yp+1.15),(0.001,yp+1.15)],GOLD,24)  # robe
-h=icosphere(subdivisions=2,radius=0.085); h.apply_translation([0,yp+1.24,0]); col(h,GOLD2)
-# arms down/out
-for s in (-1,1):
-    arm=ycyl(0.022,0.42,6)
-    arm.apply_transform(trimesh.transformations.rotation_matrix(np.radians(25)*s,[0,0,1]))
-    arm.apply_translation([0.1*s,yp+0.8,0]); col(arm,GOLD)
-# crown of stars: small ring
-cr=trimesh.creation.torus(0.1,0.01,minor_sections=6,major_sections=16) if hasattr(trimesh.creation,'torus') else None
-if cr is not None:
-    cr.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[1,0,0])); cr.apply_translation([0,yp+1.33,0]); col(cr,GOLD2)
+cyl(0.22,0.25,yp,GOLD,s=12)
+lathe([(0.001,yp+0.25),(0.28,yp+0.25),(0.26,yp+0.6),(0.17,yp+1.1),(0.1,yp+1.45),(0.001,yp+1.45)],GOLD,12)
+h=icosphere(subdivisions=1,radius=0.1); h.apply_translation([0,yp+1.57,0]); col(h,GOLD2)
+for sg in (-1,1):
+    arm=ycyl(0.03,0.55,5)
+    arm.apply_transform(trimesh.transformations.rotation_matrix(np.radians(35)*sg,[0,0,1]))
+    arm.apply_translation([0.17*sg,yp+1.1,0]); col(arm,GOLD2)
+cr=trimesh.creation.annulus(r_min=0.1,r_max=0.14,height=0.04,sections=10); cr.apply_transform(RX); cr.apply_translation([0,yp+1.7,0]); col(cr,GOLD2)
 
 scene=trimesh.util.concatenate(parts)
 b=scene.bounds; c=(b[0]+b[1])/2

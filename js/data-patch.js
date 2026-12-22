@@ -36,4 +36,10 @@
   }
   T.forEach((t, k) => { t.num = String(k + 1).padStart(2, '0'); if (!t.theme) t.theme = {}; });
   if (S.T['tech.chip']) { /* mantém */ }
+  /* 22/12/2026: seção de Educação entra como 02; as outras andam uma casa */
+  const TT = S.T; const nv = (k, pt, en) => { TT[k] = { pt, en }; };
+  nv('nav.tech', '03 · Tech', '03 · Tech'); nv('nav.proj', '04 · Projetos', '04 · Projects'); nv('nav.contact', '07 · Contato', '07 · Contact');
+  nv('tech.kicker', 'Seção 03 · Um projeto por vez', 'Section 03 · One project at a time');
+  if (TT['proj.kicker']) nv('proj.kicker', TT['proj.kicker'].pt.replace('Seção 03', 'Seção 04'), TT['proj.kicker'].en.replace('Section 03', 'Section 04'));
+  if (TT['ct.kicker']) nv('ct.kicker', TT['ct.kicker'].pt.replace('Seção 06', 'Seção 07'), TT['ct.kicker'].en.replace('Section 06', 'Section 07'));
 })();

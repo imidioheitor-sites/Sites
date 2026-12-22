@@ -55,6 +55,51 @@ function buildRocket() {
   return g;
 }
 
+
+/* Golden Dome (Main Building, University of Notre Dame): modelo procedural provisório.
+   Se existir models/golden-dome.glb (feito pela Mini Factory), o site usa o GLB no lugar. */
+export function buildDome() {
+  const g = new THREE.Group(); const m = new THREE.MeshBasicMaterial();
+  const add = (geo, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; };
+  const ring = (n, r, fn) => { for (let i = 0; i < n; i++) { const a = (i + .5) / n * Math.PI * 2; fn(Math.cos(a) * r, Math.sin(a) * r, a); } };
+  // telhado do prédio e base quadrada
+  add(new THREE.BoxGeometry(3.4, 0.22, 3.4), 0, -0.11, 0);
+  add(new THREE.BoxGeometry(2.7, 0.3, 2.7), 0, 0.15, 0);
+  // tambor com colunas e janelas em arco
+  add(new THREE.CylinderGeometry(1.0, 1.0, 1.15, 48), 0, 0.88, 0);
+  ring(16, 1.06, (x, z) => { add(new THREE.CylinderGeometry(0.045, 0.05, 1.05, 10), x, 0.88, z); add(new THREE.BoxGeometry(0.13, 0.06, 0.13), x, 1.42, z); add(new THREE.BoxGeometry(0.13, 0.06, 0.13), x, 0.34, z); });
+  ring(16, 1.0, (x, z, a) => { const w = add(new THREE.BoxGeometry(0.2, 0.46, 0.05), x * 1.005, 0.86, z * 1.005); w.rotation.y = Math.PI / 2 - a + Math.PI / 16;
+    const arch = add(new THREE.CylinderGeometry(0.1, 0.1, 0.05, 14, 1, false, 0, Math.PI), x * 1.005, 1.09, z * 1.005); arch.rotation.set(Math.PI / 2, 0, 0); arch.rotation.y = Math.PI / 2 - a + Math.PI / 16; });
+  add(new THREE.CylinderGeometry(1.16, 1.12, 0.1, 48), 0, 1.5, 0);
+  // balaustrada e ático
+  add(new THREE.CylinderGeometry(1.1, 1.1, 0.05, 48), 0, 1.72, 0);
+  ring(40, 1.08, (x, z) => add(new THREE.CylinderGeometry(0.018, 0.024, 0.16, 6), x, 1.62, z));
+  add(new THREE.CylinderGeometry(0.96, 0.98, 0.34, 48), 0, 1.72, 0);
+  add(new THREE.CylinderGeometry(1.0, 1.0, 0.06, 48), 0, 1.92, 0);
+  // cúpula alongada (ogiva) com nervuras
+  const prof = []; for (let i = 0; i <= 24; i++) { const t = i / 24, r = 0.96 * Math.pow(Math.cos(t * Math.PI / 2), 0.85), y = 1.95 + 1.75 * Math.sin(t * Math.PI / 2) * (0.92 + 0.08 * t); prof.push([Math.max(r, 0.2 * (t > .9)), y]); }
+  prof[prof.length - 1] = [0.2, prof[prof.length - 1][1]]; add(lathe(prof, 64));
+  for (let k = 0; k < 16; k++) {
+    const a = k / 16 * Math.PI * 2; const pts = prof.slice(0, 23).map(([r, y]) => new THREE.Vector3(Math.cos(a) * (r + .025), y, Math.sin(a) * (r + .025)));
+    add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.022, 5, false));
+  }
+  const top = prof[prof.length - 1][1];
+  // lanterna
+  add(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 32), 0, top + 0.03, 0);
+  add(new THREE.CylinderGeometry(0.18, 0.18, 0.42, 24), 0, top + 0.27, 0);
+  ring(8, 0.23, (x, z) => add(new THREE.CylinderGeometry(0.018, 0.018, 0.4, 6), x, top + 0.26, z));
+  add(new THREE.CylinderGeometry(0.27, 0.27, 0.05, 32), 0, top + 0.5, 0);
+  add(lathe([[0.24, 0], [0.22, 0.08], [0.16, 0.17], [0.08, 0.23], [0.0, 0.25]].map(([r, y]) => [r, y + top + 0.52]), 32));
+  // estátua de Maria sobre o globo, com a coroa de 12 estrelas
+  const sy = top + 0.8;
+  add(new THREE.SphereGeometry(0.1, 20, 14), 0, sy, 0);
+  add(lathe([[0.0, 0], [0.13, 0.02], [0.11, 0.18], [0.085, 0.36], [0.07, 0.46], [0.045, 0.5], [0.0, 0.52]].map(([r, y]) => [r, y + sy + 0.08]), 24));
+  add(new THREE.SphereGeometry(0.045, 14, 10), 0, sy + 0.64, 0);
+  [-1, 1].forEach(s => { const arm = add(new THREE.CylinderGeometry(0.018, 0.022, 0.2, 6), 0.1 * s, sy + 0.44, 0.02); arm.rotation.z = -0.9 * s; });
+  ring(12, 0.085, (x, z) => add(new THREE.OctahedronGeometry(0.014), x, sy + 0.7, z));
+  return g;
+}
+
 export class Ink {
   constructor(canvas, opts = {}) {
     this.canvas = canvas;
@@ -197,6 +242,10 @@ export class Ink {
     let obj;
     if (key === 'jet') obj = buildJet();
     else if (key === 'rocket') obj = buildRocket();
+    else if (key === 'dome') {
+      try { const r = await fetch(url, { method: 'HEAD' }); if (!r.ok) throw 0; const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); obj = (await l.loadAsync(url)).scene; }
+      catch (e) { obj = buildDome(); }
+    }
     else {
       const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder);
       const g = await l.loadAsync(url); obj = g.scene;

@@ -14,6 +14,9 @@
 <link rel="preload" href="fonts/inter-tight-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/portfolio.css">
+<link rel="stylesheet" href="css/projetos-v2.css">
+<link rel="stylesheet" href="css/educacao.css">
+<link rel="stylesheet" href="css/sites-fabrica.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 
 <script>document.body.className="bw locked"</script>
@@ -69,10 +72,11 @@
   <a class="logo" href="#hero" aria-label="Heitor Imídio"><span>HI</span><em class="mono">ND ’30</em></a>
   <nav class="links mono" aria-label="Seções">
     <a href="#hero" data-i18n="nav.hero"></a>
+    <a href="#edu"><span class="pt">02 · EDUCAÇÃO</span><span class="en">02 · EDUCATION</span></a>
     <a href="#tech" data-i18n="nav.tech"></a>
     <a href="#proj" data-i18n="nav.proj"></a>
-    <a href="#me"><span class="pt">04 · EU</span><span class="en">04 · ME</span></a>
-    <a href="#books"><span class="pt">05 · LIVROS</span><span class="en">05 · BOOKS</span></a>
+    <a href="#me"><span class="pt">05 · EU</span><span class="en">05 · ME</span></a>
+    <a href="#books"><span class="pt">06 · LIVROS</span><span class="en">06 · BOOKS</span></a>
     <a href="#contact" data-i18n="nav.contact"></a>
   </nav>
   <div class="tools">
@@ -137,8 +141,41 @@
   </div>
 </section>
 
+<!-- ═════════ 02 · EDUCAÇÃO (domo de Notre Dame em 3D no fundo) ═════════ -->
+<section id="edu">
+  <canvas id="ink-dome" aria-hidden="true"></canvas>
+  <div class="edu-cap mono" aria-hidden="true"><span class="pt">Golden Dome · Main Building, Notre Dame · arraste para girar</span><span class="en">Golden Dome · Main Building, Notre Dame · drag to rotate</span></div>
+  <div class="wrap edu-wrap">
+    <div class="kick mono"><i></i><span class="pt">Seção 02 · Educação</span><span class="en">Section 02 · Education</span></div>
+    <h2 class="title"><span class="pt">Ciência da Computação<br>na <em>Notre Dame</em>.</span><span class="en">Computer Science<br>at <em>Notre Dame</em>.</span></h2>
+    <div class="edu-list">
+      <article class="edu-card">
+        <div class="edu-yr mono">2026 → 2030</div>
+        <div>
+          <h3>University of Notre Dame</h3>
+          <p class="edu-deg mono"><span class="pt">B.S. em Ciência da Computação · Class of 2030 · South Bend, Indiana (EUA)</span><span class="en">B.S. in Computer Science · Class of 2030 · South Bend, Indiana (USA)</span></p>
+          <p><span class="pt">Entrei pensando em Engenharia Mecânica e, em novembro de 2026, mudei para Ciência da Computação. Bolsista do Transformational Leaders Program (TLP).</span><span class="en">I came in planning on Mechanical Engineering and switched to Computer Science in November 2026. Transformational Leaders Program (TLP) scholar.</span></p>
+        </div>
+      </article>
+      <article class="edu-card">
+        <div class="edu-yr mono">→ 2025</div>
+        <div>
+          <h3>Colégio Arena</h3>
+          <p class="edu-deg mono"><span class="pt">International Baccalaureate (IB) Diploma · dezembro de 2025 · Goiânia (GO)</span><span class="en">International Baccalaureate (IB) Diploma · December 2025 · Goiânia, Brazil</span></p>
+          <p><span class="pt">Onde a física virou projeto: IYPT, a câmara de nuvem do CERN e a Projetei começaram aqui.</span><span class="en">Where physics turned into projects: IYPT, the CERN cloud chamber and Projetei all started here.</span></p>
+        </div>
+      </article>
+    </div>
+    <div class="edu-why">
+      <div class="mono edu-k"><span class="pt">Por que Ciência da Computação</span><span class="en">Why Computer Science</span></div>
+      <p><span class="pt">No estágio no iFood, a parte de que eu mais gostei foi o software. Software é a ferramenta que chega mais longe, mais rápido: um agente que escrevi passou a ser usado no Brasil inteiro. Por isso troquei de curso.</span><span class="en">At my iFood internship, the part I loved most was the software. Software is the tool that reaches the farthest, the fastest: an agent I wrote ended up being used across Brazil. That is why I switched majors.</span></p>
+      <p><span class="pt">E por que a Notre Dame: ensino forte, uma comunidade que se importa e espaço para pesquisar cedo.</span><span class="en">And why Notre Dame: strong academics, a community that cares, and room to do research early.</span></p>
+    </div>
+  </div>
+</section>
+
 <!-- ═════════ 04 · TECH (PAINEL INDUSTRIAL RX) ═════════ -->
-<section id="tech">
+<section id="tech" class="calm">
   <div class="stage" id="techStage">
     <div class="t-bg" aria-hidden="true"></div>
     <svg class="t-circuit" id="tCircuit" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -163,6 +200,7 @@
       <div class="t-col t-pick"><div class="t-h mono"><i>01</i> / <span data-i18n="tech.c1"></span></div><div class="t-rail" id="tRail"></div></div>
       <div class="t-col t-copy" id="tCopy">
         <div class="t-h mono"><i>02</i> / <span data-i18n="tech.c2"></span></div>
+        <div class="t-count mono" id="tCount2" data-b></div>
         <div class="t-sub mono" id="tSub" data-b></div>
         <h3 id="tTitle" data-b></h3>
         <p id="tText" data-b></p>
@@ -224,11 +262,12 @@
       <div class="mac-copy" data-lit>
         <div class="mono kk"><span class="pt">WEBSITES · HEsites</span><span class="en">WEBSITES · HEsites</span></div>
         <h3><span class="pt">Sites feitos pela fábrica</span><span class="en">Sites made by the factory</span></h3>
-        <p><span class="pt">Cada demo é um site completo, gerado sob medida para um pequeno negócio. Escolha um para ver na tela.</span><span class="en">Each demo is a full site generated for a small business. Pick one to see it on screen.</span></p>
+        <p><span class="pt">Cada site foi gerado sob medida para um pequeno negócio. Escolha um e navegue por dentro dele aqui mesmo: role, clique, abra o cardápio.</span><span class="en">Each site was generated for a small business. Pick one and browse inside it right here: scroll, click, open the menu.</span></p>
+        <a class="mac-open mono" id="macOpen" href="#" target="_blank" rel="noopener"><span class="pt">Abrir em tela cheia ↗</span><span class="en">Open full screen ↗</span></a>
         <div class="seg" id="macTabs"></div>
       </div>
       <div class="mac-wrap" data-lit>
-        <div class="mac-screen"><div class="mac-bar"><i></i><i></i><i></i><span class="mono" id="macUrl"></span></div><video id="macVideo" class="mac-video" muted loop playsinline preload="none" hidden></video><iframe id="macFrame" title="Site demo" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+        <div class="mac-screen"><div class="mac-bar"><i></i><i></i><i></i><span class="mono" id="macUrl"></span></div><video id="macVideo" class="mac-video" muted loop playsinline preload="none" hidden></video><div class="mac-view" id="macView"><iframe id="macFrame" title="Site demo" loading="lazy"></iframe></div></div>
         <div class="mac-base"></div>
       </div>
     </article>
@@ -242,7 +281,7 @@
 <!-- ═════════ 06 · EU COMO PESSOA ═════════ -->
 <section id="me">
   <div class="wrap">
-    <div class="kick mono"><i></i><span class="pt">Seção 04 · EU COMO PESSOA</span><span class="en">Section 04 · ME, AS A PERSON</span></div>
+    <div class="kick mono"><i></i><span class="pt">Seção 05 · EU COMO PESSOA</span><span class="en">Section 05 · ME, AS A PERSON</span></div>
     <h2 class="title"><span class="pt">Além do currículo</span><span class="en">Beyond the résumé</span></h2>
     <p class="sub"><span class="pt">Sou autodidata: aprendi piano e inglês sozinho. Música, xadrez e piano são meus jeitos de pensar com calma. Jogue uma partida comigo.</span><span class="en">I am self-taught: I learned piano and English on my own. Music, chess and piano are how I think calmly. Play me at chess.</span></p>
     <div class="me-grid">
@@ -266,7 +305,7 @@
   <div class="wrap">
     <div class="bk-head">
       <div>
-        <div class="kick mono"><i></i><span class="pt">Seção 05 · Estante</span><span class="en">Section 05 · Bookshelf</span></div>
+        <div class="kick mono"><i></i><span class="pt">Seção 06 · Estante</span><span class="en">Section 06 · Bookshelf</span></div>
         <h2 class="bk-title"><span class="pt">Lidos e<br><em>recomendados.</em></span><span class="en">Read and<br><em>recommended.</em></span></h2>
       </div>
       <p class="bk-lead"><span class="pt">Os livros que eu já li e indico para quem quer construir coisas difíceis: hábitos, cabeça, matemática e risco.</span><span class="en">Books I have read and recommend to anyone who wants to build hard things: habits, mindset, math and risk.</span></p>
@@ -374,6 +413,7 @@
 <script src="js/extras-config.js"></script>
 <script type="module" src="js/main.js"></script>
 <script type="module" src="js/extras.js"></script>
+<script type="module" src="js/educacao.js"></script>
 <script src="js/player.js"></script>
 <script src="js/crew.js"></script>
 <script src="js/liquid.js"></script>

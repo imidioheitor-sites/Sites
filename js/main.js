@@ -33,7 +33,7 @@ function applyLang() {
   $$('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (v) el.innerHTML = v; });
   $('#heroChips').innerHTML = (T['hero.chips'][LANG]).map(c => `<span>${c}</span>`).join('');
   $('#fMsg').value = t('ct.ph.msg');
-  document.title = LANG === 'pt' ? 'Heitor Imídio — Engenharia, física e IA' : 'Heitor Imídio — Engineering, physics & AI';
+  document.title = LANG === 'pt' ? 'Heitor Imídio — Ciência da Computação, física e IA' : 'Heitor Imídio — Computer Science, physics & AI';
   $('#gate .gate-title').innerHTML = t('gate.title');
 }
 const US_STARS = (() => { let s = ''; for (let r = 0; r < 9; r++) { const n = r % 2 ? 5 : 6; for (let i = 0; i < n; i++) { const x = (r % 2 ? 42.7 : 21.3) + i * 42.7, y = 21.4 + r * 24.1; s += `<polygon transform="translate(${x} ${y})" points="0,-8 2.4,-2.5 8,-2.5 3.5,1.2 5,7 0,3.6 -5,7 -3.5,1.2 -8,-2.5 -2.4,-2.5"/>`; } } return s; })();
@@ -227,11 +227,12 @@ const PAL = [
 ];
 TECH.forEach((p, i) => Object.assign(p.theme, PAL[i % PAL.length]));
 const N = TECH.length; $('#tech').style.setProperty('--n', N - 1);
+const CALM = $('#tech').classList.contains('calm');
 const stage = $('#techStage'), swarm = new MiniSwarm($('#tCursors'));
 $('#tRail').innerHTML = TECH.map((p, i) => `<button data-i="${i}" aria-label="${pick(p.title)}"><i></i><em class="mono">${String(i + 1).padStart(2, '0')}</em><span>${p.word}</span></button>`).join('');
 let cubes = null;
-function mkCubes() { const S = window.HeluCubes; if (!S || cubes) return; try { const th = TECH[0].theme; cubes = S.create($('#tCubes'), { gridSize: 9, gap: .16, faceColor: th.face, edgeColor: th.edge, edgeWidth: 1.4, faceOpacity: th.fo, shading: .35, maxAngle: 50, radius: 3.2, perspective: .25, rippleColor: th.ac, intro: true }); } catch (e) { console.warn('cubes', e); } }
-function circuitRun() { const c = $('#tCircuit'); c.classList.remove('run'); void c.getBoundingClientRect(); c.classList.add('run'); }
+function mkCubes() { const S = window.HeluCubes; if (CALM || !S || cubes) return; try { const th = TECH[0].theme; cubes = S.create($('#tCubes'), { gridSize: 9, gap: .16, faceColor: th.face, edgeColor: th.edge, edgeWidth: 1.4, faceOpacity: th.fo, shading: .35, maxAngle: 50, radius: 3.2, perspective: .25, rippleColor: th.ac, intro: true }); } catch (e) { console.warn('cubes', e); } }
+function circuitRun() { if (CALM) return; const c = $('#tCircuit'); c.classList.remove('run'); void c.getBoundingClientRect(); c.classList.add('run'); }
 let techIdx = -1, imgTimer = null;
 function pipeHTML() {
   const pt = LANG === 'pt'; const rows = [['CLAUDE CODE', pt ? 'agentes' : 'agents'], ['ANTIGRAVITY', pt ? 'agentes' : 'agents'], ['OLLAMA', pt ? 'modelos locais' : 'local models'], ['GIT', pt ? 'branch por projeto' : 'branch per project'], ['VERCEL', pt ? 'deploy automático' : 'auto deploy']];
@@ -255,12 +256,12 @@ function startGlobe(cv) {
 }
 function setStrip(p, i) {
   stopGlobe(); $('#tGlobe')?.remove();
-  if (p.globe) { const cv = document.createElement('canvas'); cv.id = 'tGlobe'; cv.className = 't-globe'; cv.setAttribute('aria-label', 'Globo girando'); $('#tStrip').appendChild(cv); if (!RM) startGlobe(cv); else startGlobe(cv); }
+  if (p.globe && !CALM) { const cv = document.createElement('canvas'); cv.id = 'tGlobe'; cv.className = 't-globe'; cv.setAttribute('aria-label', 'Globo girando'); $('#tStrip').appendChild(cv); if (!RM) startGlobe(cv); else startGlobe(cv); }
   const el = $('#tImg'); el.className = 't-img' + (p.logo ? ' logo' : '') + (p.pipeline ? ' pipe' : ''); el.innerHTML = p.pipeline ? pipeHTML() : '';
   el.style.filter = p.pipeline || p.logo ? 'none' : p.filter || 'none';
   el.classList.remove('slide'); void el.offsetWidth; el.classList.add('slide');
   const set = k => { el.style.backgroundImage = p.imgs.length ? `url(img/${p.imgs[k % p.imgs.length]}.jpg)` : 'none'; };
-  set(0); clearInterval(imgTimer); if (p.imgs.length > 1) { let k = 0; imgTimer = setInterval(() => { k++; el.style.opacity = 0; setTimeout(() => { set(k); el.style.opacity = 1; }, 450); }, 3600); }
+  set(0); clearInterval(imgTimer); if (p.imgs.length > 1 && !CALM) { let k = 0; imgTimer = setInterval(() => { k++; el.style.opacity = 0; setTimeout(() => { set(k); el.style.opacity = 1; }, 450); }, 3600); }
 }
 function setTheme(p) {
   const th = p.theme; stage.style.setProperty('--bg', th.bg); stage.style.setProperty('--fg', th.fg); stage.style.setProperty('--ac', th.ac); stage.style.setProperty('--ac2', th.ac2); stage.style.setProperty('--strip', th.strip);
@@ -271,6 +272,7 @@ async function setProject(i, animate) {
   if (i === techIdx) return; const first = techIdx < 0; techIdx = i; const p = TECH[i];
   $$('#tRail button').forEach((b, k) => b.classList.toggle('on', k === i));
   $('#tCount').textContent = `${String(i + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
+  if ($('#tCount2')) $('#tCount2').textContent = `${String(i + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')} · ${p.word}`;
   setTheme(p); updateNav();
   const w = $('#tWord'); w.textContent = p.word; w.classList.remove('swap'); void w.offsetWidth; w.classList.add('swap');
   const bs = $$('[data-b]', stage); bs.forEach(b => b.classList.remove('in'));
@@ -283,7 +285,7 @@ async function setProject(i, animate) {
   if (!first) { Sfx.play('stinger', { vol: .5 }); Sfx.play('whoosh', { vol: .3 }); }
   const targets = [$('#tStrip'), ...bs];
   const reveal = el => { if (el.id === 'tStrip') $('#tImg').style.opacity = 1; else el.classList.add('in'); };
-  if (!animate || RM) { targets.forEach(reveal); return; }
+  if (!animate || RM || CALM) { requestAnimationFrame(() => targets.forEach(reveal)); return; }
   const mine = i; await swarm.run(targets, el => reveal(el), { sound: (n, k) => Sfx.play(n, { vol: .25, rate: 1 + k * .08, pan: (k - 3) / 4 }) });
   if (mine !== techIdx) return;
 }
@@ -350,7 +352,7 @@ if (HERO_SIMPLE) hero.classList.add('simple');
 })();
 function sectionAt() {
   const mid = scrollY + innerHeight * .5;
-  for (const id of ['contact', 'books', 'me', 'proj', 'tech', 'hero']) { const el = $('#' + id); if (mid >= el.offsetTop) return id; }
+  for (const id of ['contact', 'books', 'me', 'proj', 'tech', 'edu', 'hero']) { const el = $('#' + id); if (mid >= el.offsetTop) return id; }
   return 'hero';
 }
 function updateNav() {
@@ -458,10 +460,12 @@ window.__hi = { ignite, setProject, ink, ink2, layout };
   const go = i => {
     const it = list[i];
     if (it.video) { fr.hidden = true; fr.src = 'about:blank'; vd.hidden = false; vd.poster = it.poster || ''; vd.src = it.video; vd.play().catch(() => {}); url.textContent = it.label || it.name; }
-    else { vd.pause(); vd.hidden = true; fr.hidden = false; fr.src = it.url; url.textContent = it.url.replace(/^https?:\/\//, ''); }
+    else { vd.pause(); vd.hidden = true; fr.hidden = false; fr.src = it.url; const abs = new URL(it.url, location.href).href; url.textContent = abs.replace(/^https?:\/\//, '').replace(/\?.*$/, ''); const op = $('#macOpen'); if (op) op.href = abs; }
     $$('button', tabs).forEach((b, k) => b.classList.toggle('on', k === i));
   };
   $$('button', tabs).forEach(b => b.addEventListener('click', () => { Sfx.play('click', { vol: .5 }); go(+b.dataset.i); }));
+  /* o site abre em tamanho de computador (1440 x 900) e é reduzido para caber na tela do Mac */
+  const view = $('#macView'); if (view) { const fit = () => { view.style.setProperty('--k', view.clientWidth / 1440); }; fit(); new ResizeObserver(fit).observe(view); }
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { go(0); o.disconnect(); } }, { rootMargin: '300px' }).observe($('#macpanel'));
 })();
 

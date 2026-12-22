@@ -1,0 +1,7 @@
+/* Sites da fábrica (22/12/2026): o site de verdade dentro da tela do Mac, em tamanho de computador, navegável */
+.mac-view{--k:.5;position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:6px 6px 0 0;background:#fff}
+.mac-view #macFrame{position:absolute;left:0;top:0;width:1440px;height:900px;aspect-ratio:auto;border:0;border-radius:0;transform:scale(var(--k));transform-origin:0 0}
+.macpanel .seg button{padding:8px 13px;font-size:10.5px}
+.mac-open{display:inline-block;margin-top:16px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:inherit;opacity:.7;text-decoration:none;border-bottom:1px solid currentColor}
+.mac-open:hover{opacity:1}
+@media(max-width:700px){.mac-view{aspect-ratio:3/4}.mac-view #macFrame{width:390px;height:520px;transform:scale(calc(var(--k) * 1440 / 390))}}

@@ -1,45 +1,37 @@
 {
- "geradoEm": "2026-12-22T07:36:18Z",
- "fonte": "inicial",
+ "geradoEm": "2026-12-22T07:43:18Z",
+ "fonte": "maestri",
  "resumo": {
-  "agentesAtivos": 0,
-  "rodandoAgora": 0,
+  "agentesAtivos": 6,
+  "rodandoAgora": 1,
   "execs24h": 0,
-  "erros24h": 0,
-  "sitesProntos": 6
+  "erros24h": 2,
+  "sitesProntos": 4
  },
  "agentes": [
   {
    "id": "infra",
    "nome": "Maestro",
    "papel": "Orquestra o time no Maestri",
-   "estado": "idle",
+   "estado": "erro",
    "rodando": 0,
    "execs24h": 0,
-   "erros24h": 0,
-   "fluxosAtivos": 2,
-   "ultimaExec": null,
-   "avisos": [],
+   "erros24h": 1,
+   "fluxosAtivos": 0,
+   "ultimaExec": "2026-12-22T07:43:15Z",
+   "avisos": [
+    "Terminal 'Maestro' parado ou aguardando acao humana"
+   ],
    "fluxos": [
     {
      "id": "maestro",
      "nome": "Maestro",
-     "ativo": true,
+     "ativo": false,
      "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
+     "ultima": "2026-12-22T07:43:15Z",
+     "ultimoStatus": "erro",
      "execs24h": 0,
-     "erros24h": 0
-    },
-    {
-     "id": "resumo",
-     "nome": "Resumo do dia",
-     "ativo": true,
-     "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
-     "execs24h": 0,
-     "erros24h": 0
+     "erros24h": 1
     }
    ]
   },
@@ -51,8 +43,8 @@
    "rodando": 0,
    "execs24h": 0,
    "erros24h": 0,
-   "fluxosAtivos": 2,
-   "ultimaExec": null,
+   "fluxosAtivos": 1,
+   "ultimaExec": "2026-12-22T07:43:16Z",
    "avisos": [],
    "fluxos": [
     {
@@ -60,18 +52,8 @@
      "nome": "Seller",
      "ativo": true,
      "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
-     "execs24h": 0,
-     "erros24h": 0
-    },
-    {
-     "id": "pesquisa",
-     "nome": "Pesquisa",
-     "ativo": true,
-     "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
+     "ultima": "2026-12-22T07:43:16Z",
+     "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
     }
@@ -80,13 +62,13 @@
   {
    "id": "designer",
    "nome": "Designer",
-   "papel": "Direção de arte e imagens",
+   "papel": "Direcao de arte e imagens",
    "estado": "idle",
    "rodando": 0,
    "execs24h": 0,
    "erros24h": 0,
-   "fluxosAtivos": 4,
-   "ultimaExec": null,
+   "fluxosAtivos": 2,
+   "ultimaExec": "2026-12-22T07:43:16Z",
    "avisos": [],
    "fluxos": [
     {
@@ -94,18 +76,8 @@
      "nome": "Designer",
      "ativo": true,
      "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
-     "execs24h": 0,
-     "erros24h": 0
-    },
-    {
-     "id": "revisor",
-     "nome": "Revisor",
-     "ativo": true,
-     "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
+     "ultima": "2026-12-22T07:43:16Z",
+     "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
     },
@@ -114,18 +86,8 @@
      "nome": "Ativos",
      "ativo": true,
      "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
-     "execs24h": 0,
-     "erros24h": 0
-    },
-    {
-     "id": "antigravity",
-     "nome": "Antigravity",
-     "ativo": true,
-     "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
+     "ultima": "2026-12-22T07:43:16Z",
+     "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
     }
@@ -134,22 +96,34 @@
   {
    "id": "coder",
    "nome": "Coder",
-   "papel": "Constrói os sites",
-   "estado": "idle",
-   "rodando": 0,
+   "papel": "Constroi os sites",
+   "estado": "work",
+   "rodando": 1,
    "execs24h": 0,
-   "erros24h": 0,
+   "erros24h": 1,
    "fluxosAtivos": 3,
-   "ultimaExec": null,
-   "avisos": [],
+   "ultimaExec": "2026-12-22T07:43:17Z",
+   "avisos": [
+    "Terminal 'Coder (Claude)' parado ou aguardando acao humana"
+   ],
    "fluxos": [
     {
-     "id": "coder",
-     "nome": "Coder",
-     "ativo": true,
+     "id": "coder-claude-",
+     "nome": "Coder (Claude)",
+     "ativo": false,
      "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
+     "ultima": "2026-12-22T07:43:16Z",
+     "ultimoStatus": "erro",
+     "execs24h": 0,
+     "erros24h": 1
+    },
+    {
+     "id": "antigravity",
+     "nome": "Antigravity",
+     "ativo": true,
+     "rodando": true,
+     "ultima": "2026-12-22T07:43:16Z",
+     "ultimoStatus": "work",
      "execs24h": 0,
      "erros24h": 0
     },
@@ -158,18 +132,18 @@
      "nome": "Volume",
      "ativo": true,
      "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
+     "ultima": "2026-12-22T07:43:17Z",
+     "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
     },
     {
-     "id": "local",
+     "id": "local-ollama-",
      "nome": "Local (Ollama)",
      "ativo": true,
      "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
+     "ultima": "2026-12-22T07:43:17Z",
+     "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
     }
@@ -178,35 +152,49 @@
   {
    "id": "reacher",
    "nome": "Reacher",
-   "papel": "Único canal até o dono",
+   "papel": "Unico canal ate o dono",
    "estado": "idle",
    "rodando": 0,
    "execs24h": 0,
    "erros24h": 0,
    "fluxosAtivos": 0,
-   "ultimaExec": null,
-   "avisos": [],
+   "ultimaExec": "2026-12-22T07:43:17Z",
+   "avisos": [
+    "Sem terminal dedicado"
+   ],
    "fluxos": []
   },
   {
    "id": "watchdog",
    "nome": "Watchdog",
-   "papel": "Vigia se a fábrica está rodando",
-   "estado": "idle",
+   "papel": "Vigia se a fabrica esta rodando",
+   "estado": "erro",
    "rodando": 0,
    "execs24h": 0,
-   "erros24h": 0,
+   "erros24h": 1,
    "fluxosAtivos": 1,
-   "ultimaExec": null,
-   "avisos": [],
+   "ultimaExec": "2026-12-22T07:43:17Z",
+   "avisos": [
+    "Terminal 'Watchdog' parado ou aguardando acao humana"
+   ],
    "fluxos": [
     {
      "id": "watchdog",
      "nome": "Watchdog",
+     "ativo": false,
+     "rodando": false,
+     "ultima": "2026-12-22T07:43:17Z",
+     "ultimoStatus": "erro",
+     "execs24h": 0,
+     "erros24h": 1
+    },
+    {
+     "id": "watchdog-do-maestri",
+     "nome": "Watchdog do Maestri",
      "ativo": true,
      "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
+     "ultima": "2026-12-22T07:43:17Z",
+     "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
     }
@@ -215,13 +203,13 @@
   {
    "id": "verifier",
    "nome": "Verifier",
-   "papel": "Meta-organização e melhorias",
+   "papel": "Meta-organizacao e melhorias",
    "estado": "idle",
    "rodando": 0,
    "execs24h": 0,
    "erros24h": 0,
-   "fluxosAtivos": 1,
-   "ultimaExec": null,
+   "fluxosAtivos": 2,
+   "ultimaExec": "2026-12-22T07:43:18Z",
    "avisos": [],
    "fluxos": [
     {
@@ -229,8 +217,18 @@
      "nome": "Verifier",
      "ativo": true,
      "rodando": false,
-     "ultima": null,
-     "ultimoStatus": null,
+     "ultima": "2026-12-22T07:43:17Z",
+     "ultimoStatus": "idle",
+     "execs24h": 0,
+     "erros24h": 0
+    },
+    {
+     "id": "revisor",
+     "nome": "Revisor",
+     "ativo": true,
+     "rodando": false,
+     "ultima": "2026-12-22T07:43:18Z",
+     "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
     }
@@ -238,20 +236,41 @@
   },
   {
    "id": "posvenda",
-   "nome": "Pós-venda",
-   "papel": "Entrega e suporte pós-venda",
+   "nome": "Pos-venda",
+   "papel": "Entrega e suporte pos-venda",
    "estado": "idle",
    "rodando": 0,
    "execs24h": 0,
    "erros24h": 0,
-   "fluxosAtivos": 0,
-   "ultimaExec": null,
+   "fluxosAtivos": 2,
+   "ultimaExec": "2026-12-22T07:43:18Z",
    "avisos": [],
-   "fluxos": []
+   "fluxos": [
+    {
+     "id": "resumo-do-dia",
+     "nome": "Resumo do dia",
+     "ativo": true,
+     "rodando": false,
+     "ultima": "2026-12-22T07:43:18Z",
+     "ultimoStatus": "idle",
+     "execs24h": 0,
+     "erros24h": 0
+    },
+    {
+     "id": "pesquisa",
+     "nome": "Pesquisa",
+     "ativo": true,
+     "rodando": false,
+     "ultima": "2026-12-22T07:43:18Z",
+     "ultimoStatus": "idle",
+     "execs24h": 0,
+     "erros24h": 0
+    }
+   ]
   }
  ],
  "funil": {
-  "Sites prontos": 6
+  "Sites prontos": 4
  },
  "atividade": []
 }

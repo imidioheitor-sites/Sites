@@ -67,3 +67,5 @@
   #tech.calm .t-rail button span{display:none}
   #tech.calm .t-rail button em{margin:0}
 }
+#tech.calm .t-img{filter:none!important}
+@media(min-width:901px){#tech.calm .t-pick{right:250px}}

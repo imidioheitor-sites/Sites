@@ -84,12 +84,12 @@ function buildTracks() {
     (narrow() ? t.sec.dataset.trackM : t.sec.dataset.track).split(';').forEach(s => {
       const [x, y, r] = s.replace('@', '').split(','), X = x / 100 * w, Y = y[0] === 't' ? +y.slice(1) : y[0] === 'b' ? h - y.slice(1) : y / 100 * h; /* t60 = 60 px do topo, b60 = 60 px do fim */
       if (s[0] !== '@') return pts.push([X, Y]);
-      for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 4, k = r * (1 - i / 40 * .6); pts.push([X - +r + Math.cos(a) * k, Y + Math.sin(a) * k + i * .6]); }
+      for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 4, k = r * (1 - i / 40 * .6), p = [X - +r + Math.cos(a) * k, Y + Math.sin(a) * k + i * .6]; if (i % 40 === 0) p.down = true; /* entra e sai do laço na vertical, sem quina */ pts.push(p); }
     });
     let d = `M${pts[0]}`;
     for (let i = 0; i < pts.length - 1; i++) {
       const a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[i + 1], e = pts[Math.min(pts.length - 1, i + 2)], m = Math.hypot(c[0] - b[0], c[1] - b[1]);
-      const v = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[0] - p[0]) / l * m / 3, (q[1] - p[1]) / l * m / 3]; }, t1 = v(a, c), t2 = v(b, e);
+      const v = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[0] - p[0]) / l * m / 3, (q[1] - p[1]) / l * m / 3]; }, t1 = b.down ? [0, m / 3] : v(a, c), t2 = c.down ? [0, m / 3] : v(b, e);
       d += `C${(b[0] + t1[0]).toFixed(1)},${(b[1] + t1[1]).toFixed(1)} ${(c[0] - t2[0]).toFixed(1)},${(c[1] - t2[1]).toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`;
     }
     t.path.setAttribute('d', d); t.len = t.path.getTotalLength(); t.path.style.strokeDasharray = t.len; t.s = -1;

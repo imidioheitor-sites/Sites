@@ -18,6 +18,15 @@ function relabel(s,sub,color){const u=s.userData;if(u.sub===sub&&u.color===color
 // estrelas
 {const n=leve?500:1400,p=new Float32Array(n*3);for(let i=0;i<n;i++){const r=40+Math.random()*60,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);p[i*3]=r*Math.sin(b)*Math.cos(a);p[i*3+1]=Math.abs(r*Math.cos(b))*.8+2;p[i*3+2]=r*Math.sin(b)*Math.sin(a)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({size:.22,color:0xcfc8ff,map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})))}
+// galáxia ao fundo (adaptada do efeito "Gerador de galáxias" do Reverse Engineering)
+const GU={uT:{value:0},uS:{value:R.getPixelRatio()}};
+{const N=leve?40000:110000,A=4,pos=new Float32Array(N*3),cl=new Float32Array(N*3),sc=new Float32Array(N),a=new THREE.Color('#ff7a3d'),b=new THREE.Color('#3d6bff');
+ for(let i=0;i<N;i++){const r=Math.pow(Math.random(),1.6)*7+.05,br=(i%A)/A*6.283,rr=()=>Math.pow(Math.random(),3)*(Math.random()<.5?1:-1)*.35*r;pos.set([Math.cos(br)*r+rr(),rr()*.45,Math.sin(br)*r+rr()],i*3);const m=a.clone().lerp(b,Math.min(r/6,1));if(Math.random()<.02)m.setRGB(1,1,1);cl.set([m.r,m.g,m.b],i*3);sc[i]=Math.random()}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(cl,3));g.setAttribute('aS',new THREE.BufferAttribute(sc,1));
+ const gx=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:GU,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,
+  vertexShader:`uniform float uT,uS;attribute float aS;varying vec3 vC;void main(){vec3 p=position;float r=length(p.xz);float a=atan(p.z,p.x)+1.1*r*.5+uT*(1.4/(r+.6));p.xz=vec2(cos(a),sin(a))*r;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=(4.+aS*10.)*uS/-mv.z;vC=color*(1.+1.5*exp(-r*1.1));}`,
+  fragmentShader:`varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);float s=pow(max(0.,1.-d*2.),2.5);gl_FragColor=vec4(vC*s*.8,1.);}`}));
+ gx.scale.setScalar(6);gx.position.set(0,34,-70);gx.rotation.x=.5;S.add(gx)}
 const floor=new THREE.Mesh(new THREE.CircleGeometry(60,64),new THREE.MeshBasicMaterial({color:0x14121f}));floor.rotation.x=-Math.PI/2;floor.position.y=-.6;S.add(floor);
 const grid=new THREE.GridHelper(80,40,0x3a3470,0x221f44);grid.position.y=-.55;S.add(grid);
 // boneco voxel
@@ -81,7 +90,7 @@ function clique(e){const r=el.getBoundingClientRect();mp.set((e.clientX-r.left)/
 function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);el.style.width='100%';el.style.height='100%';cam.aspect=w/h;cam.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(host);
 const clock=new THREE.Clock();let run=true;
-function frame(){requestAnimationFrame(frame);if(document.hidden||!host.offsetParent)return;const t=clock.getElapsedTime(),dt=Math.min(.05,clock.getDelta()||.016);
+function frame(){requestAnimationFrame(frame);if(document.hidden||!host.offsetParent)return;const t=clock.getElapsedTime();GU.uT.value=t*.06;const dt=Math.min(.05,clock.getDelta()||.016);
   if(!drag&&performance.now()-lastIn>6000&&!focus)tyaw+=.0016;
   yaw+=(tyaw-yaw)*.08;pitch+=(tpitch-pitch)*.08;dist+=(tdist-dist)*.06;tgt.lerp(ttgt,.06);
   cam.position.set(tgt.x+Math.sin(yaw)*Math.cos(pitch)*dist,tgt.y+Math.sin(pitch)*dist,tgt.z+Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(tgt.x,tgt.y+1,tgt.z);

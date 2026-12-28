@@ -18,6 +18,7 @@ function setLang(l) {
   $$('[data-pt]').forEach(e => { e.innerHTML = l === 'pt' ? e.dataset.pt : e._en; });
   $$('[data-pta]').forEach(e => { const k = e.tagName === 'IMG' ? 'alt' : 'aria-label'; e._ea ??= e.getAttribute(k); e.setAttribute(k, l === 'pt' ? e.dataset.pta : e._ea); });
   $('#lang').textContent = l === 'pt' ? 'EN' : 'PT'; $('#lang').setAttribute('aria-label', l === 'pt' ? 'View in English' : 'Ver em português');
+  $$('a[href="resume.html"],a[href="curriculo.html"]').forEach(x => x.setAttribute('href', l === 'pt' ? 'curriculo.html' : 'resume.html'));
   $$('[data-split]').forEach(split); $$('[data-reveal]').forEach(words);
   onLang.forEach(f => f());
 }
@@ -27,10 +28,11 @@ function words(p) { p.innerHTML = p.textContent.split(' ').map(w => `<span class
 
 /* ───── menu ───── */
 const nav = $('#nav'), menu = $('#menu'), burger = $('#burger');
-function toggleMenu(o) { menu.classList.toggle('open', o); nav.classList.toggle('menu', o); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; }
+function toggleMenu(o) { menu.classList.toggle('open', o); nav.classList.toggle('menu', o); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; $('#top').inert = o; if (o) setTimeout(() => $('a', menu).focus(), 60); }
 burger.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
 menu.addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { toggleMenu(false); burger.focus(); } });
+addEventListener('resize', () => { if (innerWidth > 1020 && menu.classList.contains('open')) toggleMenu(false); });
 
 /* ───── nome: a largura das letras responde ao cursor e a linha sempre fecha na mesma medida ───── */
 const name = $('#name'), W = $$('.w', name); let letters = [], nameF = [];
@@ -78,11 +80,13 @@ const NS = 'http://www.w3.org/2000/svg', tracks = $$('[data-track]').map(sec => 
   const path = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', 8); svg.append(path, dot); sec.prepend(svg);
   return { sec, path, dot, len: 0, w: 0, h: 0 };
 });
-function buildTracks() {
-  for (const t of tracks) {
-    const w = t.sec.clientWidth, h = t.sec.clientHeight; if (w === t.w && h === t.h) continue; t.w = w; t.h = h;
+const slim = () => innerWidth <= 1020; /* mesmas larguras em que as seções viram uma coluna */
+/* um rastro por quadro, só quando a seção está perto: medir o caminho custa caro */
+function buildTrack(t) {
+  {
+    const w = t.sec.clientWidth, h = t.sec.clientHeight; t.dirty = false; if (w === t.w && h === t.h) return false; t.w = w; t.h = h;
     const pts = [];
-    (narrow() ? t.sec.dataset.trackM : t.sec.dataset.track).split(';').forEach(s => {
+    (slim() ? t.sec.dataset.trackM : t.sec.dataset.track).split(';').forEach(s => {
       const [x, y, r] = s.replace('@', '').split(','), X = x / 100 * w, Y = y[0] === 't' ? +y.slice(1) : y[0] === 'b' ? h - y.slice(1) : y / 100 * h; /* t60 = 60 px do topo, b60 = 60 px do fim */
       if (s[0] !== '@') return pts.push([X, Y]);
       for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 4, k = r * (1 - i / 40 * .6), p = [X - +r + Math.cos(a) * k, Y + Math.sin(a) * k + i * .6]; if (i % 40 === 0) p.down = true; /* entra e sai do laço na vertical, sem quina */ pts.push(p); }
@@ -95,20 +99,24 @@ function buildTracks() {
     }
     t.path.setAttribute('d', d); t.len = t.path.getTotalLength(); t.path.style.strokeDasharray = t.len; t.s = -1;
     /* tabela altura → comprimento, para a ponta acompanhar a rolagem */
-    t.tab = []; let my_ = 0; for (let i = 0; i <= 160; i++) { const y = t.path.getPointAtLength(t.len * i / 160).y; my_ = Math.max(my_, y); t.tab.push(my_); }
+    t.tab = []; let my_ = 0; for (let i = 0; i <= 80; i++) { const y = t.path.getPointAtLength(t.len * i / 80).y; my_ = Math.max(my_, y); t.tab.push(my_); }
   }
+  return true;
 }
 function drawTracks() {
+  let built = false;
   for (const t of tracks) {
+    const r = t.sec.getBoundingClientRect(); if (r.top > innerHeight * 1.6 || r.bottom < -innerHeight * .6) continue;
+    if (t.dirty && !built) built = buildTrack(t);
     if (!t.len) continue;
-    const y = innerHeight * .72 - t.sec.getBoundingClientRect().top; let s;
-    if (reduced || y >= t.h) s = t.len; else if (y <= 0) s = 0; else { const i = t.tab.findIndex(v => v >= y); s = t.len * (i < 0 ? 160 : i) / 160; }
+    const y = innerHeight * .72 - r.top; let s;
+    if (reduced || y >= t.h) s = t.len; else if (y <= 0) s = 0; else { const i = t.tab.findIndex(v => v >= y); const a = t.tab[i - 1] ?? 0, k = i > 0 ? i - 1 + (y - a) / (t.tab[i] - a || 1) : i < 0 ? 80 : 0; s = t.len * k / 80; }
     if (t.s < 0) t.s = s; t.s += (s - t.s) * .14; if (Math.abs(s - t.s) < .5) t.s = s; if (t.s === t.d) continue; t.d = t.s;
     t.path.style.strokeDashoffset = t.len - t.s; const live = t.s > 1 && t.s < t.len - 1; t.dot.style.display = live ? '' : 'none';
     if (live) { const p = t.path.getPointAtLength(t.s); t.dot.setAttribute('cx', p.x); t.dot.setAttribute('cy', p.y); }
   }
 }
-const sizes = new ResizeObserver(() => buildTracks()); tracks.forEach(t => sizes.observe(t.sec));
+const sizes = new ResizeObserver(es => es.forEach(e => { tracks.find(t => t.sec === e.target).dirty = true; })); tracks.forEach(t => sizes.observe(t.sec));
 
 /* ───── rolagem ───── */
 const secs = $$('main>section'), links = $$('#menu a');
@@ -170,7 +178,13 @@ const PHOTOS = [
   ['aero-museu', 640, 640, 'At an open-air aviation museum', 'Em um museu de aviação ao ar livre'],
   ['nd-1', 1050, 1400, 'The envelope from Notre Dame', 'O envelope da Notre Dame'],
   ['zurique-museu', 844, 1500, 'Swiss National Museum, Zurich', 'Museu Nacional Suíço, Zurique']];
-onLang.push(() => { $('#photos').innerHTML = PHOTOS.map(([f, w, h, en, pt]) => `<figure><img src="img/${f}.jpg" width="${w}" height="${h}" loading="lazy" alt="${L(en, pt)}"><figcaption>${L(en, pt)}</figcaption></figure>`).join(''); });
+onLang.push(() => { $('#photos').innerHTML = PHOTOS.map(([f, w, h, en, pt], i) => `<figure><button type="button" class="ph" data-i="${i}"><img src="img/${f}.jpg" width="${w}" height="${h}" loading="lazy" alt="${L(en, pt)}"></button><figcaption>${L(en, pt)}</figcaption></figure>`).join(''); });
+/* foto ampliada */
+const lb = $('#lb'); let li = 0;
+function showPhoto(i) { li = (i + PHOTOS.length) % PHOTOS.length; const [f, w, h, en, pt] = PHOTOS[li], im = $('img', lb); im.width = w; im.height = h; im.src = `img/${f}.jpg`; im.alt = $('p', lb).textContent = L(en, pt); if (!lb.open) lb.showModal(); }
+$('#photos').addEventListener('click', e => { const b = e.target.closest('.ph'); if (b) showPhoto(+b.dataset.i); });
+lb.addEventListener('click', e => { const g = e.target.closest('[data-g]'); if (g && +g.dataset.g) showPhoto(li + +g.dataset.g); else if (g || e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) showPhoto(li + d); });
 $$('[data-for]').forEach(b => b.addEventListener('click', () => { const s = $('#' + b.dataset.for); s.scrollBy({ left: b.dataset.d * s.clientWidth * .7, behavior: reduced ? 'auto' : 'smooth' }); }));
 
 /* ───── câmara jogável ───── */
@@ -214,7 +228,7 @@ if (!reduced) { tc.addEventListener('pointermove', e => { const r = tc.getBoundi
 
 /* ───── livros ───── */
 let bi = 0, bp = 0; const HB = [300, 268, 330, 286], CB = ['#ff4a2a', '#1a2bd6', '#0f7a4d', '#0a0f45'];
-function drawShelf() { $('#shelf').innerHTML = BOOKS.map((b, i) => `<button type="button" role="tab" aria-selected="${i === bi}" data-i="${i}" style="--h:${HB[i]}px;--c1:${CB[i]};--c2:${i ? '#fff' : '#080c3a'}">${b.t[lang]}</button>`).join(''); }
+function drawShelf() { $('#shelf').innerHTML = BOOKS.map((b, i) => `<button type="button" role="tab" aria-selected="${i === bi}" tabindex="${i === bi ? 0 : -1}" data-i="${i}" style="--h:${HB[i]}px;--c1:${CB[i]};--c2:${i ? '#fff' : '#080c3a'}">${b.t[lang]}</button>`).join(''); }
 function drawBook(dir) {
   const b = BOOKS[bi]; $('#book').style.setProperty('--c1', CB[bi]); $('#book').style.setProperty('--c2', bi ? '#fff' : '#080c3a');
   $('#book').innerHTML = `<div class="pg l"><b>${b.t[lang]}</b><span>${b.a}</span></div><div class="pg r"><p>${b.q[bp][lang]}</p></div>` + (dir && !reduced ? `<i class="flip${dir < 0 ? ' back' : ''}"></i>` : '');
@@ -223,6 +237,7 @@ function drawBook(dir) {
 const turn = d => { const n = BOOKS[bi].q.length; bp += d; if (bp >= n) { bi = (bi + 1) % BOOKS.length; bp = 0; } if (bp < 0) { bi = (bi + BOOKS.length - 1) % BOOKS.length; bp = BOOKS[bi].q.length - 1; } drawShelf(); drawBook(d); };
 $('#bNext').addEventListener('click', () => turn(1)); $('#bPrev').addEventListener('click', () => turn(-1));
 $('#shelf').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { bi = +b.dataset.i; bp = 0; drawShelf(); drawBook(1); $(`#shelf [data-i="${bi}"]`).focus(); } });
+$('#shelf').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); bi = (bi + d + BOOKS.length) % BOOKS.length; bp = 0; drawShelf(); drawBook(d); $(`#shelf [data-i="${bi}"]`).focus(); } });
 onLang.push(() => { drawShelf(); drawBook(); });
 
 /* ───── contato ───── */
@@ -243,11 +258,11 @@ if (!reduced && matchMedia('(hover:hover)').matches) {
 /* ───── 3D só quando chega perto ───── */
 const lazy = (sel, f) => { const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); f().catch(err => console.warn(sel, err)); } }, { rootMargin: '700px' }); io.observe($(sel)); };
 lazy('#dome', async () => (await import('./dome.js')).dome($('#dome')));
-lazy('#chessBoard', async () => { const c = (await import('./chess.js')).chess({ host: $('#chessBoard'), status: $('#chessStatus'), again: $('#chessNew'), L }); onLang.push(c.say); });
+lazy('#chessBoard', async () => { const c = (await import('./chess.js')).chess({ host: $('#chessBoard'), status: $('#chessStatus'), again: $('#chessNew'), form: $('#chessType'), L }); onLang.push(c.say); });
 
 /* ───── partida ───── */
 setLang(wanted === 'pt' ? 'pt' : 'en'); if (new URLSearchParams(location.search).has('l')) store.set('lang', lang); /* o currículo volta para o mesmo idioma */
-document.fonts.load('800 100px Anybody').then(() => { fitName(); buildTracks(); onScroll(); });
+document.fonts.load('800 100px Anybody').then(() => { fitName(); onScroll(); });
 fitName(); onScroll();
 /* no celular, o retrato ocupa o espaço que sobra entre o nome e o texto */
 function fitMe() { hero.style.setProperty('--sayh', say.offsetHeight + 4 + 'px'); hero.style.setProperty('--meh', Math.max(130, $('.pin').clientHeight - say.offsetHeight - 24 - name.offsetTop - name.offsetHeight + 34) + 'px'); }

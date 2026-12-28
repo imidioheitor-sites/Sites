@@ -41,7 +41,7 @@
   <div class="pin">
     <canvas id="heroChamber" aria-hidden="true"></canvas>
     <h1 class="name" id="name" data-reactbits="TextPressure" aria-label="Heitor Imídio"><span class="w" aria-hidden="true">Heitor</span><span class="w" aria-hidden="true">Imídio</span></h1>
-    <img class="me" id="me" src="v3/img/heitor-cern.webp" width="678" height="1134" alt="Heitor smiling in a red hard hat and red jacket at CERN" >
+    <img class="me" id="me" src="v3/img/heitor-cern.webp" width="678" height="1134" alt="Heitor smiling in a red hard hat and red jacket at CERN" data-pta="Heitor sorrindo de capacete e jaqueta vermelhos no CERN" >
     <div class="say" id="say">
       <p class="big" data-pt="Estudo ciência da computação na Notre Dame e construo coisas que precisam funcionar: um agente de IA usado em todo o Brasil, uma câmara que flagrou raios cósmicos e 1.500 brinquedos impressos em 3D.">I study computer science at Notre Dame and build things that have to work: an AI agent used across Brazil, a chamber that caught cosmic rays, and 1,500 3D-printed toys.</p>
       <p class="ask" data-pt="Procuro estágio para o verão de 2027 em software, IA ou dados.">I’m looking for a summer 2027 internship in software, AI or data.</p>
@@ -79,7 +79,7 @@
         <p class="big" data-reactbits="ScrollReveal" data-reveal data-pt="Ajudo a transformar dados de sinistros médicos em tabelas nas quais um plano de saúde pode confiar.">I help turn messy medical claims into tables a health plan can trust.</p>
         <p data-pt="A Horuss atende mais de 25 planos de saúde e 4 milhões de vidas. Trabalho nos pipelines em Databricks com Python, SQL e PySpark, e na entrada de novos clientes por branch e pull request. Mude a etapa para ver o que acontece com uma linha.">Horuss serves 25+ health plans and 4M+ lives. I work on its Databricks pipelines in Python, SQL and PySpark, and help onboard new clients through branches and pull requests. Switch the layer to see what happens to a row.</p>
         <div class="medal" id="medal" data-reactbits="Stepper">
-          <div class="steps" role="tablist" aria-label="Data layers">
+          <div class="steps" role="tablist" aria-label="Data layers" data-pta="Etapas dos dados">
             <button role="tab" type="button" data-s="0" aria-selected="true" data-pt="Bronze: como chega">Bronze: as it arrives</button>
             <button role="tab" type="button" data-s="1" aria-selected="false" data-pt="Prata: padronizado">Silver: standardized</button>
             <button role="tab" type="button" data-s="2" aria-selected="false" data-pt="Ouro: pronto para decidir">Gold: ready to decide</button>
@@ -104,7 +104,7 @@
   <div class="wall">
     <div class="wrap"><h3 class="h3" data-pt="Sites que saíram da fábrica. Clique e navegue neles.">Sites that came out of the factory. Click one and browse it.</h3></div>
     <div class="strip" id="sites" tabindex="0" aria-label="Sites"></div>
-    <div class="wrap strip-b"><p class="note" data-pt="Inclui demonstrações e lojas-conceito que fiz por conta própria. Os sites estão em português.">Includes demos and concept stores I made on my own initiative. The sites are in Portuguese.</p><span class="arrows"><button type="button" data-for="sites" data-d="-1" aria-label="Previous">←</button><button type="button" data-for="sites" data-d="1" aria-label="Next">→</button></span></div>
+    <div class="wrap strip-b"><p class="note" data-pt="Inclui demonstrações e lojas-conceito que fiz por conta própria. Os sites estão em português.">Includes demos and concept stores I made on my own initiative. The sites are in Portuguese.</p><span class="arrows"><button type="button" data-for="sites" data-d="-1" aria-label="Previous" data-pta="Anterior">←</button><button type="button" data-for="sites" data-d="1" aria-label="Next" data-pta="Próximo">→</button></span></div>
   </div>
 </section>
 
@@ -117,10 +117,10 @@
       <dl class="facts">
         <div><dt data-pt="Bacharelado em ciência da computação">B.S. in Computer Science</dt><dd data-pt="University of Notre Dame, formatura prevista para maio de 2030. Bolsista do Transformational Leaders Program.">University of Notre Dame, expected May 2030. Transformational Leaders Program scholar.</dd></div>
         <div><dt data-pt="Diploma do International Baccalaureate">International Baccalaureate diploma</dt><dd data-pt="Colégio Arena, Goiânia, dezembro de 2025.">Colégio Arena, Goiânia, December 2025.</dd></div>
-        <div><dt data-pt="Prêmios">Honors</dt><dd data-pt="Ouro na IYPT Brasil, prata na Copa do Mundo da IYPT, melhor delegado no Harvard Summit of the Americas e três pratas na Olimpíada Brasileira de Astronomia.">Gold at IYPT Brasil, silver at the IYPT World Cup, best delegate at the Harvard Summit of the Americas, and three silvers at the Brazilian Astronomy Olympiad.</dd></div>
+        <div><dt data-pt="Prêmios">Honors</dt><dd data-pt="Ouro no IYPT Brasil, prata na Copa do Mundo do IYPT, melhor delegado no Harvard Summit of the Americas e três pratas na Olimpíada Brasileira de Astronomia.">Gold at IYPT Brasil, silver at the IYPT World Cup, best delegate at the Harvard Summit of the Americas, and three silvers at the Brazilian Astronomy Olympiad.</dd></div>
       </dl>
     </div>
-    <figure class="dome"><div id="dome" role="img" aria-label="3D model of the Golden Dome"></div><figcaption data-pt="O Golden Dome, em Notre Dame. Arraste para girar.">The Golden Dome at Notre Dame. Drag to turn it.</figcaption></figure>
+    <figure class="dome"><div id="dome" role="img" aria-label="3D model of the Golden Dome" data-pta="Modelo 3D do Golden Dome"></div><figcaption data-pt="O Golden Dome, em Notre Dame. Arraste para girar.">The Golden Dome at Notre Dame. Drag to turn it.</figcaption></figure>
   </div>
 </section>
 
@@ -134,7 +134,7 @@
     </div>
 
     <div class="lab" id="lab" data-especial="cloud-chamber" data-heitor="cloud-chamber">
-      <div class="lab-v"><canvas id="sim" role="img" aria-label="Cloud chamber simulation"></canvas><p class="verdict" id="verdict" aria-live="polite"></p></div>
+      <div class="lab-v"><canvas id="sim" role="img" aria-label="Cloud chamber simulation" data-pta="Simulação da câmara de nuvem"></canvas><p class="verdict" id="verdict" aria-live="polite"></p></div>
       <div class="lab-c">
         <p class="count"><b id="caught" data-reactbits="Counter">0</b> <span data-pt="de 9 múons">of 9 muons</span></p>
         <p class="how" data-pt="Clique nos rastros longos, finos e quase retos. São múons.">Click the long, thin, nearly straight tracks. Those are muons.</p>
@@ -146,15 +146,15 @@
       </div>
     </div>
 
-    <figure class="muon"><img src="img/muon-still.jpg" width="976" height="376" loading="lazy" alt="Frame from the cloud chamber video showing white condensation tracks"><figcaption data-pt="A nossa câmara de verdade: quadro do vídeo em que apareceu o primeiro múon.">Our real chamber: a frame from the video where the first muon showed up.</figcaption></figure>
+    <figure class="muon"><img src="img/muon-still.jpg" width="976" height="376" loading="lazy" alt="Frame from the cloud chamber video showing white condensation tracks" data-pta="Quadro do vídeo da câmara de nuvem com rastros brancos de condensação"><figcaption data-pt="A nossa câmara de verdade: quadro do vídeo em que apareceu o primeiro múon.">Our real chamber: a frame from the video where the first muon showed up.</figcaption></figure>
 
     <div class="iypt">
       <div>
         <h3 class="h3" data-pt="Física como esporte de equipe">Physics as a team sport</h3>
-        <p class="big" data-pt="Fui capitão do time que ganhou o ouro na IYPT Brasil, o torneio nacional de física.">I captained the team that won gold at IYPT Brasil, the national physics tournament.</p>
+        <p class="big" data-pt="Fui capitão do time que ganhou o ouro no IYPT Brasil, o torneio nacional de física.">I captained the team that won gold at IYPT Brasil, the national physics tournament.</p>
         <p data-pt="Na Copa do Mundo, fui suplente da seleção e desenvolvi quatro dos cinco experimentos por trás da prata, o melhor resultado da história do Brasil. Foram seis artigos de cerca de 14 páginas sobre mecânica, aerodinâmica e eletromagnetismo, defendidos em debate formal. Terminei como 6º melhor estudante de física do país.">At the World Cup I was Team Brazil’s alternate and developed four of the five experiments behind the silver, the country’s best result ever. That meant six papers of about 14 pages on mechanics, aerodynamics and electromagnetism, defended in formal debate. I finished as the 6th best physics student in Brazil.</p>
       </div>
-      <div class="pics" data-reactbits="TiltedCard"><img data-tilt src="img/iypt-1.jpg" loading="lazy" width="1053" height="1400" alt="Heitor biting his medal at the physics tournament"><img data-tilt src="img/iypt-3.jpg" loading="lazy" width="1148" height="1400" alt="Heitor in a suit standing in front of rockets"></div>
+      <div class="pics" data-reactbits="TiltedCard"><img data-tilt src="img/iypt-1.jpg" loading="lazy" width="1053" height="1400" alt="Heitor biting his medal at the physics tournament" data-pta="Heitor mordendo a medalha no torneio de física"><img data-tilt src="v3/img/iypt-3.webp" loading="lazy" width="990" height="1300" alt="Heitor in a suit standing in front of rockets" data-pta="Heitor de terno na frente de foguetes"></div>
     </div>
   </div>
 </section>
@@ -162,30 +162,30 @@
 <!-- PESSOAS -->
 <section class="sec red" id="people" data-track="40,0;8,t60;2.4,t140;@3.4,20,20;2,40;3,62;2,b190;50,b0" data-track-m="40,0;2,t58;2,50;2,b110;50,b0">
   <div class="wrap">
-    <h2 class="h" data-split data-pt="Engenharia só conta quando chega em alguém">Engineering counts when it reaches someone</h2>
+    <h2 class="h" data-split data-pt="Engenharia só conta quando chega a alguém">Engineering counts when it reaches someone</h2>
     <div class="pj">
       <div>
         <p class="big" data-pt="Cofundei e presidi a Projetei, uma ONG de impressão 3D. Uma equipe de 110 pessoas produziu e entregou brinquedos a crianças.">I co-founded and led Projetei, a 3D-printing nonprofit. A team of 110 people made toys and delivered them to children.</p>
         <p data-pt="Uma parceria com um vereador trouxe cerca de US$ 30 mil em doações, e o time foi homenageado na Câmara Municipal de Goiânia.">A partnership with a city council member brought in about US$30,000 in donations, and the team was honored at Goiânia’s City Council.</p>
       </div>
-      <figure class="toys" data-reactbits="DotGrid"><canvas id="toys" role="img" aria-label="2,000 squares, 1,500 of them filled"></canvas><figcaption><b data-reactbits="CountUp" data-count="1500">1,500</b> <span data-pt="brinquedos impressos. Cada quadrado é uma das 2.000 inscrições recebidas.">toys printed. Each square is one of the 2,000 submissions we received.</span></figcaption></figure>
+      <figure class="toys" data-reactbits="DotGrid"><canvas id="toys" role="img" aria-label="2,000 squares, 1,500 of them filled" data-pta="2.000 quadrados, 1.500 deles preenchidos"></canvas><figcaption><b data-reactbits="CountUp" data-count="1500">1,500</b> <span data-pt="brinquedos impressos. Cada quadrado é uma das 2.000 inscrições recebidas.">toys printed. Each square is one of the 2,000 submissions we received.</span></figcaption></figure>
     </div>
     <div class="mos" data-reactbits="Masonry">
-      <figure><img src="img/projetei-9.jpg" loading="lazy" width="1400" height="933" alt="Students laughing while handling a printed toy"><figcaption data-pt="Estudantes com um dos brinquedos">Students with one of the toys</figcaption></figure>
-      <figure><img src="img/projetei-6.jpg" loading="lazy" width="822" height="1400" alt="Colorful 3D-printed toys on a table"><figcaption data-pt="Peças saídas da impressora">Fresh off the printer</figcaption></figure>
-      <figure><img src="img/projetei-1.jpg" loading="lazy" width="1161" height="770" alt="The team holding certificates at the City Council"><figcaption data-pt="Homenagem na Câmara Municipal">Honored at the City Council</figcaption></figure>
-      <figure><img src="img/projetei-5.jpg" loading="lazy" width="1400" height="933" alt="3D printer on a workbench"><figcaption data-pt="Uma das impressoras">One of the printers</figcaption></figure>
+      <figure><img src="img/projetei-9.jpg" loading="lazy" width="1400" height="933" alt="Students laughing while handling a printed toy" data-pta="Estudantes rindo com um brinquedo impresso nas mãos"><figcaption data-pt="Estudantes com um dos brinquedos">Students with one of the toys</figcaption></figure>
+      <figure><img src="img/projetei-6.jpg" loading="lazy" width="822" height="1400" alt="Colorful 3D-printed toys on a table" data-pta="Brinquedos coloridos impressos em 3D sobre uma mesa"><figcaption data-pt="Peças saídas da impressora">Fresh off the printer</figcaption></figure>
+      <figure><img src="img/projetei-1.jpg" loading="lazy" width="1161" height="770" alt="The team holding certificates at the City Council" data-pta="O time com certificados na Câmara Municipal"><figcaption data-pt="Homenagem na Câmara Municipal">Honored at the City Council</figcaption></figure>
+      <figure><img src="img/projetei-5.jpg" loading="lazy" width="1400" height="933" alt="3D printer on a workbench" data-pta="Impressora 3D em uma bancada"><figcaption data-pt="Uma das impressoras">One of the printers</figcaption></figure>
     </div>
   </div>
   <div class="stage">
-    <img src="img/gala-3.jpg" loading="lazy" width="1400" height="933" alt="Heitor on stage under the Prep Gala sign">
+    <img src="img/gala-3.jpg" loading="lazy" width="1400" height="933" alt="Heitor on stage under the Prep Gala sign" data-pta="Heitor no palco, sob o letreiro da Prep Gala">
     <div class="wrap stage-t">
       <h3 class="h3" data-pt="No palco, para mais de 300 pessoas">On stage, in front of 300 people</h3>
       <p data-pt="Em maio de 2026, fui um dos apresentadores da gala de 15 anos do Prep, em São Paulo. A noite ajudou a arrecadar cerca de R$ 2 milhões para a Fundação Estudar, que financia o acesso de brasileiros às melhores universidades do mundo.">In May 2026 I co-hosted the 15th-anniversary gala of Prep in São Paulo. The night helped raise about R$2 million for Fundação Estudar, which funds Brazilian students’ access to top universities abroad.</p>
     </div>
   </div>
   <div class="wrap deb">
-    <div class="pics" data-reactbits="GlareHover"><img data-tilt src="img/harvard-6.jpg" loading="lazy" width="960" height="1280" alt="Heitor in an orange blazer holding a Model UN certificate"><img data-tilt src="img/hacia-2.jpg" loading="lazy" width="1400" height="1050" alt="Plenary with flags of the Americas"></div>
+    <div class="pics" data-reactbits="GlareHover"><img data-tilt src="img/harvard-6.jpg" loading="lazy" width="960" height="1280" alt="Heitor in an orange blazer holding a Model UN certificate" data-pta="Heitor de blazer laranja com um certificado de simulação da ONU"><img data-tilt src="img/hacia-2.jpg" loading="lazy" width="1400" height="1050" alt="Plenary with flags of the Americas" data-pta="Plenário com bandeiras das Américas"></div>
     <div><h3 class="h3" data-pt="Melhor delegado no Harvard Summit of the Americas">Best delegate at the Harvard Summit of the Americas</h3>
     <p data-pt="Uma simulação diplomática no Panamá, com delegações de todo o continente. O debate me ensinou a defender uma ideia e a ouvir a melhor versão da ideia oposta.">A diplomatic simulation in Panama, with delegations from across the continent. Debate taught me to defend an idea and to hear the strongest version of the other one.</p></div>
   </div>
@@ -196,7 +196,7 @@
   <div class="wrap">
     <h2 class="h" data-split data-pt="Fora do trabalho">Off the clock</h2>
     <div class="chess">
-      <div class="board" id="chessBoard" role="application" aria-label="Chess board"></div>
+      <div class="board" id="chessBoard" role="application" aria-label="Chess board" data-pta="Tabuleiro de xadrez"></div>
       <div>
         <h3 class="h3" data-pt="Jogue comigo">Play me at chess</h3>
         <p class="big" data-pt="Tenho rating FIDE 1541. O computador que joga por mim é bem mais forte.">My FIDE rating is 1541. The computer standing in for me is a lot stronger.</p>
@@ -207,17 +207,17 @@
     </div>
 
     <div class="books" id="books">
-      <div class="shelf" id="shelf" role="tablist" aria-label="Books"></div>
+      <div class="shelf" id="shelf" role="tablist" aria-label="Books" data-pta="Livros"></div>
       <div class="open">
         <div class="book" id="book" data-reactbits="Folder"></div>
-        <div class="book-c"><button type="button" id="bPrev" aria-label="Previous page">←</button><span id="bCount"></span><button type="button" id="bNext" aria-label="Next page">→</button></div>
+        <div class="book-c"><button type="button" id="bPrev" aria-label="Previous page" data-pta="Página anterior">←</button><span id="bCount"></span><button type="button" id="bNext" aria-label="Next page" data-pta="Próxima página">→</button></div>
       </div>
       <div class="bk-t"><h3 class="h3" data-pt="Quatro livros que eu recomendo">Four books I recommend</h3><p id="bkWhy"></p><p class="note" data-pt="Trechos parafraseados ou como costumam ser citados.">Passages are paraphrased or as commonly quoted.</p></div>
     </div>
   </div>
   <div class="film">
-    <div class="strip" id="photos" tabindex="0" aria-label="Photos"></div>
-    <div class="wrap strip-b"><p class="note" data-pt="Também toco piano e aprendi inglês sozinho.">I also play the piano, and taught myself English.</p><span class="arrows"><button type="button" data-for="photos" data-d="-1" aria-label="Previous">←</button><button type="button" data-for="photos" data-d="1" aria-label="Next">→</button></span></div>
+    <div class="strip" id="photos" tabindex="0" aria-label="Photos" data-pta="Fotos"></div>
+    <div class="wrap strip-b"><p class="note" data-pt="Também toco piano e aprendi inglês sozinho.">I also play the piano, and taught myself English.</p><span class="arrows"><button type="button" data-for="photos" data-d="-1" aria-label="Previous" data-pta="Anterior">←</button><button type="button" data-for="photos" data-d="1" aria-label="Next" data-pta="Próximo">→</button></span></div>
   </div>
 </section>
 
@@ -227,7 +227,7 @@
   <div class="wrap">
     <h2 class="h" data-split data-pt="Tem um problema difícil? Me escreva.">Got a hard problem? Write to me.</h2>
     <a class="mail" id="mail" href="mailto:himidio@nd.edu" data-reactbits="VariableProximity">himidio@nd.edu</a>
-    <div class="topics" id="topics" role="group" aria-label="Topic">
+    <div class="topics" id="topics" role="group" aria-label="Topic" data-pta="Assunto">
       <button type="button" aria-pressed="true" data-t="Internship" data-pt="Estágio">Internship</button>
       <button type="button" aria-pressed="false" data-t="Research" data-pt="Pesquisa">Research</button>
       <button type="button" aria-pressed="false" data-t="Projetei">Projetei</button>
@@ -239,7 +239,7 @@
       <a class="btn" href="https://www.linkedin.com/in/heitorimidio/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="resume.html" data-pt="Ver currículo">Read my résumé</a>
     </div>
-    <footer><span>South Bend, Indiana / Goiânia, Brasil</span><span data-pt="Feito com os agentes da Mini Factory.">Made with the Mini Factory’s agents.</span></footer>
+    <footer><span data-pt="South Bend, Indiana / Goiânia, Brasil">South Bend, Indiana / Goiânia, Brazil</span><span data-pt="Feito com os agentes da Mini Factory.">Made with the Mini Factory’s agents.</span></footer>
   </div>
 </section>
 </main>

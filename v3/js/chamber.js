@@ -53,7 +53,7 @@ export class Chamber {
     if (p.length) { this.tracks.push({ kind: 'you', p, head: p.length, age: 0, life: 2.6 }); if (this.tracks.length > 90) this.tracks.shift(); }
   }
   pick(x, y, r = 24) {
-    let best = null, bd = r;
+    let best = null, bd = r; if (!this.o.uv || !this.sat) return null; /* o que não se vê não se captura */
     for (const k of this.tracks) if (!k.hit && k.kind !== 'you') for (let i = 0; i < k.head * 1 && i < k.p.length; i += 5) {
       const d = Math.hypot(k.p[i] + k.p[i + 2] * k.age - x, k.p[i + 1] + k.p[i + 3] * k.age - y); if (d < bd) { bd = d; best = k; }
     }

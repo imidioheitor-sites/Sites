@@ -16,11 +16,12 @@ $$('[data-pt]').forEach(e => { e._en = e.innerHTML; });
 function setLang(l) {
   lang = l; document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
   $$('[data-pt]').forEach(e => { e.innerHTML = l === 'pt' ? e.dataset.pt : e._en; });
+  $$('[data-pta]').forEach(e => { const k = e.tagName === 'IMG' ? 'alt' : 'aria-label'; e._ea ??= e.getAttribute(k); e.setAttribute(k, l === 'pt' ? e.dataset.pta : e._ea); });
   $('#lang').textContent = l === 'pt' ? 'EN' : 'PT'; $('#lang').setAttribute('aria-label', l === 'pt' ? 'View in English' : 'Ver em português');
   $$('[data-split]').forEach(split); $$('[data-reveal]').forEach(words);
   onLang.forEach(f => f());
 }
-$('#lang').addEventListener('click', () => { const l = lang === 'pt' ? 'en' : 'pt'; store.set('lang', l); setLang(l); onScroll(); });
+$('#lang').addEventListener('click', () => { const l = lang === 'pt' ? 'en' : 'pt'; store.set('lang', l); try { const u = new URL(location); if (u.searchParams.has('l')) { u.searchParams.set('l', l); history.replaceState(null, '', u); } } catch {} setLang(l); onScroll(); });
 function split(h) { h.innerHTML = h.textContent.split(' ').map((w, i) => `<span class="wd" style="--i:${i}">${w}</span>`).join(' '); }
 function words(p) { p.innerHTML = p.textContent.split(' ').map(w => `<span class="rw">${w}</span>`).join(' '); }
 
@@ -44,7 +45,7 @@ function fitName() {
 }
 let mx = -1e4, my = -1e4, lastMove = -9;
 function pressName(t) {
-  const idle = t - lastMove > 2.5;
+  const idle = t - lastMove > 2.5; if (t - lastMove > 14 && t > 14) return; /* parado há muito tempo: descansa */
   const groups = narrow() ? W.map(w => $$('b', w)) : [letters];
   for (const g of groups) {
     const want = g.map((l, i) => {
@@ -116,7 +117,7 @@ function onScroll() {
   const y = innerHeight * .4; let cur = ''; for (const s of secs) if (s.getBoundingClientRect().top <= y) cur = s.id;
   links.forEach(a => a.hash === '#' + cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   nav.classList.toggle('solid', scrollY > hero.offsetHeight - 70);
-  $$('[data-reveal]').forEach(p => { const r = p.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) { if (r.bottom < 0) $$('.rw', p).forEach(w => w.classList.add('on')); return; } const k = clamp((innerHeight * .92 - r.top) / (innerHeight * .42)), ws = $$('.rw', p); ws.forEach((w, i) => w.classList.toggle('on', i / ws.length < k)); });
+  $$('[data-reveal]').forEach(p => { const r = p.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) { if (r.bottom < 0) $$('.rw', p).forEach(w => w.classList.add('on')); return; } const k = clamp((innerHeight * .95 - r.top) / (innerHeight * .3)), ws = $$('.rw', p); ws.forEach((w, i) => w.classList.toggle('on', i / ws.length < k)); });
 }
 addEventListener('scroll', onScroll, { passive: true });
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .25 });
@@ -130,7 +131,7 @@ function drawRows(anim) {
   const table = rs => `<div class="row hd">${H.map(h => `<div>${h}</div>`).join('')}</div>` + rs.map(r => `<div class="row ${r[5] || ''}">${r.slice(0, 5).map((c, i) => Array.isArray(c) ? cell(H[i], c[0], 'bad') : cell(H[i], c)).join('')}</div>`).join('');
   if (layer === 0) rowsEl.innerHTML = table([[['consulta consult.'], ['1010101-2 '], ['R$ 180,00'], '150', ['null']], [['HEMOGR. C/ PLAQ'], '40304361', ['32,5'], ['-'], ['null']], [['consulta consult.'], ['1010101-2 '], ['R$ 180,00'], '150', ['null'], 'dup']]);
   if (layer === 1) rowsEl.innerHTML = table([['Consulta em consultório', '10101012', '180.00', '150.00', '30.00'], ['Hemograma com plaquetas', '40304361', '32.50', '0.00', '32.50']]) + `<p class="note">${L('Duplicate removed, codes matched to the TUSS table, amounts as numbers, denied amount calculated.', 'Duplicata removida, códigos conferidos com a tabela TUSS, valores como números, glosa calculada.')}</p>`;
-  if (layer === 2) rowsEl.innerHTML = `<div class="gold"><p><b>212.50</b>${L('billed', 'cobrado')}</p><p><b>150.00</b>${L('approved', 'aprovado')}</p><p><b>29.4%</b>${L('denied', 'negado')}</p><div class="bar"><i style="width:29.4%"></i></div></div><p class="note">${L('Same rows, now answering a question: how much of what was billed gets denied, and in which procedure? Here, all of the blood count and a sixth of the consultation.', 'As mesmas linhas, agora respondendo a uma pergunta: quanto do que foi cobrado é negado, e em qual procedimento? Aqui, todo o hemograma e um sexto da consulta.')}</p>`;
+  if (layer === 2) rowsEl.innerHTML = `<div class="gold"><p><b>${L('212.50', '212,50')}</b>${L('billed', 'cobrado')}</p><p><b>${L('150.00', '150,00')}</b>${L('approved', 'aprovado')}</p><p><b>${L('29.4%', '29,4%')}</b>${L('denied', 'negado')}</p><div class="bar"><i style="width:29.4%"></i></div></div><p class="note">${L('Same rows, now answering a question: how much of what was billed gets denied, and in which procedure? Here, all of the blood count and a sixth of the consultation.', 'As mesmas linhas, agora respondendo a uma pergunta: quanto do que foi cobrado é negado, e em qual procedimento? Aqui, todo o hemograma e um sexto da consulta.')}</p>`;
   $$('#medal [role=tab]').forEach(b => b.setAttribute('aria-selected', +b.dataset.s === layer));
   if (anim && !reduced) { /* texto se decifra */
     const cs = $$('.row:not(.hd) div,.gold b', rowsEl).map(e => [e, e.textContent]), id = ++scr, t0 = performance.now(), A = '0123456789abcdefx#';
@@ -159,7 +160,7 @@ const SITES = [['sagrado-boulangerie', 'Sagrado Boulangerie'], ['bluemoon-buffet
 $('#sites').innerHTML = SITES.map(([s, n]) => `<a class="site" href="${base}${s}/" target="_blank" rel="noopener"><span><img src="v3/img/site-${s}.webp" width="720" height="450" loading="lazy" alt=""></span>${n}</a>`).join('');
 const PHOTOS = [
   ['embraer-ita', 960, 1280, 'By an Embraer fuselage, on a visit to ITA', 'Ao lado de uma fuselagem da Embraer, em visita ao ITA'],
-  ['cern-4', 768, 1024, 'CERN’s data centre', 'O centro de dados do CERN'],
+  ['cern-4', 768, 1024, 'CERN’s data center', 'O centro de dados do CERN'],
   ['chess-1', 960, 1280, 'Chess, in a larger size', 'Xadrez, em tamanho maior'],
   ['zurique-rio', 1100, 1467, 'Zurich, by the river', 'Zurique, à beira do rio'],
   ['harvard-1', 1400, 933, 'With the delegation at Harvard', 'Com a delegação em Harvard'],
@@ -181,8 +182,8 @@ $('#sim').addEventListener('pointerdown', e => {
   k.hit = true; k.age = Math.min(k.age, k.life * .3);
   if (k.kind === 'alpha') return tell('Alpha particle: short and thick. It is heavy and slow, so it stops quickly.', 'Partícula alfa: curta e grossa. É pesada e lenta, então para logo.');
   if (k.kind === 'electron') return tell('Electron: thin and curly. It is light, so everything knocks it around.', 'Elétron: fino e enrolado. É leve, então qualquer coisa o desvia.');
-  caught = Math.min(9, caught + 1); $('#caught').textContent = caught;
-  if (caught === 9) tell('Nine muons. That is as many cosmic rays as our team detected.', 'Nove múons. É o mesmo número de raios cósmicos que o nosso time detectou.');
+  caught = caught % 9 + 1; /* depois de nove, a contagem recomeça */ $('#caught').textContent = caught;
+  if (caught === 9) tell('Nine muons. That is as many cosmic rays as our team detected. Keep going to start over.', 'Nove múons. É o mesmo número de raios cósmicos que o nosso time detectou. Continue para recomeçar.');
   else tell('Muon! Long and straight: it came from space and barely noticed the chamber.', 'Múon! Longo e reto: veio do espaço e quase não notou a câmara.');
 });
 function knobs() {
@@ -213,9 +214,9 @@ if (!reduced) { tc.addEventListener('pointermove', e => { const r = tc.getBoundi
 
 /* ───── livros ───── */
 let bi = 0, bp = 0; const HB = [300, 268, 330, 286], CB = ['#ff4a2a', '#1a2bd6', '#0f7a4d', '#0a0f45'];
-function drawShelf() { $('#shelf').innerHTML = BOOKS.map((b, i) => `<button type="button" role="tab" aria-selected="${i === bi}" data-i="${i}" style="--h:${HB[i]}px;--c1:${CB[i]}">${b.t[lang]}</button>`).join(''); }
+function drawShelf() { $('#shelf').innerHTML = BOOKS.map((b, i) => `<button type="button" role="tab" aria-selected="${i === bi}" data-i="${i}" style="--h:${HB[i]}px;--c1:${CB[i]};--c2:${i ? '#fff' : '#080c3a'}">${b.t[lang]}</button>`).join(''); }
 function drawBook(dir) {
-  const b = BOOKS[bi]; $('#book').style.setProperty('--c1', CB[bi]);
+  const b = BOOKS[bi]; $('#book').style.setProperty('--c1', CB[bi]); $('#book').style.setProperty('--c2', bi ? '#fff' : '#080c3a');
   $('#book').innerHTML = `<div class="pg l"><b>${b.t[lang]}</b><span>${b.a}</span></div><div class="pg r"><p>${b.q[bp][lang]}</p></div>` + (dir && !reduced ? `<i class="flip${dir < 0 ? ' back' : ''}"></i>` : '');
   $('#bCount').textContent = `${bp + 1} / ${b.q.length}`; $('#bkWhy').textContent = b.p[lang];
 }
@@ -245,7 +246,7 @@ lazy('#dome', async () => (await import('./dome.js')).dome($('#dome')));
 lazy('#chessBoard', async () => { const c = (await import('./chess.js')).chess({ host: $('#chessBoard'), status: $('#chessStatus'), again: $('#chessNew'), L }); onLang.push(c.say); });
 
 /* ───── partida ───── */
-setLang(wanted === 'pt' ? 'pt' : 'en');
+setLang(wanted === 'pt' ? 'pt' : 'en'); if (new URLSearchParams(location.search).has('l')) store.set('lang', lang); /* o currículo volta para o mesmo idioma */
 document.fonts.load('800 100px Anybody').then(() => { fitName(); buildTracks(); onScroll(); });
 fitName(); onScroll();
 /* no celular, o retrato ocupa o espaço que sobra entre o nome e o texto */

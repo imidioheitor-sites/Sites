@@ -18,6 +18,7 @@ function setLang(l) {
   $$('[data-pt]').forEach(e => { e.innerHTML = l === 'pt' ? e.dataset.pt : e._en; });
   $$('[data-pta]').forEach(e => { const k = e.tagName === 'IMG' ? 'alt' : 'aria-label'; e._ea ??= e.getAttribute(k); e.setAttribute(k, l === 'pt' ? e.dataset.pta : e._ea); });
   $('#lang').textContent = l === 'pt' ? 'EN' : 'PT'; $('#lang').setAttribute('aria-label', l === 'pt' ? 'View in English' : 'Ver em português');
+  $$('a[href="resume.html"],a[href="curriculo.html"]').forEach(x => x.setAttribute('href', l === 'pt' ? 'curriculo.html' : 'resume.html'));
   $$('[data-split]').forEach(split); $$('[data-reveal]').forEach(words);
   onLang.forEach(f => f());
 }

@@ -1,4 +1,11 @@
-# Portfólio — Heitor Imídio
+# Site do Heitor Imídio
+https://imidioheitor-sites.github.io/Sites/
+
+- **Site atual (28/12/2026):** `index.html`, `resume.html` e a pasta `v3/`. Textos em inglês no HTML e em português no atributo `data-pt`. Fotos em `img/`, modelo 3D em `models/`, tabuleiro em `js/chess3d.js`.
+- **Versão anterior:** `versao-22-12.html` (usa `css/`, `js/`, `fx/` e `ink/`). Para voltar a ela, renomeie para `index.html`.
+- Rodar no computador: `python3 -m http.server` nesta pasta. `?l=pt` ou `?l=en` escolhe o idioma.
+
+## Notas da versão de 22/12
 Site estático (HTML + CSS + ES modules, three.js local). Para rodar: `python3 -m http.server` nesta pasta.
 - `?fast&l=pt|en` pula a escolha de idioma.
 - Áudios: `audio/LIBRARY.md`. Vídeo do primeiro múon: coloque em `video/primeiro-muon.mp4`.

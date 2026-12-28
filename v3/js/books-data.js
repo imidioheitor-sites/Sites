@@ -1,0 +1,32 @@
+/* Livros e trechos (PT/EN). Os trechos são paráfrases ou citações como costumam circular. */
+const Q = (pt, en) => ({ pt, en });
+export const BOOKS = [
+  { t: { pt: 'Hábitos Atômicos', en: 'Atomic Habits' }, a: 'James Clear', y: '2018', k: { pt: 'Hábitos', en: 'Habits' }, c: ['#e0662f', '#a8401a'],
+    p: { pt: 'Melhorar 1% por dia e deixar o sistema trabalhar: sistemas valem mais do que metas.', en: 'Get 1% better every day and let the system do the work: systems beat goals.' },
+    q: [Q('Você não sobe ao nível das suas metas. Você cai ao nível dos seus sistemas.', 'You do not rise to the level of your goals. You fall to the level of your systems.'),
+      Q('Cada ação que você toma é um voto no tipo de pessoa que você quer se tornar.', 'Every action you take is a vote for the type of person you wish to become.'),
+      Q('Hábitos são os juros compostos do autoaperfeiçoamento.', 'Habits are the compound interest of self-improvement.'),
+      Q('Metas servem para definir uma direção, mas sistemas são o melhor jeito de progredir.', 'Goals are good for setting a direction, but systems are best for making progress.'),
+      Q('Seja o designer do seu mundo, e não apenas o consumidor dele.', 'Be the designer of your world and not merely the consumer of it.')] },
+  { t: { pt: 'Psycho-Cybernetics', en: 'Psycho-Cybernetics' }, a: 'Maxwell Maltz', y: '1960', k: { pt: 'Mentalidade', en: 'Mindset' }, c: ['#2a4fa3', '#14295e'],
+    p: { pt: 'A autoimagem define o teto do que você tenta. Treinar a cabeça como se treina o corpo.', en: 'Your self-image sets the ceiling of what you attempt. Train the mind the way you train the body.' },
+    q: [Q('A autoimagem é a chave da personalidade e do comportamento humanos.', 'The self-image is the key to human personality and human behavior.'),
+      Q('Agimos e sentimos não conforme as coisas são, mas conforme a imagem que nossa mente faz delas.', 'We act and feel, not according to what things are really like, but according to the image our mind holds of what they are like.'),
+      Q('O sistema nervoso não distingue uma experiência real de uma imaginada com nitidez.', 'Our nervous system cannot tell the difference between an actual experience and one that is vividly imagined.'),
+      Q('O cérebro e o sistema nervoso funcionam como um mecanismo que busca objetivos.', 'The brain and nervous system operate as a goal-striving mechanism.'),
+      Q('Dentro de você já existe o poder de fazer coisas que nunca sonhou ser possíveis.', 'Within you right now is the power to do things you never dreamed possible.')] },
+  { t: { pt: 'Multivariable Calculus', en: 'Multivariable Calculus' }, a: 'James Stewart', y: '', k: { pt: 'Matemática', en: 'Mathematics' }, c: ['#2f7a4c', '#174a2c'],
+    p: { pt: 'Gradientes, integrais múltiplas e campos vetoriais: a matemática por trás de tudo que voa.', en: 'Gradients, multiple integrals and vector fields: the math behind everything that flies.' },
+    q: [Q('O gradiente aponta na direção de maior crescimento de uma função.', 'The gradient points in the direction of steepest increase of a function.'),
+      Q('Multiplicadores de Lagrange: no ótimo com restrição, ∇f = λ∇g.', 'Lagrange multipliers: at a constrained optimum, ∇f = λ∇g.'),
+      Q('Teorema de Green: a circulação na borda de uma região é uma integral dupla dentro dela.', 'Green’s theorem: circulation around a region’s boundary equals a double integral inside it.'),
+      Q('Teorema de Stokes: o rotacional na superfície encontra a circulação na borda.', 'Stokes’ theorem: the curl over a surface meets the circulation around its edge.'),
+      Q('Teorema da divergência: o fluxo que sai de um volume é a divergência dentro dele.', 'Divergence theorem: the flux out of a volume is the divergence inside it.')], note: true },
+  { t: { pt: 'Antifrágil', en: 'Antifragile' }, a: 'Nassim Nicholas Taleb', y: '2012', k: { pt: 'Risco e incerteza', en: 'Risk & uncertainty' }, c: ['#2b2420', '#120e0c'],
+    p: { pt: 'Há coisas que ganham com o caos. Como construir projetos, e uma vida, que ficam mais fortes com o choque.', en: 'Some things gain from disorder. How to build projects, and a life, that get stronger from shocks.' },
+    q: [Q('O vento apaga a vela e alimenta o fogo.', 'Wind extinguishes a candle and energizes fire.'),
+      Q('O frágil quer tranquilidade, o antifrágil cresce com a desordem, e o robusto não se importa muito.', 'The fragile wants tranquility, the antifragile grows from disorder, and the robust doesn’t care too much.'),
+      Q('Algumas coisas se beneficiam dos choques: prosperam e crescem quando expostas à volatilidade, ao acaso, à desordem e aos estressores.', 'Some things benefit from shocks; they thrive and grow when exposed to volatility, randomness, disorder, and stressors.'),
+      Q('Tudo ganha ou perde com a volatilidade. Fragilidade é o que perde com a volatilidade e a incerteza.', 'Everything gains or loses from volatility. Fragility is what loses from volatility and uncertainty.'),
+      Q('A antifragilidade vai além da resiliência: o resiliente resiste ao choque e fica igual; o antifrágil melhora.', 'Antifragility is beyond resilience or robustness. The resilient resists shocks and stays the same; the antifragile gets better.')] }
+];

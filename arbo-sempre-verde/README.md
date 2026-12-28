@@ -32,8 +32,9 @@ window.ARBO = {
 };
 ```
 
-Quando a turma de outubro/2026 encerrar, troque `curso.datas`, `curso.local` e o
-texto do bloco "KOPA ARBO Training" na seção `#cursos`.
+Data e local da próxima turma estão como "A definir". Quando abrir turma, troque
+`curso.datas`, `curso.local`, `curso.aberto` e o texto do bloco "KOPA ARBO Training"
+na seção `#cursos`.
 
 ## Estrutura
 
@@ -60,9 +61,10 @@ Todo o material é real, vindo da pasta do Google Drive da empresa:
 - **Fotos**: 17 registros de obra, otimizados em duas resoluções (full e `-sm`).
 - **Logo**: extraído do material de divulgação da própria empresa.
 - **Credenciais**: certificado ISA (Darlan Camilo Silva, BR-0038A), Curso Avançado
-  de Arborista (24h) e Resgate em Altura ARBOLAB (16h), além do 3º lugar no
-  XII Campeonato Brasileiro de Escalada em Árvores (2023).
-- **Curso**: cartaz oficial do KOPA ARBO Training, 08 a 11 de outubro de 2026.
+  de Arborista (24h) e Resgate em Altura ARBOLAB (16h), além do 1º lugar em
+  Lançamento de Linha no Campeonato Brasileiro de Escalada em Árvores (2025) e dos dois
+  2º lugares (Resgate Aéreo e Lançamento de Linha) no Latino-Americano de 2022.
+- **Curso**: foto de alunos durante um curso, enviada pelo cliente em 07/11/2026.
 
 Não há imagens de banco nem textos de preenchimento.
 

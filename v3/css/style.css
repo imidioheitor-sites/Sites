@@ -3,6 +3,7 @@
 :root{color-scheme:light;--blue:#1a2bd6;--deep:#080c3a;--red:#ff4a2a;--white:#fff;--vapor:#dfe5ff;--ink:#0a0f45;--gold:#e0a92e;
   --disp:Anybody,'Arial Black',sans-serif;--body:'Instrument Sans',system-ui,sans-serif;--pad:clamp(16px,4vw,56px);--gap:clamp(24px,4vw,64px)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:76px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--blue);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
 img,canvas{display:block;max-width:100%}

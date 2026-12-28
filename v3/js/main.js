@@ -256,7 +256,8 @@ if (!reduced && matchMedia('(hover:hover)').matches) {
 }
 
 /* ───── 3D só quando chega perto ───── */
-const lazy = (sel, f) => { const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); f().catch(err => console.warn(sel, err)); } }, { rootMargin: '700px' }); io.observe($(sel)); };
+const lazy = (sel, f) => { const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); f().catch(err => { console.warn(sel, err); $(sel).closest('.dome,.chess').hidden = true; /* sem WebGL, some em vez de ficar vazio */ }); } }, { rootMargin: '700px' }); io.observe($(sel)); };
+$('#chessType').addEventListener('submit', e => e.preventDefault());
 lazy('#dome', async () => (await import('./dome.js')).dome($('#dome')));
 lazy('#chessBoard', async () => { const c = (await import('./chess.js')).chess({ host: $('#chessBoard'), status: $('#chessStatus'), again: $('#chessNew'), form: $('#chessType'), L }); onLang.push(c.say); });
 

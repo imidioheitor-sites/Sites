@@ -9,8 +9,8 @@ window.SITE_EXTRAS = {
   spotify: null,
   phrases: [],
   instagram: null,
-  whatsapp: 'https://wa.me/5562999147262?text=Ol%C3%A1%20Heitor!%20Vi%20seu%20portf%C3%B3lio.',
-  phone: 'tel:+5562999147262',
+  whatsapp: null,
+  phone: null,
   /* sites da fábrica publicados neste mesmo GitHub Pages: abrem dentro da tela do Mac e dá para navegar neles */
   sites: [
     { name: 'Tapioca da Ilha', url: 'tapioca-da-ilha/' },

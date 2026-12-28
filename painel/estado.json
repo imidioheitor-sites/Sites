@@ -1,11 +1,11 @@
 {
- "geradoEm": "2026-12-22T07:43:18Z",
+ "geradoEm": "2026-12-28T23:21:25Z",
  "fonte": "maestri",
  "resumo": {
-  "agentesAtivos": 6,
+  "agentesAtivos": 4,
   "rodandoAgora": 1,
   "execs24h": 0,
-  "erros24h": 2,
+  "erros24h": 4,
   "sitesProntos": 4
  },
  "agentes": [
@@ -18,7 +18,7 @@
    "execs24h": 0,
    "erros24h": 1,
    "fluxosAtivos": 0,
-   "ultimaExec": "2026-12-22T07:43:15Z",
+   "ultimaExec": "2026-12-28T23:21:22Z",
    "avisos": [
     "Terminal 'Maestro' parado ou aguardando acao humana"
    ],
@@ -28,7 +28,7 @@
      "nome": "Maestro",
      "ativo": false,
      "rodando": false,
-     "ultima": "2026-12-22T07:43:15Z",
+     "ultima": "2026-12-28T23:21:22Z",
      "ultimoStatus": "erro",
      "execs24h": 0,
      "erros24h": 1
@@ -44,7 +44,7 @@
    "execs24h": 0,
    "erros24h": 0,
    "fluxosAtivos": 1,
-   "ultimaExec": "2026-12-22T07:43:16Z",
+   "ultimaExec": "2026-12-28T23:21:22Z",
    "avisos": [],
    "fluxos": [
     {
@@ -52,7 +52,7 @@
      "nome": "Seller",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-22T07:43:16Z",
+     "ultima": "2026-12-28T23:21:22Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -68,7 +68,7 @@
    "execs24h": 0,
    "erros24h": 0,
    "fluxosAtivos": 2,
-   "ultimaExec": "2026-12-22T07:43:16Z",
+   "ultimaExec": "2026-12-28T23:21:22Z",
    "avisos": [],
    "fluxos": [
     {
@@ -76,7 +76,7 @@
      "nome": "Designer",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-22T07:43:16Z",
+     "ultima": "2026-12-28T23:21:22Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -86,7 +86,7 @@
      "nome": "Ativos",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-22T07:43:16Z",
+     "ultima": "2026-12-28T23:21:22Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -102,37 +102,37 @@
    "execs24h": 0,
    "erros24h": 1,
    "fluxosAtivos": 3,
-   "ultimaExec": "2026-12-22T07:43:17Z",
+   "ultimaExec": "2026-12-28T23:21:23Z",
    "avisos": [
-    "Terminal 'Coder (Claude)' parado ou aguardando acao humana"
+    "Terminal 'Antigravity' parado ou aguardando acao humana"
    ],
    "fluxos": [
     {
      "id": "coder-claude-",
      "nome": "Coder (Claude)",
-     "ativo": false,
-     "rodando": false,
-     "ultima": "2026-12-22T07:43:16Z",
-     "ultimoStatus": "erro",
+     "ativo": true,
+     "rodando": true,
+     "ultima": "2026-12-28T23:21:23Z",
+     "ultimoStatus": "work",
      "execs24h": 0,
-     "erros24h": 1
+     "erros24h": 0
     },
     {
      "id": "antigravity",
      "nome": "Antigravity",
-     "ativo": true,
-     "rodando": true,
-     "ultima": "2026-12-22T07:43:16Z",
-     "ultimoStatus": "work",
+     "ativo": false,
+     "rodando": false,
+     "ultima": "2026-12-28T23:21:23Z",
+     "ultimoStatus": "erro",
      "execs24h": 0,
-     "erros24h": 0
+     "erros24h": 1
     },
     {
      "id": "volume",
      "nome": "Volume",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-22T07:43:17Z",
+     "ultima": "2026-12-28T23:21:23Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -142,7 +142,7 @@
      "nome": "Local (Ollama)",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-22T07:43:17Z",
+     "ultima": "2026-12-28T23:21:23Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -158,7 +158,7 @@
    "execs24h": 0,
    "erros24h": 0,
    "fluxosAtivos": 0,
-   "ultimaExec": "2026-12-22T07:43:17Z",
+   "ultimaExec": "2026-12-28T23:21:23Z",
    "avisos": [
     "Sem terminal dedicado"
    ],
@@ -173,7 +173,7 @@
    "execs24h": 0,
    "erros24h": 1,
    "fluxosAtivos": 1,
-   "ultimaExec": "2026-12-22T07:43:17Z",
+   "ultimaExec": "2026-12-28T23:21:24Z",
    "avisos": [
     "Terminal 'Watchdog' parado ou aguardando acao humana"
    ],
@@ -183,7 +183,7 @@
      "nome": "Watchdog",
      "ativo": false,
      "rodando": false,
-     "ultima": "2026-12-22T07:43:17Z",
+     "ultima": "2026-12-28T23:21:23Z",
      "ultimoStatus": "erro",
      "execs24h": 0,
      "erros24h": 1
@@ -193,7 +193,7 @@
      "nome": "Watchdog do Maestri",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-22T07:43:17Z",
+     "ultima": "2026-12-28T23:21:24Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -204,30 +204,32 @@
    "id": "verifier",
    "nome": "Verifier",
    "papel": "Meta-organizacao e melhorias",
-   "estado": "idle",
+   "estado": "erro",
    "rodando": 0,
    "execs24h": 0,
-   "erros24h": 0,
-   "fluxosAtivos": 2,
-   "ultimaExec": "2026-12-22T07:43:18Z",
-   "avisos": [],
+   "erros24h": 1,
+   "fluxosAtivos": 1,
+   "ultimaExec": "2026-12-28T23:21:24Z",
+   "avisos": [
+    "Terminal 'Verifier' parado ou aguardando acao humana"
+   ],
    "fluxos": [
     {
      "id": "verifier",
      "nome": "Verifier",
-     "ativo": true,
+     "ativo": false,
      "rodando": false,
-     "ultima": "2026-12-22T07:43:17Z",
-     "ultimoStatus": "idle",
+     "ultima": "2026-12-28T23:21:24Z",
+     "ultimoStatus": "erro",
      "execs24h": 0,
-     "erros24h": 0
+     "erros24h": 1
     },
     {
      "id": "revisor",
      "nome": "Revisor",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-22T07:43:18Z",
+     "ultima": "2026-12-28T23:21:24Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -238,30 +240,32 @@
    "id": "posvenda",
    "nome": "Pos-venda",
    "papel": "Entrega e suporte pos-venda",
-   "estado": "idle",
+   "estado": "erro",
    "rodando": 0,
    "execs24h": 0,
-   "erros24h": 0,
-   "fluxosAtivos": 2,
-   "ultimaExec": "2026-12-22T07:43:18Z",
-   "avisos": [],
+   "erros24h": 1,
+   "fluxosAtivos": 1,
+   "ultimaExec": "2026-12-28T23:21:24Z",
+   "avisos": [
+    "Terminal 'Resumo do dia' parado ou aguardando acao humana"
+   ],
    "fluxos": [
     {
      "id": "resumo-do-dia",
      "nome": "Resumo do dia",
-     "ativo": true,
+     "ativo": false,
      "rodando": false,
-     "ultima": "2026-12-22T07:43:18Z",
-     "ultimoStatus": "idle",
+     "ultima": "2026-12-28T23:21:24Z",
+     "ultimoStatus": "erro",
      "execs24h": 0,
-     "erros24h": 0
+     "erros24h": 1
     },
     {
      "id": "pesquisa",
      "nome": "Pesquisa",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-22T07:43:18Z",
+     "ultima": "2026-12-28T23:21:24Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0

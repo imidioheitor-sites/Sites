@@ -170,7 +170,13 @@ const PHOTOS = [
   ['aero-museu', 640, 640, 'At an open-air aviation museum', 'Em um museu de aviação ao ar livre'],
   ['nd-1', 1050, 1400, 'The envelope from Notre Dame', 'O envelope da Notre Dame'],
   ['zurique-museu', 844, 1500, 'Swiss National Museum, Zurich', 'Museu Nacional Suíço, Zurique']];
-onLang.push(() => { $('#photos').innerHTML = PHOTOS.map(([f, w, h, en, pt]) => `<figure><img src="img/${f}.jpg" width="${w}" height="${h}" loading="lazy" alt="${L(en, pt)}"><figcaption>${L(en, pt)}</figcaption></figure>`).join(''); });
+onLang.push(() => { $('#photos').innerHTML = PHOTOS.map(([f, w, h, en, pt], i) => `<figure><button type="button" class="ph" data-i="${i}"><img src="img/${f}.jpg" width="${w}" height="${h}" loading="lazy" alt="${L(en, pt)}"></button><figcaption>${L(en, pt)}</figcaption></figure>`).join(''); });
+/* foto ampliada */
+const lb = $('#lb'); let li = 0;
+function showPhoto(i) { li = (i + PHOTOS.length) % PHOTOS.length; const [f, w, h, en, pt] = PHOTOS[li], im = $('img', lb); im.width = w; im.height = h; im.src = `img/${f}.jpg`; im.alt = $('p', lb).textContent = L(en, pt); if (!lb.open) lb.showModal(); }
+$('#photos').addEventListener('click', e => { const b = e.target.closest('.ph'); if (b) showPhoto(+b.dataset.i); });
+lb.addEventListener('click', e => { const g = e.target.closest('[data-g]'); if (g && +g.dataset.g) showPhoto(li + +g.dataset.g); else if (g || e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) showPhoto(li + d); });
 $$('[data-for]').forEach(b => b.addEventListener('click', () => { const s = $('#' + b.dataset.for); s.scrollBy({ left: b.dataset.d * s.clientWidth * .7, behavior: reduced ? 'auto' : 'smooth' }); }));
 
 /* ───── câmara jogável ───── */

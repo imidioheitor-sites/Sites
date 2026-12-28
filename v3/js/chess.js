@@ -2,7 +2,7 @@
 import { Chess } from '../../vendor/chess/chess.js';
 import { createBoard3D } from '../../js/chess3d.js';
 import { BOOK } from './opening-book.js';
-export function chess({ host, status, again, L }) {
+export function chess({ host, status, again, form, L }) {
   const G = new Chess(); let sel = null, last = null, busy = false, wait = null, sf = null, game = 0;
   let tried = false; const engine = () => { if (tried) return; tried = true; try { /* 7 MB: só baixa quando alguém joga */
     sf = new Worker('vendor/stockfish/stockfish.js'); sf.onerror = () => { sf = null; if (wait) wait(null); };
@@ -32,6 +32,13 @@ export function chess({ host, status, again, L }) {
     }
     const p = G.get(sq); sel = p && p.color === 'w' ? sq : null; draw();
   }
+  /* lance digitado, para quem usa teclado: e4, Nf3, O-O ou e2e4 */
+  form.addEventListener('submit', e => {
+    e.preventDefault(); const f = form.elements.mv, v = f.value.trim(); if (!v || busy || G.turn() !== 'w') return;
+    const k = v.toLowerCase().replace(/0/g, 'o').replace(/[+#x=]/g, ''), m = G.moves({ verbose: true }).find(m => m.san.replace(/[+#x=]/g, '') === v.replace(/0/g, 'O').replace(/[+#x=]/g, '')) || G.moves({ verbose: true }).find(m => m.san.toLowerCase().replace(/[+#x=]/g, '') === k || m.from + m.to === k);
+    if (!m) { status.textContent = L('That move isn’t possible here. Try something like e4 or Nf3.', 'Esse lance não é possível aqui. Tente algo como e4 ou Nf3.'); return; }
+    f.value = ''; sel = m.from; tap(m.to);
+  });
   again.addEventListener('click', () => { game++; G.reset(); sel = last = null; busy = false; if (wait) wait(null); draw(); });
   draw(); window.__chess = { G, tap };
   return { say };

@@ -1422,6 +1422,8 @@ main{overflow-x:clip}
 .field select,#cursos .field select{background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;padding-right:42px}
 /* aviso vazio não aparece no pé da tela */
 #toast:not(.on){visibility:hidden;opacity:0}
+/* nesta hospedagem há um selo no canto inferior direito do celular: o botão do WhatsApp sobe */
+@media(max-width:760px){.selo-canto .wa{bottom:62px}}
 </style>
 </head>
 <body>
@@ -2005,6 +2007,7 @@ const MODULOS = [
 /* ── CONFIG WIRING ─────────────────────────────────────────── */
 (function wire(){
   $('#yr').textContent = new Date().getFullYear();
+  if(/\.higgsfield\.app$/.test(location.hostname)) document.documentElement.classList.add('selo-canto');
   $('#fRazao').textContent = 'Soluções Ambientais';
   const tel=$('#fTel'); tel.textContent=A.telefone; tel.href='tel:+'+A.whatsapp;
   const ml=$('#fMail'); ml.textContent=A.email; ml.href='mailto:'+A.email;

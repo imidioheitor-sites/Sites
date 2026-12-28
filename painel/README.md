@@ -12,3 +12,7 @@ Página estática em `/painel/`. Lê só `estado.json` (mesma pasta), a cada 30 
 - `funil{}` (contagens), `atividade[]` (`{t:ms,agente,texto,status}`, texto genérico)
 
 `publicar-estado.ps1` (no PC) valida e publica o JSON gerado pelo Maestro.
+
+## Mundo 3D (aba padrão)
+`mundo.js` (three.js local em `../vendor`): uma ilha por agente, um boneco por terminal, ligações pulsando com o Maestro.
+Cor/animação seguem `estado` (work verde, erro vermelho piscando, idle azul). Clique numa ilha abre o detalhe.

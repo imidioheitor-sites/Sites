@@ -17,6 +17,7 @@ h1{font-size:15px;margin:0;color:var(--acc);letter-spacing:1px;flex:1}
 .kpis{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}.kpis::-webkit-scrollbar{display:none}
 .pill{flex:none;padding:4px 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 4px 14px -10px #000;color:var(--mut);font-size:12px;white-space:nowrap}.pill b{color:var(--ink)}.pill.red{border-color:var(--red)}.pill.red b{color:var(--red)}
 main{max-width:1400px;margin:0 auto;padding:12px}
+#mundo{position:relative;width:100%;height:calc(100vh - 210px);min-height:420px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:radial-gradient(ellipse at 50% 30%,#241f45,#100e1c)}#mundo canvas{display:block}
 .tab{display:none}.tab.on{display:block}
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
 .room{--ag:#6f63c8;position:relative;background:linear-gradient(170deg,color-mix(in srgb,var(--ag) 14%,rgba(40,34,72,.46)),rgba(31,27,51,.42));-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:2px solid color-mix(in srgb,var(--ag) 38%,var(--line));border-radius:14px;overflow:hidden;box-shadow:0 10px 30px -18px color-mix(in srgb,var(--ag) 70%,transparent),inset 0 1px 0 color-mix(in srgb,var(--ag) 22%,transparent);transform:translateZ(0);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}@media (hover:hover) and (pointer:fine){.room:hover{transform:translateY(-4px);border-color:var(--ag);box-shadow:0 22px 48px -20px color-mix(in srgb,var(--ag) 85%,transparent),0 0 0 1px color-mix(in srgb,var(--ag) 45%,transparent),inset 0 1px 0 color-mix(in srgb,var(--ag) 30%,transparent)}}.room::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--ag),transparent);opacity:.7}
@@ -74,11 +75,12 @@ h1 .aurora-text__fx{-webkit-background-clip:text;background-clip:text;color:tran
 <header><div class="top"><h1>▞ HOTEL DA <span data-aurora-text data-colors='["#ffd23f","#ff6bd5","#52ff8a","#c18bff"]' data-speed="0.8">FÁBRICA</span></h1><span id="live">● conectando</span></div>
 <div class="kpis" id="kpis"></div></header>
 <main>
-<section class="tab on" id="t-fab"><div class="deco"><div class="glassy metrica"><div class="rot">métricas</div><div id="metrica"></div></div></div><div class="rooms" id="rooms"></div>
+<section class="tab on" id="t-mundo"><div id="mundo"></div><p class="mut" style="text-align:center;margin:6px">Arraste para girar · role para aproximar · toque numa ilha para ver o agente</p></section>
+<section class="tab" id="t-fab"><div class="deco"><div class="glassy metrica"><div class="rot">métricas</div><div id="metrica"></div></div></div><div class="rooms" id="rooms"></div>
  <div class="two"><div><h2>🏆 Ranking (XP das últimas 24h)</h2><div class="glassy pad" id="rank"></div></div><div><h2>🏢 Organograma</h2><div class="glassy pad" id="org"></div></div></div></section>
 <section class="tab" id="t-log"><div class="two"><div><h2>📜 Atividade real</h2><div class="log glassy" id="log"></div></div><div><h2>Resumo do dia</h2><div class="glassy pad" id="funil"></div></div></div></section>
 </main>
-<nav><button data-t="fab" class="on" data-cool-mode data-particle="🏭" data-size="26">🏨 Fábrica</button><button data-t="log">📜 Atividade</button></nav>
+<nav><button data-t="mundo" class="on">🌐 Mundo 3D</button><button data-t="fab" data-cool-mode data-particle="🏭" data-size="26">🏨 Fábrica</button><button data-t="log">📜 Atividade</button></nav>
 <div id="sheet"><div class="box" id="sbox"></div></div>
 <script src="fx/dither.js"></script><script src="fx/light-rays.js"></script><script src="fx/glass-surface.js"></script><script src="fx/tech-text.js"></script><script src="fx/interactive-grid.js"></script><script src="fx/retro-grid.js"></script><script src="fx/aurora-text.js"></script><script src="fx/star-border.js"></script><script src="fx/highlighter.js"></script><script src="fx/cool-mode.js"></script><script src="fx/crosshair.js"></script>
 <script>
@@ -489,6 +491,7 @@ function render(){
   const d=D,r=d.resumo;
   const s=JSON.stringify([d.resumo,d.agentes,d.funil,d.atividade]);
   const mesmo=(s===sig)&&(Date.now()-ultimoRender<300000);
+  window.__estado=d;window.dispatchEvent(new CustomEvent('estado',{detail:d}));
   d.agentes.forEach(aplicar);
   if(mesmo)return;
   sig=s;ultimoRender=Date.now();
@@ -547,4 +550,4 @@ function status(){const l=$('live');if(D&&D.fonte==='inicial'){l.className='off'
 buscar();mira();setInterval(buscar,POLL);setInterval(status,5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)buscar()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script></body></html>
+</script><script type="module" src="mundo.js"></script></body></html>

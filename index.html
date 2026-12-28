@@ -1,423 +1,248 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-
-
-
-
-<title>Heitor Imídio — Ciência da Computação, física e IA</title>
-<meta name="description" content="Portfólio de Heitor Imídio: Ciência da Computação na Notre Dame, HorussAI, iFood, CERN, IYPT, Projetei e Mini Factory.">
-<meta name="claude:search" content="Heitor Imídio portfólio pessoal Notre Dame Ciência da Computação IA CERN IYPT iFood HorussAI Projetei Mini Factory">
-<meta name="theme-color" content="#ecebe7">
-<meta property="og:title" content="Heitor Imídio — Ciência da Computação, física e IA">
-<meta property="og:description" content="Do CERN ao iFood, da Projetei à Notre Dame. Um portfólio construído com cursores, tinta e física.">
-<meta property="og:image" content="img/heitor-cut.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0d'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23ecebe7'%3EHI%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="fonts/inter-tight-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/portfolio.css">
-<link rel="stylesheet" href="css/projetos-v2.css">
-<link rel="stylesheet" href="css/educacao.css">
-<link rel="stylesheet" href="css/sites-fabrica.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heitor Imídio</title>
+<meta name="claude:search" content="Personal website of Heitor Imídio, computer science student at the University of Notre Dame. Visitors read about the iFood, Horuss AI, CERN, IYPT, Projetei and Mini Factory work, catch particles in a playable cloud chamber and play chess. Cobalt blue pages crossed by one red particle track. Portfolio, résumé site.">
+<meta name="description" content="Computer science student at Notre Dame. AI agent used across Brazil at iFood, health data at Horuss AI, captain of the first Brazilian high-school team invited to CERN.">
+<meta name="theme-color" content="#1a2bd6">
+<meta property="og:title" content="Heitor Imídio, computer science at Notre Dame">
+<meta property="og:description" content="AI agents, health data and particle tracks. Open to summer 2027 internships.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imidioheitor-sites.github.io/Sites/">
+<meta property="og:image" content="https://imidioheitor-sites.github.io/Sites/v3/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2bd6'/%3E%3Cpath d='M6 50C22 46 30 40 34 30a9 9 0 1 0-9 6c12 2 24-8 33-26' fill='none' stroke='%23ff4a2a' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="v3/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="v3/css/style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#work" data-pt="Pular para o trabalho">Skip to the work</a>
 
-<script>document.body.className="bw locked"</script>
-
-
-<!-- ═════════ PORTAL DE IDIOMA ═════════ -->
-<div id="gate" role="dialog" aria-label="Language">
-  <div class="gate-grid"></div>
-  <div class="gate-top mono"><span data-i18n="gate.kicker">Portfólio</span><span>HI · ND ’30</span></div>
-  <h1 class="gate-title" data-i18n="gate.title">Escolha o idioma</h1>
-  <p class="gate-sub mono" data-i18n="gate.sub"></p>
-  <div class="flags">
-    <button class="flag" data-lang="pt" aria-label="Português (Brasil)">
-      <svg viewBox="0 0 640 448" class="flag-svg" aria-hidden="true">
-        <defs>
-          <filter id="wavePT" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.03" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="6s" values="0.008 0.03;0.012 0.045;0.008 0.03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" class="disp"/></filter>
-        </defs>
-        <g filter="url(#wavePT)">
-          <rect width="640" height="448" fill="#009c3b"/>
-          <polygon points="320,36 596,224 320,412 44,224" fill="#ffdf00"/>
-          <circle cx="320" cy="224" r="94" fill="#002776"/>
-          <path d="M231 205c60-14 127-8 178 30" stroke="#fff" stroke-width="13" fill="none"/>
-        </g>
-      </svg>
-      <span class="flag-label"><b data-i18n="gate.pt">Português</b><i class="mono">BR · PT</i></span>
-    </button>
-    <button class="flag" data-lang="en" aria-label="English (United States)">
-      <svg viewBox="0 0 640 448" class="flag-svg" aria-hidden="true">
-        <defs>
-          <filter id="waveEN" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.03" numOctaves="2" seed="8" result="n"><animate attributeName="baseFrequency" dur="6s" values="0.01 0.03;0.006 0.05;0.01 0.03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" class="disp"/></filter>
-        </defs>
-        <g filter="url(#waveEN)">
-          <rect width="640" height="448" fill="#fff"/>
-          <g fill="#b22234"><rect y="0" width="640" height="34.5"/><rect y="68.9" width="640" height="34.5"/><rect y="137.8" width="640" height="34.5"/><rect y="206.8" width="640" height="34.5"/><rect y="275.7" width="640" height="34.5"/><rect y="344.6" width="640" height="34.5"/><rect y="413.5" width="640" height="34.5"/></g>
-          <rect width="256" height="241" fill="#3c3b6e"/>
-          <g fill="#fff" id="stars"></g>
-        </g>
-      </svg>
-      <span class="flag-label"><b data-i18n="gate.en">English</b><i class="mono">US · EN</i></span>
-    </button>
-  </div>
-  <p class="gate-hint mono" data-i18n="gate.hint"></p>
-</div>
-
-<!-- fundo fixo: malha quadriculada + modelo 3D em tinta -->
-<div id="grid" aria-hidden="true"></div>
-<canvas id="ink-bg" aria-hidden="true"></canvas>
-<div id="flash" aria-hidden="true"></div>
-<div id="grain" aria-hidden="true"></div>
-
-<!-- ═════════ NAVEGAÇÃO ═════════ -->
-<header id="nav">
-  <a class="logo" href="#hero" aria-label="Heitor Imídio"><span>HI</span><em class="mono">ND ’30</em></a>
-  <nav class="links mono" aria-label="Seções">
-    <a href="#hero" data-i18n="nav.hero"></a>
-    <a href="#edu"><span class="pt">02 · EDUCAÇÃO</span><span class="en">02 · EDUCATION</span></a>
-    <a href="#tech" data-i18n="nav.tech"></a>
-    <a href="#proj" data-i18n="nav.proj"></a>
-    <a href="#me"><span class="pt">05 · EU</span><span class="en">05 · ME</span></a>
-    <a href="#books"><span class="pt">06 · LIVROS</span><span class="en">06 · BOOKS</span></a>
-    <a href="#contact" data-i18n="nav.contact"></a>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Heitor Imídio">Heitor Imídio</a>
+  <nav id="menu" aria-label="Sections">
+    <a href="#work" data-aba="work" data-pt="Trabalho">Work</a>
+    <a href="#notre-dame" data-aba="notre-dame">Notre Dame</a>
+    <a href="#physics" data-aba="physics" data-pt="Física">Physics</a>
+    <a href="#people" data-aba="people" data-pt="Pessoas">People</a>
+    <a href="#off" data-aba="off" data-pt="Fora do trabalho">Off the clock</a>
+    <a href="#contact" data-aba="contact" data-pt="Contato">Contact</a>
   </nav>
-  <div class="tools">
-    <button id="btnSound" class="pill mono" type="button" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg><span data-i18n="nav.sound"></span>: <b id="soundState">ON</b></button>
-    <button id="btnLang" class="lang" type="button" aria-label="Idioma / Language"><span class="lg pt">PT</span><span class="lg en">EN</span></button>
-  </div>
+  <button id="lang" type="button" aria-label="Ver em português">PT</button>
+  <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
 </header>
-<div id="progress" aria-hidden="true"><i></i></div>
 
-<main>
-<!-- ═════════ 01 · HERO P&B ═════════ -->
-<section id="hero" class="st1">
+<main id="top">
+
+<!-- ABERTURA -->
+<section class="hero" id="hero" data-hero="scroll">
   <div class="pin">
-    <div class="hero-tag mono" data-build><span data-i18n="hero.tag"></span><span id="heroScrollTag" data-i18n="hero.scroll"></span> ↓</div>
-
-    <div class="giant g1" data-build aria-label="Heitor">HEITOR</div>
-    <div class="giant g2" data-build aria-hidden="true">IMÍDIO</div>
-
-    <!-- estágio 2: fundo desfocado + janela nítida -->
-    <div class="blurwin" id="blurwin" aria-hidden="true">
-      <img class="bw-bg" src="img/heitor-columbia-cut.png" alt="">
-      <div class="bw-win"><img src="img/heitor-columbia-cut.png" alt=""><i class="bw-cross"></i></div>
-      <div class="bw-k mono"><span data-i18n="hero.s2.k"></span><span data-i18n="hero.s2.k2"></span></div>
-    </div>
-
-    <video class="hero-video" id="heroVideo" muted loop playsinline preload="auto" hidden></video>
-    <img class="portrait" id="portrait" src="img/heitor-columbia-cut.png" alt="Heitor Imídio" data-build>
-
-    <div class="hero-card" id="heroCard" data-build>
-      <div class="role mono" data-i18n="hero.role"></div>
-      <p class="lead" data-i18n="hero.lead"></p>
-      <div class="chips" id="heroChips"></div>
-    </div>
-
-    <div class="stats" id="stats">
-      <div class="stat neu" data-build><b><span data-num="0.6" data-dec="1" data-pre="top ">0</span>%</b><small data-i18n="stat.1"></small></div>
-      <div class="stat neu" data-build><b><span data-num="0.7" data-dec="1">0</span>%</b><small data-i18n="stat.2"></small></div>
-      <div class="stat neu" data-build><b><span data-num="110">0</span></b><small data-i18n="stat.3"></small></div>
-      <div class="stat neu" data-build><b><span data-num="1500" data-sep=".">0</span>+</b><small data-i18n="stat.4"></small></div>
-    </div>
-
-    <div class="badge" data-build aria-hidden="true"><div data-circular-text data-text="PHYSICS ✦ COMPUTING ✦ AI ✦ " data-spin="14" style="width:112px;height:112px;font-size:11px"></div><span>HI</span></div>
-
-    <!-- estágio 2: texto -->
-    <div class="s2txt" id="s2txt">
-      <h2 data-i18n="hero.s2.t"></h2>
-      <p data-i18n="hero.s2.p"></p>
-    </div>
-
-    <!-- estágio 3: modelo 3D de fundo -->
-    <div class="s3txt" id="s3txt">
-      <div class="s3item"><i class="mono">01</i><h3 data-i18n="hero.s3.a"></h3><p data-i18n="hero.s3.ap"></p></div>
-      <div class="s3item"><i class="mono">02</i><h3 data-i18n="hero.s3.b"></h3><p data-i18n="hero.s3.bp"></p></div>
-      <div class="s3item"><i class="mono">03</i><h3 data-i18n="hero.s3.c"></h3><p data-i18n="hero.s3.cp"></p></div>
-    </div>
-    <div class="figcap mono" id="figcap"><b data-i18n="fig.1"></b><span data-i18n="fig.1b"></span></div>
-    <div class="formula mono" id="formula">F = ṁ·vₑ + (pₑ − p₀)·Aₑ</div>
-
-    <div class="hero-foot" data-build>
-      <span class="mono">● Class of 2030</span><span class="mono">Goiânia → South Bend</span><span class="mono" id="heroStep">01 / 03</span>
-    </div>
-  </div>
-</section>
-
-<!-- ═════════ 02 · EDUCAÇÃO (domo de Notre Dame em 3D no fundo) ═════════ -->
-<section id="edu">
-  <canvas id="ink-dome" aria-hidden="true"></canvas>
-  <div class="edu-cap mono" aria-hidden="true"><span class="pt">Golden Dome · Main Building, Notre Dame · arraste para girar</span><span class="en">Golden Dome · Main Building, Notre Dame · drag to rotate</span></div>
-  <div class="wrap edu-wrap">
-    <div class="kick mono"><i></i><span class="pt">Seção 02 · Educação</span><span class="en">Section 02 · Education</span></div>
-    <h2 class="title"><span class="pt">Ciência da Computação<br>na <em>Notre Dame</em>.</span><span class="en">Computer Science<br>at <em>Notre Dame</em>.</span></h2>
-    <div class="edu-list">
-      <article class="edu-card">
-        <div class="edu-yr mono">2026 → 2030</div>
-        <div>
-          <h3>University of Notre Dame</h3>
-          <p class="edu-deg mono"><span class="pt">B.S. em Ciência da Computação · Class of 2030 · South Bend, Indiana (EUA)</span><span class="en">B.S. in Computer Science · Class of 2030 · South Bend, Indiana (USA)</span></p>
-          <p><span class="pt">Entrei pensando em Engenharia Mecânica e, em novembro de 2026, mudei para Ciência da Computação. Bolsista do Transformational Leaders Program (TLP).</span><span class="en">I came in planning on Mechanical Engineering and switched to Computer Science in November 2026. Transformational Leaders Program (TLP) scholar.</span></p>
-        </div>
-      </article>
-      <article class="edu-card">
-        <div class="edu-yr mono">→ 2025</div>
-        <div>
-          <h3>Colégio Arena</h3>
-          <p class="edu-deg mono"><span class="pt">International Baccalaureate (IB) Diploma · dezembro de 2025 · Goiânia (GO)</span><span class="en">International Baccalaureate (IB) Diploma · December 2025 · Goiânia, Brazil</span></p>
-          <p><span class="pt">Onde a física virou projeto: IYPT, a câmara de nuvem do CERN e a Projetei começaram aqui.</span><span class="en">Where physics turned into projects: IYPT, the CERN cloud chamber and Projetei all started here.</span></p>
-        </div>
-      </article>
-    </div>
-    <div class="edu-why">
-      <div class="mono edu-k"><span class="pt">Por que Ciência da Computação</span><span class="en">Why Computer Science</span></div>
-      <p><span class="pt">No estágio no iFood, a parte de que eu mais gostei foi o software. Software é a ferramenta que chega mais longe, mais rápido: um agente que escrevi passou a ser usado no Brasil inteiro. Por isso troquei de curso.</span><span class="en">At my iFood internship, the part I loved most was the software. Software is the tool that reaches the farthest, the fastest: an agent I wrote ended up being used across Brazil. That is why I switched majors.</span></p>
-      <p><span class="pt">E por que a Notre Dame: ensino forte, uma comunidade que se importa e espaço para pesquisar cedo.</span><span class="en">And why Notre Dame: strong academics, a community that cares, and room to do research early.</span></p>
-    </div>
-  </div>
-</section>
-
-<!-- ═════════ 04 · TECH (PAINEL INDUSTRIAL RX) ═════════ -->
-<section id="tech" class="calm">
-  <div class="stage" id="techStage">
-    <div class="t-bg" aria-hidden="true"></div>
-    <svg class="t-circuit" id="tCircuit" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-        <path pathLength="1" d="M0 640 H410 L470 700 H1000 L1060 760 H1440"/>
-        <path pathLength="1" d="M0 250 H300 L360 190 H640 L690 240 H1010"/>
-        <path pathLength="1" d="M1130 0 V90 L1180 140 V430 L1230 480 H1440"/>
-        <path pathLength="1" d="M860 560 H1180 V610"/>
-        <path pathLength="1" d="M0 120 H120 L150 150 V330"/>
-      </g>
-      <g fill="currentColor"><rect x="404" y="634" width="12" height="12"/><rect x="994" y="694" width="12" height="12"/><rect x="634" y="184" width="12" height="12"/><rect x="1124" y="84" width="12" height="12"/><rect x="1174" y="604" width="12" height="12"/><rect x="144" y="324" width="12" height="12"/></g>
-    </svg>
-    <div class="t-cubes" id="tCubes" aria-hidden="true"></div>
-    <div class="t-top mono">
-      <span class="t-burger" aria-hidden="true"><i></i><i></i><i></i></span>
-      <div class="t-kick"><i></i><span data-i18n="tech.kicker"></span></div>
-      <div class="t-chip"><span data-i18n="tech.chip"></span> <b id="tCount">01 / 06</b></div>
-    </div>
-    <div class="t-strip" id="tStrip"><div class="t-img" id="tImg"></div><span class="t-num mono" id="tNum"></span><i class="t-corner c1"></i><i class="t-corner c2"></i><i class="t-corner c3"></i><i class="t-corner c4"></i></div>
-    <div class="t-word" id="tWord" aria-hidden="true"></div>
-    <div class="t-panel">
-      <div class="t-col t-pick"><div class="t-h mono"><i>01</i> / <span data-i18n="tech.c1"></span></div><div class="t-rail" id="tRail"></div></div>
-      <div class="t-col t-copy" id="tCopy">
-        <div class="t-h mono"><i>02</i> / <span data-i18n="tech.c2"></span></div>
-        <div class="t-count mono" id="tCount2" data-b></div>
-        <div class="t-sub mono" id="tSub" data-b></div>
-        <h3 id="tTitle" data-b></h3>
-        <p id="tText" data-b></p>
-        <div class="t-tags mono" id="tTags" data-b></div>
-      </div>
-      <div class="t-col t-spec">
-        <div class="t-h mono"><i>03</i> / <span data-i18n="tech.c3"></span></div>
-        <dl class="t-dl mono" id="tSpec" data-b></dl>
-        <button class="t-btn mono" id="tNext" type="button" data-b><span data-i18n="tech.next"></span> <i>»</i></button>
+    <canvas id="heroChamber" aria-hidden="true"></canvas>
+    <h1 class="name" id="name" data-reactbits="TextPressure" aria-label="Heitor Imídio"><span class="w" aria-hidden="true">Heitor</span><span class="w" aria-hidden="true">Imídio</span></h1>
+    <img class="me" id="me" src="v3/img/heitor-cern.webp" width="678" height="1134" alt="Heitor smiling in a red hard hat and red jacket at CERN" >
+    <div class="say" id="say">
+      <p class="big" data-pt="Estudo ciência da computação na Notre Dame e construo coisas que precisam funcionar: um agente de IA usado em todo o Brasil, uma câmara que flagrou raios cósmicos e 1.500 brinquedos impressos em 3D.">I study computer science at Notre Dame and build things that have to work: an AI agent used across Brazil, a chamber that caught cosmic rays, and 1,500 3D-printed toys.</p>
+      <p class="ask" data-pt="Procuro estágio para o verão de 2027 em software, IA ou dados.">I’m looking for a summer 2027 internship in software, AI or data.</p>
+      <div class="btns">
+        <a class="btn hot" data-reactbits="Magnet" href="mailto:himidio@nd.edu" data-pt="E-mail">Email me</a>
+        <a class="btn" data-reactbits="StarBorder" href="resume.html" data-pt="Currículo">Résumé</a>
+        <a class="btn" href="https://www.linkedin.com/in/heitorimidio/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <div class="t-foot mono"><span data-i18n="tech.hint"></span><span>SA/CT_II</span></div>
-    <div class="t-cursors" id="tCursors" aria-hidden="true"></div>
+    <p class="hint" id="hint" data-pt="Mova o cursor. Você está dentro de uma câmara de nuvem, e as linhas brancas são rastros de partículas.">Move your cursor. You’re inside a cloud chamber, and the white lines are particle tracks.</p>
+    <div class="cern" id="cern" aria-hidden="true"><img src="img/cern-1.jpg" alt=""></div>
+    <div class="cern-say" id="cernSay">
+      <h2 data-pt="O primeiro time brasileiro de ensino médio convidado ao CERN. Eu era o capitão.">The first Brazilian high-school team invited to CERN. I was its captain.</h2>
+      <a class="btn hot" href="#physics" data-pt="Ver o experimento">See the experiment</a>
+    </div>
   </div>
 </section>
 
-<!-- ═════════ TRANSIÇÃO · FOGUETE ═════════ -->
-<section id="rocketGap" aria-label="Foguete">
-  <div class="rg-stick">
-    <iframe id="rocketInk" class="rg-ink" src="ink/index.html?demo=rocket&amp;mode=auto&amp;panel=0" title="Foguete-modelo em 3D" loading="lazy"></iframe>
-    <div class="rg-cap mono"><b><span class="pt">Experimento do IYPT · Módulo 3</span><span class="en">IYPT experiment · Module 3</span></b>
-      <span class="pt">O foguete-modelo do meu experimento no IYPT (módulo 3): mecânica e aerodinâmica na prática. Cada peça do modelo ao lado aponta para a física que a explica.</span><span class="en">The model rocket from my IYPT experiment (module 3): mechanics and aerodynamics in practice. Each part of the model points to the physics that explains it.</span>
-      <i class="rg-eq"><span class="pt">Empuxo: F = ṁ·vₑ + (pₑ − p₀)·Aₑ</span><span class="en">Thrust: F = ṁ·vₑ + (pₑ − p₀)·Aₑ</span></i></div>
-  </div>
-</section>
-
-<!-- ═════════ 03 · PROJETOS ═════════ -->
-<section id="proj">
+<!-- TRABALHO -->
+<section class="sec white" id="work" data-track="88,0;92,t70;@95,t190,46;97,30;95,46;97,62;96,b190;50,b0" data-track-m="50,0;97,t58;98,30;96,60;98,b130;50,b0">
   <div class="wrap">
-    <div class="kick mono" data-lit><i></i><span data-i18n="proj.kicker"></span></div>
-    <h2 class="title" data-lit data-i18n="proj.title"></h2>
-    <p class="sub" data-lit data-i18n="proj.sub"></p>
+    <h2 class="h" data-split data-pt="Software que saiu da demonstração">Software that left the demo stage</h2>
 
-    <!-- primeiro múon -->
-    <article class="muon" id="muon">
-      <div class="muon-copy" data-lit>
-        <div class="mono kk" data-i18n="muon.k"></div>
-        <h3 data-i18n="muon.t"></h3>
-        <p data-i18n="muon.p"></p>
-        <div class="muon-stats">
-          <div><b data-num="20" data-suf="+">0</b><small data-i18n="muon.s1"></small></div>
-          <div><b data-num="9">0</b><small data-i18n="muon.s2"></small></div>
-          <div><b>~US$ 12k</b><small data-i18n="muon.s3"></small></div>
-        </div>
-        <button id="btnMuon" class="glassbtn dark mono" type="button"><span class="dot"></span><span data-i18n="muon.btn"></span></button>
-      </div>
-      <div class="chamber" id="chamber" data-lit>
-        <video id="muonVideo" playsinline muted loop preload="none" poster="img/muon-still.jpg" hidden></video>
-        <img class="ch-still" src="img/muon-still.jpg" alt="Primeiro múon detectado na câmara de nuvem">
-        <canvas id="chCanvas"></canvas>
-        <div class="ch-hud mono top"><span>CAM-01 · 03:44</span><span class="live"><i></i><span data-i18n="muon.live"></span></span></div>
-        <div class="ch-hud mono bot"><span id="chInfo">LN₂ −196 °C · UV 365 nm</span><span id="chCount">μ⁻ 00</span></div>
-        <div class="ch-cap mono" data-i18n="muon.cap"></div>
+    <article class="job ifood">
+      <div class="job-l"><h3>iFood</h3><p class="when" data-pt="Estagiário. Maio a setembro de 2026. Osasco, Brasil">Intern. May to September 2026. Osasco, Brazil</p></div>
+      <div class="job-r">
+        <p class="big" data-reactbits="ScrollReveal" data-reveal data-pt="Criei e coloquei em produção um agente de IA usado em todo o Brasil para apoiar as operações de entrega de comida.">I built and deployed an AI agent used nationwide across Brazil to support food-delivery operations.</p>
+        <p data-pt="O iFood é a segunda maior empresa de tecnologia do país. Foi ali que aprendi o que separa uma demonstração de um produto: escala, confiabilidade e gente que depende dele todo dia. Também foi o motivo de eu trocar engenharia mecânica por ciência da computação.">iFood is Brazil’s second-largest tech company. It taught me what separates a demo from a product: scale, reliability, and people who depend on it every day. It’s also why I switched from mechanical engineering to computer science.</p>
       </div>
     </article>
 
-    <!-- websites em liquid glass (tela de Mac) -->
-    <article class="macpanel" id="macpanel">
-      <div class="mac-copy" data-lit>
-        <div class="mono kk"><span class="pt">WEBSITES · HEsites</span><span class="en">WEBSITES · HEsites</span></div>
-        <h3><span class="pt">Sites feitos pela fábrica</span><span class="en">Sites made by the factory</span></h3>
-        <p><span class="pt">Cada site foi gerado sob medida para um pequeno negócio. Escolha um e navegue por dentro dele aqui mesmo: role, clique, abra o cardápio.</span><span class="en">Each site was generated for a small business. Pick one and browse inside it right here: scroll, click, open the menu.</span></p>
-        <a class="mac-open mono" id="macOpen" href="#" target="_blank" rel="noopener"><span class="pt">Abrir em tela cheia ↗</span><span class="en">Open full screen ↗</span></a>
-        <div class="seg" id="macTabs"></div>
-      </div>
-      <div class="mac-wrap" data-lit>
-        <div class="mac-screen"><div class="mac-bar"><i></i><i></i><i></i><span class="mono" id="macUrl"></span></div><video id="macVideo" class="mac-video" muted loop playsinline preload="none" hidden></video><div class="mac-view" id="macView"><iframe id="macFrame" title="Site demo" loading="lazy"></iframe></div></div>
-        <div class="mac-base"></div>
+    <article class="job horuss">
+      <div class="job-l"><h3>Horuss AI</h3><p class="when" data-pt="AI Trainee, governança de dados. Desde dezembro de 2026. Remoto">AI Trainee, data governance. Since December 2026. Remote</p></div>
+      <div class="job-r">
+        <p class="big" data-reactbits="ScrollReveal" data-reveal data-pt="Ajudo a transformar dados de sinistros médicos em tabelas nas quais um plano de saúde pode confiar.">I help turn messy medical claims into tables a health plan can trust.</p>
+        <p data-pt="A Horuss atende mais de 25 planos de saúde e 4 milhões de vidas. Trabalho nos pipelines em Databricks com Python, SQL e PySpark, e na entrada de novos clientes por branch e pull request. Mude a etapa para ver o que acontece com uma linha.">Horuss serves 25+ health plans and 4M+ lives. I work on its Databricks pipelines in Python, SQL and PySpark, and help onboard new clients through branches and pull requests. Switch the layer to see what happens to a row.</p>
+        <div class="medal" id="medal" data-reactbits="Stepper">
+          <div class="steps" role="tablist" aria-label="Data layers">
+            <button role="tab" type="button" data-s="0" aria-selected="true" data-pt="Bronze: como chega">Bronze: as it arrives</button>
+            <button role="tab" type="button" data-s="1" aria-selected="false" data-pt="Prata: padronizado">Silver: standardized</button>
+            <button role="tab" type="button" data-s="2" aria-selected="false" data-pt="Ouro: pronto para decidir">Gold: ready to decide</button>
+          </div>
+          <div class="rows" id="rows" role="tabpanel" aria-live="polite" data-reactbits="DecryptedText"></div>
+          <p class="note" data-pt="Linhas fictícias, criadas para este site. Nenhum dado de cliente.">Made-up rows, written for this site. No client data.</p>
+        </div>
       </div>
     </article>
 
-    <!-- mural de projetos -->
-    <div class="pdesk" id="gallery" data-lit></div>
-    <p class="pdesk-cap" id="pdeskCap" aria-live="polite"></p>
+    <article class="job factory">
+      <div class="job-l"><h3>Mini Factory</h3><p class="when" data-pt="Fundador e desenvolvedor. Desde 2026">Founder and developer. Since 2026</p></div>
+      <div class="job-r">
+        <p class="big" data-reactbits="ScrollReveal" data-reveal data-pt="Coordeno 23 agentes de IA em terminais paralelos para planejar, construir e publicar sites e aplicativos.">I coordinate 23 AI agents in parallel terminals to plan, build and ship websites and apps.</p>
+        <p data-pt="É uma demonstração de orquestração: Claude Code, Google Antigravity e Ollama trabalham ao mesmo tempo, com uma branch de Git por projeto, habilidades reutilizáveis e publicação automática.">It’s a demonstration of orchestration: Claude Code, Google Antigravity and Ollama work at the same time, with a Git branch per project, reusable skills and automatic deploys.</p>
+        <div class="fac"><div class="lanes" id="lanes" aria-hidden="true"></div>
+        <div class="fac-b"><button class="btn dark" id="runFac" type="button" data-pt="Rodar de novo">Run it again</button><p class="note" data-pt="Encenação de uma rodada, para mostrar o fluxo.">A staged run, to show the flow.</p></div></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="wall">
+    <div class="wrap"><h3 class="h3" data-pt="Sites que saíram da fábrica. Clique e navegue neles.">Sites that came out of the factory. Click one and browse it.</h3></div>
+    <div class="strip" id="sites" tabindex="0" aria-label="Sites"></div>
+    <div class="wrap strip-b"><p class="note" data-pt="Inclui demonstrações e lojas-conceito que fiz por conta própria. Os sites estão em português.">Includes demos and concept stores I made on my own initiative. The sites are in Portuguese.</p><span class="arrows"><button type="button" data-for="sites" data-d="-1" aria-label="Previous">←</button><button type="button" data-for="sites" data-d="1" aria-label="Next">→</button></span></div>
   </div>
 </section>
 
-<!-- ═════════ 06 · EU COMO PESSOA ═════════ -->
-<section id="me">
-  <div class="wrap">
-    <div class="kick mono"><i></i><span class="pt">Seção 05 · EU COMO PESSOA</span><span class="en">Section 05 · ME, AS A PERSON</span></div>
-    <h2 class="title"><span class="pt">Além do currículo</span><span class="en">Beyond the résumé</span></h2>
-    <p class="sub"><span class="pt">Sou autodidata: aprendi piano e inglês sozinho. Música, xadrez e piano são meus jeitos de pensar com calma. Jogue uma partida comigo.</span><span class="en">I am self-taught: I learned piano and English on my own. Music, chess and piano are how I think calmly. Play me at chess.</span></p>
-    <div class="me-grid">
-      <div class="me-card" id="meMusic"><h3 class="mono"><span class="pt">Minhas músicas favoritas</span><span class="en">My favorite songs</span></h3>
-        <div id="spotifyBox" class="spot-empty"><span class="pt">A playlist entra aqui assim que o Heitor mandar o link.</span><span class="en">The playlist goes here as soon as Heitor sends the link.</span></div></div>
-      <div class="me-card" id="meChess"><h3 class="mono"><span class="pt">Jogue xadrez comigo</span><span class="en">Play me at chess</span></h3>
-        <div class="board3d" id="chessBoard" aria-label="Chess board"></div>
-        <div class="chess-bar"><span class="mono" id="chessStatus"></span><button class="nbtn mono" id="chessNew" type="button"><span class="pt">Nova partida</span><span class="en">New game</span></button></div></div>
-      <div class="me-card" id="mePiano"><h3 class="mono"><span class="pt">Ouça o Heitor tocar piano</span><span class="en">Hear Heitor play the piano</span></h3>
-        <p class="me-note"><span class="pt">Aprendi sozinho, do mesmo jeito que aprendi inglês.</span><span class="en">Self-taught, the same way I learned English.</span></p>
-        <div class="keys" id="pianoKeys"></div>
-        <button class="nbtn mono" id="pianoRec" type="button" hidden><span class="pt">▶ Ouvir o Heitor tocando</span><span class="en">▶ Hear Heitor play</span></button>
-        </div>
+<!-- NOTRE DAME -->
+<section class="sec vapor" id="notre-dame" data-track="50,0;12,t84;4,t200;@7,52,32;4,74;5,b105;60,b0" data-track-m="50,0;3,t58;2,50;2,b110;60,b0">
+  <div class="wrap nd">
+    <div class="nd-t">
+      <h2 class="h" data-split data-pt="Ciência da computação em Notre Dame">Computer science at Notre Dame</h2>
+      <p class="big" data-pt="Entrei para engenharia mecânica. Depois do iFood, mudei: software é a ferramenta que chega mais longe, mais rápido.">I came in for mechanical engineering. After iFood I switched, because software is the tool that reaches farthest, fastest.</p>
+      <dl class="facts">
+        <div><dt data-pt="Bacharelado em ciência da computação">B.S. in Computer Science</dt><dd data-pt="University of Notre Dame, formatura prevista para maio de 2030. Bolsista do Transformational Leaders Program.">University of Notre Dame, expected May 2030. Transformational Leaders Program scholar.</dd></div>
+        <div><dt data-pt="Diploma do International Baccalaureate">International Baccalaureate diploma</dt><dd data-pt="Colégio Arena, Goiânia, dezembro de 2025.">Colégio Arena, Goiânia, December 2025.</dd></div>
+        <div><dt data-pt="Prêmios">Honors</dt><dd data-pt="Ouro na IYPT Brasil, prata na Copa do Mundo da IYPT, melhor delegado no Harvard Summit of the Americas e três pratas na Olimpíada Brasileira de Astronomia.">Gold at IYPT Brasil, silver at the IYPT World Cup, best delegate at the Harvard Summit of the Americas, and three silvers at the Brazilian Astronomy Olympiad.</dd></div>
+      </dl>
     </div>
-    <div class="me-phrases" hidden><div class="arr-persp"><div id="arrival" class="arr-stage"></div></div></div>
+    <figure class="dome"><div id="dome" role="img" aria-label="3D model of the Golden Dome"></div><figcaption data-pt="O Golden Dome, em Notre Dame. Arraste para girar.">The Golden Dome at Notre Dame. Drag to turn it.</figcaption></figure>
   </div>
 </section>
 
-<!-- ═════════ 05 · LIVROS ═════════ -->
-<section id="books">
+<!-- FÍSICA -->
+<section class="sec night" id="physics" data-track="60,0;88,t84;@96,t210,48;97,30;98,50;97,b190;40,b0" data-track-m="60,0;97,t58;98,40;98,b110;40,b0">
   <div class="wrap">
-    <div class="bk-head">
+    <h2 class="h" data-split data-pt="Tornei visível o que atravessa a sala">I made the invisible visible</h2>
+    <div class="two">
+      <p class="big" data-pt="Raios cósmicos atravessam você agora mesmo. Para o Beam Line for Students do CERN, liderei um time de cinco pessoas que construiu uma câmara de nuvem com nitrogênio líquido e luz ultravioleta para enxergá-los.">Cosmic rays are passing through you right now. For CERN’s Beam Line for Students, I led a five-person team that built a cloud chamber with liquid nitrogen and ultraviolet light to see them.</p>
+      <p data-pt="Fizemos mais de 20 experimentos e detectamos nove raios cósmicos, primeiro lugar no estado. O time recebeu uma bolsa de cerca de US$ 12 mil. Agora é a sua vez: encontre nove múons.">We ran more than 20 experiments and detected nine cosmic rays, first in the state. The team was awarded a scholarship of about US$12,000. Now it’s your turn: find nine muons.</p>
+    </div>
+
+    <div class="lab" id="lab" data-especial="cloud-chamber" data-heitor="cloud-chamber">
+      <div class="lab-v"><canvas id="sim" role="img" aria-label="Cloud chamber simulation"></canvas><p class="verdict" id="verdict" aria-live="polite"></p></div>
+      <div class="lab-c">
+        <p class="count"><b id="caught" data-reactbits="Counter">0</b> <span data-pt="de 9 múons">of 9 muons</span></p>
+        <p class="how" data-pt="Clique nos rastros longos, finos e quase retos. São múons.">Click the long, thin, nearly straight tracks. Those are muons.</p>
+        <label for="sT"><span data-pt="Temperatura da placa">Plate temperature</span><output id="oT"></output></label><input id="sT" type="range" min="-60" max="0" value="-45">
+        <label for="sB"><span data-pt="Campo magnético">Magnetic field</span><output id="oB"></output></label><input id="sB" type="range" min="0" max="100" value="15">
+        <label class="chk"><input id="sU" type="checkbox" checked> <span data-pt="Luz ultravioleta ligada">Ultraviolet light on</span></label>
+        <button class="btn hot" id="send" type="button" data-pt="Mandar uma partícula">Send a particle</button>
+        <p class="note" data-pt="Simulação simplificada, feita para este site.">Simplified simulation, made for this site.</p>
+      </div>
+    </div>
+
+    <figure class="muon"><img src="img/muon-still.jpg" width="976" height="376" loading="lazy" alt="Frame from the cloud chamber video showing white condensation tracks"><figcaption data-pt="A nossa câmara de verdade: quadro do vídeo em que apareceu o primeiro múon.">Our real chamber: a frame from the video where the first muon showed up.</figcaption></figure>
+
+    <div class="iypt">
       <div>
-        <div class="kick mono"><i></i><span class="pt">Seção 06 · Estante</span><span class="en">Section 06 · Bookshelf</span></div>
-        <h2 class="bk-title"><span class="pt">Lidos e<br><em>recomendados.</em></span><span class="en">Read and<br><em>recommended.</em></span></h2>
+        <h3 class="h3" data-pt="Física como esporte de equipe">Physics as a team sport</h3>
+        <p class="big" data-pt="Fui capitão do time que ganhou o ouro na IYPT Brasil, o torneio nacional de física.">I captained the team that won gold at IYPT Brasil, the national physics tournament.</p>
+        <p data-pt="Na Copa do Mundo, fui suplente da seleção e desenvolvi quatro dos cinco experimentos por trás da prata, o melhor resultado da história do Brasil. Foram seis artigos de cerca de 14 páginas sobre mecânica, aerodinâmica e eletromagnetismo, defendidos em debate formal. Terminei como 6º melhor estudante de física do país.">At the World Cup I was Team Brazil’s alternate and developed four of the five experiments behind the silver, the country’s best result ever. That meant six papers of about 14 pages on mechanics, aerodynamics and electromagnetism, defended in formal debate. I finished as the 6th best physics student in Brazil.</p>
       </div>
-      <p class="bk-lead"><span class="pt">Os livros que eu já li e indico para quem quer construir coisas difíceis: hábitos, cabeça, matemática e risco.</span><span class="en">Books I have read and recommend to anyone who wants to build hard things: habits, mindset, math and risk.</span></p>
+      <div class="pics" data-reactbits="TiltedCard"><img data-tilt src="img/iypt-1.jpg" loading="lazy" width="1053" height="1400" alt="Heitor biting his medal at the physics tournament"><img data-tilt src="img/iypt-3.jpg" loading="lazy" width="1148" height="1400" alt="Heitor in a suit standing in front of rockets"></div>
     </div>
-    <div class="bk-feat" id="bkFeat">
-      <div class="bk-stage" id="bk3d">
-        <div class="ob" id="ob"><div class="ob-spine"></div><div class="ob-left" id="obLeft"></div><div class="ob-pages" id="obPages"></div><div class="ob-cover" id="obCover"><div class="ob-front"></div><div class="ob-inside"></div></div></div>
-        <div class="ob-ctrl mono"><button id="obPrev" type="button" aria-label="prev">←</button><span id="obCount">0 / 5</span><button id="obNext" type="button" aria-label="next">→</button></div>
-      </div>
-      <div class="bk-info">
-        <div class="mono bk-k" id="bkK"></div>
-        <h3 id="bkT"></h3>
-        <div class="bk-by" id="bkA"></div>
-        <p id="bkP"></p>
-        <div class="bk-row mono"><span class="bk-read">● <span class="pt">Lido</span><span class="en">Read</span></span><span class="bk-rec">★ <span class="pt">Recomendo</span><span class="en">Recommended</span></span><span id="bkY"></span></div>
-        <p class="bk-note mono"><span class="pt">Abra o livro e vire as páginas: 5 trechos de cada um, de 5 em 5. Citações como costumam ser citadas.</span><span class="en">Open the book and turn the pages: 5 passages from each, five at a time. Quotes as they are commonly cited.</span></p>
-      </div>
-    </div>
-    <div class="bk-shelf" id="bkShelf"></div>
   </div>
 </section>
 
-<!-- ═════════ 05 · CONTATO ═════════ -->
-<section id="contact">
+<!-- PESSOAS -->
+<section class="sec red" id="people" data-track="40,0;8,t60;2.4,t140;@3.4,20,20;2,40;3,62;2,b190;50,b0" data-track-m="40,0;2,t58;2,50;2,b110;50,b0">
   <div class="wrap">
-    <div class="kick mono"><i></i><span data-i18n="ct.kicker"></span></div>
-    <h2 class="title big" data-i18n="ct.title"></h2>
-    <p class="sub" data-i18n="ct.sub"></p>
-    <div class="ct-grid">
-      <div class="ct-card ct-phone">
-        <div class="iphone"><i class="notch"></i>
-          <div class="ip-screen"><div class="ip-hello"><b><span class="pt">Entre em contato</span><span class="en">Get in touch</span></b><small class="mono"><span class="pt">Toque em um app</span><span class="en">Tap an app</span></small><div class="ip-number mono">+55 62 99914-7262</div></div>
-            <div class="ip-apps" id="ipApps"></div></div></div>
+    <h2 class="h" data-split data-pt="Engenharia só conta quando chega em alguém">Engineering counts when it reaches someone</h2>
+    <div class="pj">
+      <div>
+        <p class="big" data-pt="Cofundei e presidi a Projetei, uma ONG de impressão 3D. Uma equipe de 110 pessoas produziu e entregou brinquedos a crianças.">I co-founded and led Projetei, a 3D-printing nonprofit. A team of 110 people made toys and delivered them to children.</p>
+        <p data-pt="Uma parceria com um vereador trouxe cerca de US$ 30 mil em doações, e o time foi homenageado na Câmara Municipal de Goiânia.">A partnership with a city council member brought in about US$30,000 in donations, and the team was honored at Goiânia’s City Council.</p>
       </div>
-      <div class="ct-links">
-        <button class="ct-card link" id="copyMail" type="button"><small class="mono" data-i18n="ct.email"></small><b>himidio@nd.edu</b><em class="mono" id="copyHint" data-i18n="ct.copy"></em></button>
-        <a class="ct-card link" href="https://www.linkedin.com/in/heitorimidio/" target="_blank" rel="noopener"><small class="mono" data-i18n="ct.li"></small><b>in/heitorimidio</b><em class="mono">↗</em></a>
-        <a class="ct-card link" href="https://hesites.com" target="_blank" rel="noopener"><small class="mono" data-i18n="ct.hes"></small><b>hesites.com</b><em class="mono">↗</em></a>
-      </div>
-      <form class="ct-card ct-form" id="ctForm">
-        <h3 data-i18n="ct.form"></h3>
-        <label class="mono" for="fTopic" data-i18n="ct.topic"></label>
-        <select id="fTopic"><option data-i18n="ct.t1"></option><option data-i18n="ct.t2"></option><option data-i18n="ct.t3"></option><option data-i18n="ct.t4"></option><option data-i18n="ct.t5"></option></select>
-        <label class="mono" for="fName" data-i18n="ct.name"></label>
-        <input id="fName" type="text" autocomplete="name">
-        <label class="mono" for="fMsg" data-i18n="ct.msg"></label>
-        <textarea id="fMsg" rows="4"></textarea>
-        <button class="glassbtn mono" type="submit"><span class="dot"></span><span data-i18n="ct.send"></span></button>
-      </form>
+      <figure class="toys" data-reactbits="DotGrid"><canvas id="toys" role="img" aria-label="2,000 squares, 1,500 of them filled"></canvas><figcaption><b data-reactbits="CountUp" data-count="1500">1,500</b> <span data-pt="brinquedos impressos. Cada quadrado é uma das 2.000 inscrições recebidas.">toys printed. Each square is one of the 2,000 submissions we received.</span></figcaption></figure>
     </div>
-    <footer class="foot mono"><span data-i18n="ct.foot"></span><span>3D: NASA astronaut (CC BY) · fonts: Inter Tight, Instrument Serif, JetBrains Mono, Anton, Space Mono</span></footer>
+    <div class="mos" data-reactbits="Masonry">
+      <figure><img src="img/projetei-9.jpg" loading="lazy" width="1400" height="933" alt="Students laughing while handling a printed toy"><figcaption data-pt="Estudantes com um dos brinquedos">Students with one of the toys</figcaption></figure>
+      <figure><img src="img/projetei-6.jpg" loading="lazy" width="822" height="1400" alt="Colorful 3D-printed toys on a table"><figcaption data-pt="Peças saídas da impressora">Fresh off the printer</figcaption></figure>
+      <figure><img src="img/projetei-1.jpg" loading="lazy" width="1161" height="770" alt="The team holding certificates at the City Council"><figcaption data-pt="Homenagem na Câmara Municipal">Honored at the City Council</figcaption></figure>
+      <figure><img src="img/projetei-5.jpg" loading="lazy" width="1400" height="933" alt="3D printer on a workbench"><figcaption data-pt="Uma das impressoras">One of the printers</figcaption></figure>
+    </div>
+  </div>
+  <div class="stage">
+    <img src="img/gala-3.jpg" loading="lazy" width="1400" height="933" alt="Heitor on stage under the Prep Gala sign">
+    <div class="wrap stage-t">
+      <h3 class="h3" data-pt="No palco, para mais de 300 pessoas">On stage, in front of 300 people</h3>
+      <p data-pt="Em maio de 2026, fui um dos apresentadores da gala de 15 anos do Prep, em São Paulo. A noite ajudou a arrecadar cerca de R$ 2 milhões para a Fundação Estudar, que financia o acesso de brasileiros às melhores universidades do mundo.">In May 2026 I co-hosted the 15th-anniversary gala of Prep in São Paulo. The night helped raise about R$2 million for Fundação Estudar, which funds Brazilian students’ access to top universities abroad.</p>
+    </div>
+  </div>
+  <div class="wrap deb">
+    <div class="pics" data-reactbits="GlareHover"><img data-tilt src="img/harvard-6.jpg" loading="lazy" width="960" height="1280" alt="Heitor in an orange blazer holding a Model UN certificate"><img data-tilt src="img/hacia-2.jpg" loading="lazy" width="1400" height="1050" alt="Plenary with flags of the Americas"></div>
+    <div><h3 class="h3" data-pt="Melhor delegado no Harvard Summit of the Americas">Best delegate at the Harvard Summit of the Americas</h3>
+    <p data-pt="Uma simulação diplomática no Panamá, com delegações de todo o continente. O debate me ensinou a defender uma ideia e a ouvir a melhor versão da ideia oposta.">A diplomatic simulation in Panama, with delegations from across the continent. Debate taught me to defend an idea and to hear the strongest version of the other one.</p></div>
   </div>
 </section>
-<!-- ═════════ 02 · CONQUISTAS (PÔSTER DE PAPEL) ═════════ -->
-<section id="ach" hidden>
-  <div class="ach-paper" data-noise data-alpha="12" data-size="320" data-fps="6" aria-hidden="true"></div>
-  <div class="ach-hero">
-    <div class="ach-top mono"><span data-i18n="ach.kicker"></span><span class="star-sm" aria-hidden="true">✦</span><span>HI · ND ’30</span></div>
-    <div class="poster">
-      <div class="p-note p-note-1 mono" aria-hidden="true"><b data-i18n="ach.note1"></b><span data-i18n="ach.note1b"></span></div>
-      <div class="p-orange" aria-hidden="true"></div>
-      <img class="p-photo" src="img/heitor-geneva-cut.png" alt="" data-lit>
-      <svg class="p-scribble" viewBox="0 0 300 120" aria-hidden="true"><path d="M5 80 C 40 10, 70 130, 110 60 S 180 10, 215 70 S 270 100, 295 30" fill="none" stroke="#0e0e0e" stroke-width="2.4" stroke-linecap="round"/></svg>
-      <div class="p-num" aria-hidden="true"><span id="achNum" data-num="8" data-pad="2">00</span><i class="p-tape mono" data-i18n="ach.tape"></i></div>
-      <div class="p-word" aria-hidden="true" data-i18n="ach.big"></div>
-      <div class="p-guest mono" aria-hidden="true"><b data-i18n="ach.guest"></b><span>CERN ✦ IYPT ✦ iFood</span></div>
-      <svg class="p-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z" fill="#0e0e0e"/></svg>
-    </div>
-    <div class="ach-head wrap">
-      <h2 class="title" data-lit data-i18n="ach.title"></h2>
-      <p class="sub" data-lit data-i18n="ach.sub"></p>
-    </div>
-  </div>
 
-  <div class="ach-band" aria-hidden="true"><div data-curved-loop data-text="CERN ✦ IYPT ✦ iFOOD ✦ HORUSS AI ✦ PROJETEI ✦ NOTRE DAME ✦ MINI FACTORY ✦ " data-curve="70" data-speed="2" data-interactive="true"></div></div>
-
+<!-- FORA DO TRABALHO -->
+<section class="sec white" id="off" data-track="50,0;88,t84;@95,t210,42;97,30;96,60;97,b190;50,b0" data-track-m="50,0;97,t58;98,50;98,b110;50,b0">
   <div class="wrap">
-    <div class="ach-tools" data-lit>
-      <button id="btnReignite" class="tix mono" type="button"><span class="dot"></span><span data-i18n="ach.replay"></span></button>
-      <div class="filters" id="achFilters"></div>
+    <h2 class="h" data-split data-pt="Fora do trabalho">Off the clock</h2>
+    <div class="chess">
+      <div class="board" id="chessBoard" role="application" aria-label="Chess board"></div>
+      <div>
+        <h3 class="h3" data-pt="Jogue comigo">Play me at chess</h3>
+        <p class="big" data-pt="Tenho rating FIDE 1541. O computador que joga por mim é bem mais forte.">My FIDE rating is 1541. The computer standing in for me is a lot stronger.</p>
+        <p data-pt="Você joga de brancas. Se abrir com e4, ele responde com a Siciliana Najdorf.">You play white. Open with e4 and it answers with the Sicilian Najdorf.</p>
+        <p class="turn" id="chessStatus" aria-live="polite"></p>
+        <button class="btn dark" id="chessNew" type="button" data-pt="Nova partida">New game</button>
+      </div>
     </div>
-  </div>
-  <div class="car" id="car">
-    <div class="car-track" id="carTrack"></div>
-  </div>
-  <div class="wrap car-ui" data-lit>
-    <div class="car-bar"><i id="carBar"></i></div>
-    <div class="car-btns"><button id="carPrev" class="sq-btn" aria-label="Anterior">←</button><button id="carNext" class="sq-btn" aria-label="Próximo">→</button><span class="mono" data-i18n="ach.drag"></span></div>
-  </div>
 
-  <div class="wrap ach-count">
-    <div class="countdown" data-lit>
-      <div><b data-num="20" data-suf="+">0</b><small class="mono" data-i18n="ach.c1"></small></div>
-      <div><b data-num="9">0</b><small class="mono" data-i18n="ach.c2"></small></div>
-      <div><b data-num="6">0</b><small class="mono" data-i18n="ach.c3"></small></div>
-      <div><b data-num="12" data-suf="k">0</b><small class="mono" data-i18n="ach.c4"></small></div>
+    <div class="books" id="books">
+      <div class="shelf" id="shelf" role="tablist" aria-label="Books"></div>
+      <div class="open">
+        <div class="book" id="book" data-reactbits="Folder"></div>
+        <div class="book-c"><button type="button" id="bPrev" aria-label="Previous page">←</button><span id="bCount"></span><button type="button" id="bNext" aria-label="Next page">→</button></div>
+      </div>
+      <div class="bk-t"><h3 class="h3" data-pt="Quatro livros que eu recomendo">Four books I recommend</h3><p id="bkWhy"></p><p class="note" data-pt="Trechos parafraseados ou como costumam ser citados.">Passages are paraphrased or as commonly quoted.</p></div>
     </div>
+  </div>
+  <div class="film">
+    <div class="strip" id="photos" tabindex="0" aria-label="Photos"></div>
+    <div class="wrap strip-b"><p class="note" data-pt="Também toco piano e aprendi inglês sozinho.">I also play the piano, and taught myself English.</p><span class="arrows"><button type="button" data-for="photos" data-d="-1" aria-label="Previous">←</button><button type="button" data-for="photos" data-d="1" aria-label="Next">→</button></span></div>
   </div>
 </section>
 
+<!-- CONTATO -->
+<section class="sec blue" id="contact">
+  <canvas id="endChamber" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 class="h" data-split data-pt="Tem um problema difícil? Me escreva.">Got a hard problem? Write to me.</h2>
+    <a class="mail" id="mail" href="mailto:himidio@nd.edu" data-reactbits="VariableProximity">himidio@nd.edu</a>
+    <div class="topics" id="topics" role="group" aria-label="Topic">
+      <button type="button" aria-pressed="true" data-t="Internship" data-pt="Estágio">Internship</button>
+      <button type="button" aria-pressed="false" data-t="Research" data-pt="Pesquisa">Research</button>
+      <button type="button" aria-pressed="false" data-t="Projetei">Projetei</button>
+      <button type="button" aria-pressed="false" data-t="Something else" data-pt="Outro assunto">Something else</button>
+    </div>
+    <div class="btns">
+      <a class="btn hot" id="write" href="mailto:himidio@nd.edu" data-pt="Escrever e-mail">Write an email</a>
+      <button class="btn" id="copy" type="button" data-pt="Copiar endereço">Copy address</button>
+      <a class="btn" href="https://www.linkedin.com/in/heitorimidio/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="resume.html" data-pt="Ver currículo">Read my résumé</a>
+    </div>
+    <footer><span>South Bend, Indiana / Goiânia, Brasil</span><span data-pt="Feito com os agentes da Mini Factory.">Made with the Mini Factory’s agents.</span></footer>
+  </div>
+</section>
 </main>
-
-<script src="js/data.js"></script>
-<script src="js/data-patch.js"></script>
-<script src="js/extras-config.js"></script>
-<script type="module" src="js/main.js"></script>
-<script type="module" src="js/extras.js"></script>
-<script type="module" src="js/educacao.js"></script>
-<script src="js/player.js"></script>
-<script src="js/crew.js"></script>
-<script src="js/liquid.js"></script>
-
-
-
-</body></html>
+<script type="module" src="v3/js/main.js"></script>
+</body>
+</html>

@@ -228,7 +228,7 @@ if (!reduced) { tc.addEventListener('pointermove', e => { const r = tc.getBoundi
 
 /* ───── livros ───── */
 let bi = 0, bp = 0; const HB = [300, 268, 330, 286], CB = ['#ff4a2a', '#1a2bd6', '#0f7a4d', '#0a0f45'];
-function drawShelf() { $('#shelf').innerHTML = BOOKS.map((b, i) => `<button type="button" role="tab" aria-selected="${i === bi}" tabindex="${i === bi ? 0 : -1}" data-i="${i}" style="--h:${HB[i]}px;--c1:${CB[i]};--c2:${i ? '#fff' : '#080c3a'}">${b.t[lang]}</button>`).join(''); }
+function drawShelf() { $('#shelf').innerHTML = BOOKS.map((b, i) => `<button type="button" role="tab" aria-selected="${i === bi}" tabindex="${i === bi ? 0 : -1}" data-i="${i}" style="--h:${HB[i]}px;--c1:${CB[i]};--c2:${i ? '#fff' : '#080c3a'}"><span>${b.t[lang]}</span></button>`).join(''); }
 function drawBook(dir) {
   const b = BOOKS[bi]; $('#book').style.setProperty('--c1', CB[bi]); $('#book').style.setProperty('--c2', bi ? '#fff' : '#080c3a');
   $('#book').innerHTML = `<div class="pg l"><b>${b.t[lang]}</b><span>${b.a}</span></div><div class="pg r"><p>${b.q[bp][lang]}</p></div>` + (dir && !reduced ? `<i class="flip${dir < 0 ? ' back' : ''}"></i>` : '');

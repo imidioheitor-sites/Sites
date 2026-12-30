@@ -11,6 +11,7 @@ const B = 'https://korva.higgsfield.app';
     const p = await c.newPage(), log = [];
     p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|swiftshader|fonts.googleapis/i.test(m.text())) log.push(m.type() + ': ' + m.text().slice(0, 260)); }); p.on('pageerror', (e) => log.push('PAGEERROR ' + String(e.stack || e).slice(0, 500))); p.on('response', (r) => { if (r.status() >= 400) log.push(r.status() + ' ' + r.url().slice(0, 140)); });
     const i = Date.now(); await p.goto(B + rota, { waitUntil: 'load' }); const carga = Date.now() - i; await p.waitForTimeout(+espera);
+    if (cheia) { await p.evaluate(async () => { const d = document.documentElement; for (let y = 0; y < d.scrollHeight; y += innerHeight * 0.6) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 420)); } scrollTo(0, 0); }); await p.waitForTimeout(900); }
     const m = await p.evaluate(() => ({ url: location.pathname + location.search, sw: document.documentElement.scrollWidth, iw: innerWidth, sh: document.documentElement.scrollHeight, h1: document.querySelector('h1')?.innerText?.slice(0, 60) }));
     const f = `${pasta}/${rota.replace(/\W+/g, '') || 'entrar'}-${w}.jpg`; await p.screenshot({ path: f, type: 'jpeg', quality: 72, fullPage: !!cheia });
     console.log(f.split('/').pop(), carga + ' ms', JSON.stringify(m)); if (log.length) console.log('   ' + [...new Set(log)].slice(0, 8).join('\n   ')); await c.close();

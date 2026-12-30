@@ -17,7 +17,26 @@ h1{font-size:15px;margin:0;color:var(--acc);letter-spacing:1px;flex:1}
 .kpis{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}.kpis::-webkit-scrollbar{display:none}
 .pill{flex:none;padding:4px 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 4px 14px -10px #000;color:var(--mut);font-size:12px;white-space:nowrap}.pill b{color:var(--ink)}.pill.red{border-color:var(--red)}.pill.red b{color:var(--red)}
 main{max-width:1400px;margin:0 auto;padding:12px}
-#mundo{position:relative;width:100%;height:calc(100vh - 210px);min-height:420px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:radial-gradient(ellipse at 50% 30%,#241f45,#100e1c)}#mundo canvas{display:block}
+.hud{position:absolute;z-index:3;left:26px;top:calc(var(--hd,96px) + 22px);pointer-events:none;display:flex;flex-direction:column;gap:2px}.hud-t{font:800 22px ui-monospace,monospace;letter-spacing:3px}.hud-s{font:13px ui-monospace,monospace;color:#cfc8ff;min-height:18px}#t-mundo{position:relative}#mundo{position:relative;width:100%;height:calc(100vh - 210px);min-height:420px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:radial-gradient(ellipse at 50% 30%,#241f45,#100e1c)}#mundo canvas{display:block}
+
+.hud,#mundo,#t-mundo{display:none}
+.gamehud{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 18px;margin-bottom:12px;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(60,48,120,.5),rgba(24,20,44,.6));border:1px solid rgba(255,255,255,.18);box-shadow:0 0 40px -14px #7c4dff,inset 0 1px 0 rgba(255,255,255,.3)}
+.gamehud:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);pointer-events:none}
+.gh-l{display:flex;gap:14px;align-items:center;flex:1;min-width:260px}.gh-lvl{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 30% 25%,#ffe27a,#c28a0e);color:#2a1d00;box-shadow:0 0 0 3px #14121f,0 0 0 5px #ffd23f,0 0 26px #ffd23f88;flex:none}.gh-lvl small{display:block;font-size:9px;letter-spacing:2px;margin-top:6px}.gh-lvl b{font-size:30px;line-height:.9;display:block;margin-bottom:8px}
+.gh-m{flex:1;min-width:0}.gh-t{font:800 22px ui-monospace,monospace;letter-spacing:4px}.gh-s{font-size:13px;color:#cfc8ff;min-height:18px}
+.xpb{height:12px;border-radius:7px;background:#0d0b18;border:1px solid #4a4380;margin:6px 0 2px;overflow:hidden;box-shadow:inset 0 2px 5px #000}.xpb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#ff6bd5,#ffd23f);box-shadow:0 0 12px #ff6bd5;transition:width 1s}
+.gh-r{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:240px}.quest{flex:1;min-width:150px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);font-size:12px}.quest b{display:block;color:var(--acc);font-size:10px;letter-spacing:2px}.quest.ok{border-color:#52ff8a88}.quest.bad{border-color:#ff9f43aa}
+.gh-c{flex:none}
+.marq{font-size:38px;font-weight:800;letter-spacing:2px;opacity:.45;overflow:hidden;white-space:nowrap;margin:4px 0 14px;-webkit-text-stroke:1px #c18bff;color:transparent}
+.room{box-shadow:0 18px 40px -22px #000,0 0 0 1px rgba(255,255,255,.04) inset,0 0 28px -16px var(--ag);transition:transform .25s,box-shadow .25s}.room:hover{transform:translateY(-3px);box-shadow:0 24px 50px -20px #000,0 0 34px -8px var(--ag)}
+.room.work{box-shadow:0 0 30px -6px #52ff8acc,0 18px 40px -22px #000}.room.wait{animation:pulsered 1.8s infinite}@keyframes pulsered{50%{box-shadow:0 0 30px -4px #ff5d5dcc}}
+.room:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 120%,transparent 55%,rgba(0,0,0,.45)),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.rstats{position:relative;z-index:3;padding:8px 12px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:11px;color:var(--mut);background:linear-gradient(0deg,rgba(0,0,0,.35),transparent)}
+.rstats .gb{height:8px;border-radius:5px;background:#0d0b18;border:1px solid #3d3770;overflow:hidden}.rstats .gb i{display:block;height:100%;border-radius:5px}
+.lvbadge{position:absolute;right:10px;top:46px;z-index:3;background:#14121fcc;border:1px solid var(--ag);color:var(--ag);border-radius:8px;padding:1px 8px;font-size:11px;font-weight:700}
+.goal{padding:12px 14px;margin-bottom:10px}.goal .gt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.goal .gt b{font-size:14px}.goal small{color:var(--mut)}.goal .pg{height:14px;border-radius:8px;background:#0d0b18;border:1px solid #3d3770;overflow:hidden;margin:8px 0 4px}.goal .pg i{display:block;height:100%;background:linear-gradient(90deg,#7c4dff,#52ff8a);border-radius:8px;transition:width .8s}.goal.done .pg i{background:linear-gradient(90deg,#ffd23f,#52ff8a)}.goal .sug{color:#ff9f43;font-size:10px;letter-spacing:1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}.stat{padding:12px;text-align:center}.stat .v{font-size:26px;font-weight:800;color:var(--acc)}.stat .l{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.hist{display:flex;align-items:flex-end;gap:8px;height:120px;padding:8px 4px}.hist>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;font-size:10px;color:var(--mut)}.hist i{display:block;width:100%;border-radius:4px 4px 0 0;background:linear-gradient(0deg,#7c4dff,#ff6bd5);min-height:3px}
 .tab{display:none}.tab.on{display:block}
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
 .room{--ag:#6f63c8;position:relative;background:linear-gradient(170deg,color-mix(in srgb,var(--ag) 14%,rgba(40,34,72,.46)),rgba(31,27,51,.42));-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:2px solid color-mix(in srgb,var(--ag) 38%,var(--line));border-radius:14px;overflow:hidden;box-shadow:0 10px 30px -18px color-mix(in srgb,var(--ag) 70%,transparent),inset 0 1px 0 color-mix(in srgb,var(--ag) 22%,transparent);transform:translateZ(0);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}@media (hover:hover) and (pointer:fine){.room:hover{transform:translateY(-4px);border-color:var(--ag);box-shadow:0 22px 48px -20px color-mix(in srgb,var(--ag) 85%,transparent),0 0 0 1px color-mix(in srgb,var(--ag) 45%,transparent),inset 0 1px 0 color-mix(in srgb,var(--ag) 30%,transparent)}}.room::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--ag),transparent);opacity:.7}
@@ -75,14 +94,15 @@ h1 .aurora-text__fx{-webkit-background-clip:text;background-clip:text;color:tran
 <header><div class="top"><h1>▞ HOTEL DA <span data-aurora-text data-colors='["#ffd23f","#ff6bd5","#52ff8a","#c18bff"]' data-speed="0.8">FÁBRICA</span></h1><span id="live">● conectando</span></div>
 <div class="kpis" id="kpis"></div></header>
 <main>
-<section class="tab on" id="t-mundo"><div id="mundo"></div><p class="mut" style="text-align:center;margin:6px">Arraste para girar · role para aproximar · toque numa ilha para ver o agente</p></section>
-<section class="tab" id="t-fab"><div class="deco"><div class="glassy metrica"><div class="rot">métricas</div><div id="metrica"></div></div></div><div class="rooms" id="rooms"></div>
- <div class="two"><div><h2>🏆 Ranking (XP das últimas 24h)</h2><div class="glassy pad" id="rank"></div></div><div><h2>🏢 Organograma</h2><div class="glassy pad" id="org"></div></div></div></section>
-<section class="tab" id="t-log"><div class="two"><div><h2>📜 Atividade real</h2><div class="log glassy" id="log"></div></div><div><h2>Resumo do dia</h2><div class="glassy pad" id="funil"></div></div></div></section>
+<section class="tab on" id="t-fab"><div class="gamehud glassy"><div class="gh-l"><div class="gh-lvl"><small>NÍVEL</small><b id="glvl">1</b></div><div class="gh-m"><div class="gh-t"><span data-gradient-text data-colors='["#ffd23f","#ff6bd5","#52ff8a","#c18bff","#ffd23f"]' data-speed="5">MINI FACTORY</span></div><div class="gh-s"><span data-text-type data-texts='["agentes em tempo real","um ambiente para cada agente","Maestri no comando","sites sendo criados agora"]' data-speed="55"></span></div><div class="xpb"><i id="gxp"></i></div><small id="gxpt" class="mut"></small></div></div><div class="gh-r" id="gquests"></div><div class="gh-c" data-circular-text data-text="HOTEL DA FÁBRICA * AO VIVO * " data-spin="14" style="width:92px;height:92px;font-size:10px;color:#c18bff"></div></div>
+<div data-scroll-velocity data-text="MINI FACTORY • AGENTES EM TEMPO REAL • MAESTRI • " data-velocity="50" class="marq"></div>
+<div class="rooms" id="rooms"></div>
+ <div class="two"><div><h2 data-decrypted-text data-trigger="view" data-speed="35">🏆 Ranking (XP das últimas 24h)</h2><div class="glassy pad" id="rank"></div></div><div><h2 data-decrypted-text data-trigger="view" data-speed="35">🏢 Organograma</h2><div class="glassy pad" id="org"></div></div></div></section>
+<section class="tab" id="t-log"><div data-gradient-text data-colors='["#ffd23f","#52ff8a","#c18bff","#ffd23f"]' style="font:800 20px ui-monospace,monospace;letter-spacing:3px;margin:4px 0 10px">METAS E ESTATÍSTICAS</div><div class="stats" id="stats"></div><div class="two"><div><h2 data-decrypted-text data-trigger="view">🎯 Metas</h2><div id="metas"></div></div><div><h2 data-decrypted-text data-trigger="view">📈 Últimos 7 dias</h2><div class="glassy pad" id="hist"></div></div></div><div class="two" style="margin-top:6px"><div><h2 data-decrypted-text data-trigger="view" data-speed="35">📜 Atividade real</h2><div class="log glassy" id="log"></div></div><div><h2 data-decrypted-text data-trigger="view" data-speed="35">Resumo do dia</h2><div class="glassy pad" id="funil"></div></div></div></section>
 </main>
-<nav><button data-t="mundo" class="on">🌐 Mundo 3D</button><button data-t="fab" data-cool-mode data-particle="🏭" data-size="26">🏨 Fábrica</button><button data-t="log">📜 Atividade</button></nav>
+<nav><button data-t="fab" class="on" data-cool-mode data-particle="🏭" data-size="26">🏨 Fábrica</button><button data-t="log">🎯 Metas e atividade</button></nav>
 <div id="sheet"><div class="box" id="sbox"></div></div>
-<script src="fx/dither.js"></script><script src="fx/light-rays.js"></script><script src="fx/glass-surface.js"></script><script src="fx/tech-text.js"></script><script src="fx/interactive-grid.js"></script><script src="fx/retro-grid.js"></script><script src="fx/aurora-text.js"></script><script src="fx/star-border.js"></script><script src="fx/highlighter.js"></script><script src="fx/cool-mode.js"></script><script src="fx/crosshair.js"></script>
+<script src="fx/dither.js"></script><script src="fx/light-rays.js"></script><script src="fx/glass-surface.js"></script><script src="fx/tech-text.js"></script><script src="fx/interactive-grid.js"></script><script src="fx/retro-grid.js"></script><script src="fx/aurora-text.js"></script><script src="fx/star-border.js"></script><script src="fx/highlighter.js"></script><script src="fx/cool-mode.js"></script><script src="fx/crosshair.js"></script><script src="fx/decrypted-text.js"></script><script src="fx/scrambled-text.js"></script><script src="fx/shiny-text.js"></script><script src="fx/split-text.js"></script><script src="fx/text-type.js"></script><script src="fx/true-focus.js"></script><script src="fx/gradient-text.js"></script><script src="fx/count-up.js"></script><script src="fx/scroll-velocity.js"></script><script src="fx/circular-text.js"></script>
 <script>
 // ====== configuração ======
 const API='estado.json';
@@ -438,6 +458,7 @@ function efeitos(){
     
     if(window.HeluStar)HeluStar.init();
     if(window.HeluAurora)HeluAurora.init();
+    ['HeluDecrypted','HeluScrambled','HeluShinyText','HeluSplitText','HeluTextType','HeluTrueFocus','HeluGradientText','HeluCountUp','HeluScrollVelocity','HeluCircularText'].forEach(n=>{try{window[n]&&window[n].init()}catch(e){}});
   }catch(e){}
 }
 const finoDesktop=matchMedia('(pointer:fine)').matches&&innerWidth>=980&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -491,16 +512,15 @@ function render(){
   const d=D,r=d.resumo;
   const s=JSON.stringify([d.resumo,d.agentes,d.funil,d.atividade]);
   const mesmo=(s===sig)&&(Date.now()-ultimoRender<300000);
-  window.__estado=d;window.dispatchEvent(new CustomEvent('estado',{detail:d}));
-  d.agentes.forEach(aplicar);
+    d.agentes.forEach(aplicar);
   if(mesmo)return;
   sig=s;ultimoRender=Date.now();
   $('kpis').innerHTML=
-   '<span class="pill">agentes ativos <b>'+r.agentesAtivos+'/'+d.agentes.length+'</b></span>'+
+   '<span class="pill">agentes ativos <b><span data-count-up data-to="'+r.agentesAtivos+'" data-duration="1.2">'+r.agentesAtivos+'</span>/'+d.agentes.length+'</b></span>'+
    '<span class="pill">trabalhando agora <b>'+r.rodandoAgora+'</b></span>'+
    '<span class="pill">tarefas 24h <b>'+r.execs24h+'</b></span>'+
    '<span class="pill '+(r.erros24h?'red':'')+'">erros 24h <b>'+r.erros24h+'</b></span>'+
-   '<span class="pill">sites prontos <b>'+(r.sitesProntos||0)+'</b></span>';
+   '<span class="pill">sites prontos <b><span data-count-up data-to="'+(r.sitesProntos||0)+'" data-duration="1.6">'+(r.sitesProntos||0)+'</span></b></span>';
   const box=$('rooms');
   d.agentes.forEach(a=>{
     let el=document.getElementById('room-'+a.id);
@@ -509,16 +529,47 @@ function render(){
     el.className='room '+(a.estado==='wait'||a.estado==='erro'?'wait':a.estado==='work'?'work':'');
     el.querySelector('button').innerHTML='<span style="font-size:22px">'+EMO[a.id]+'</span><span><b>'+esc(a.nome)+'</b><small>'+esc(a.papel)+'</small></span><span class="chip '+a.estado+'">'+ESTADO[a.estado]+(a.rodando?' ('+a.rodando+')':'')+'</span>'});
   const ag=[...d.agentes].map(a=>({...a,xp:a.execs24h*10+a.fluxosAtivos*2})).sort((a,b)=>b.xp-a.xp),mx=Math.max(1,...ag.map(a=>a.xp));
-  $('rank').innerHTML=ag.map(a=>'<div class="row"><span><span class="dot" style="background:'+COL[a.estado]+'"></span>'+esc(a.nome)+'</span><span>Lv'+(Math.floor(Math.sqrt(a.xp/5))+1)+' · '+a.xp+'xp</span></div><div class="bar"><i style="width:'+(a.xp/mx*100)+'%"></i></div>').join('');
+  $('rank').innerHTML=ag.map(a=>'<div class="row"><span><span class="dot" style="background:'+COL[a.estado]+'"></span>'+'<span data-scrambled-text data-radius="60">'+esc(a.nome)+'</span></span><span>Lv'+(Math.floor(Math.sqrt(a.xp/5))+1)+' · '+a.xp+'xp</span></div><div class="bar"><i style="width:'+(a.xp/mx*100)+'%"></i></div>').join('');
   const A=Object.fromEntries(d.agentes.map(a=>[a.id,a])),dot=id=>'<span class="dot" style="background:'+COL[A[id].estado]+'"></span>'+esc(A[id].nome)+' <span class="mut">'+ESTADO[A[id].estado]+'</span>';
   $('org').innerHTML='<div>👤 <b>Heitor</b></div><div class="org">'+dot('reacher')+' <span class="mut">(único canal até você)</span>'+
    '<div class="org">'+dot('seller')+'<div class="org">'+(A.designer?dot('designer')+'<div class="org">':'')+dot('coder')+(A.designer?'</div>':'')+'</div><div class="org">'+dot('posvenda')+'</div></div>'+
    '<div class="org">'+dot('watchdog')+'</div><div class="org">'+dot('verifier')+'</div><div class="org">'+dot('infra')+'</div></div>';
-  $('log').innerHTML=d.atividade.map(e=>{const a=A[e.agente];return '<div><b>'+esc(a?a.nome:'fábrica')+'</b> '+esc(limpa(e.texto))+' <span class="tag">'+esc(e.status)+'</span> <span class="mut">'+rel(new Date(e.t).toISOString())+'</span></div>'}).join('')||'<span class="mut">Sem atividade recente.</span>';
+  $('log').innerHTML=d.atividade.map(e=>{const a=A[e.agente],nm=a?a.nome:(e.agente||'fábrica'),ms=e.ts?Date.parse(e.ts):e.t;return '<div><b>'+esc(nm)+'</b> '+esc(limpa(e.texto))+(e.status?' <span class="tag">'+esc(e.status)+'</span>':'')+' <span class="mut">'+(ms?rel(new Date(ms).toISOString()):'')+'</span></div>'}).join('')||'<span class="mut">Sem atividade recente.</span>';
   $('funil').innerHTML=Object.entries(d.funil).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="row"><span>'+esc(k)+'</span><b>'+v+'</b></div>').join('');
   if($('sheet').classList.contains('on')&&curSheet)detalhe(curSheet,true);
-  metricas(r);
+  jogo(d);
   efeitos();
+}
+
+// ====== visual de jogo: HUD, cartas dos agentes, metas e estatísticas ======
+function jogo(d){
+  const r=d.resumo||{},ag=d.agentes,xpOf=a=>a.execs24h*10+a.fluxosAtivos*2+(a.estado==='work'?15:0);
+  const xp=ag.reduce((t,a)=>t+xpOf(a),0),lv=Math.floor(Math.sqrt(xp/5))+1,base=5*(lv-1)**2,next=5*lv**2,pc=Math.max(0,Math.min(100,(xp-base)/(next-base)*100));
+  $('glvl').textContent=lv;$('gxp').style.width=pc+'%';$('gxpt').textContent=xp+' XP · próximo nível em '+(next-xp)+' XP';
+  const trab=ag.filter(a=>a.estado==='work'),par=ag.filter(a=>a.estado==='erro'||a.estado==='wait');
+  $('gquests').innerHTML=
+   '<div class="quest '+(trab.length?'ok':'')+'"><b>EM ANDAMENTO</b>'+(trab.length?trab.map(a=>esc(a.nome)).join(', ')+' trabalhando':'nenhum agente trabalhando agora')+'</div>'+
+   '<div class="quest '+(par.length?'bad':'ok')+'"><b>ATENÇÃO</b>'+(par.length?par.length+' agente(s) parado(s): '+par.map(a=>esc(a.nome)).join(', '):'tudo rodando')+'</div>'+
+   (r.leadsHoje!=null?'<div class="quest '+(r.leadsHoje>=30?'ok':'')+'"><b>MISSÃO DO DIA</b>'+r.leadsHoje+'/30 contatos feitos</div>':'');
+  // cartas dos agentes
+  const mx=Math.max(1,...ag.map(xpOf));
+  ag.forEach(a=>{const el=document.getElementById('room-'+a.id);if(!el)return;let st=el.querySelector('.rstats'),bd=el.querySelector('.lvbadge');
+    if(!st){st=document.createElement('div');st.className='rstats';el.appendChild(st);bd=document.createElement('div');bd.className='lvbadge';el.appendChild(bd)}
+    const x=xpOf(a),L=Math.floor(Math.sqrt(x/5))+1,en={work:100,think:75,idle:35,wait:15,erro:10}[a.estado]||35,cor={work:'#52ff8a',think:'#c18bff',idle:'#6d6b96',wait:'#ffb347',erro:'#ff5d5d'}[a.estado];
+    bd.textContent='Lv '+L;
+    st.innerHTML='<span>ENERGIA</span><span class="gb"><i style="width:'+en+'%;background:'+cor+'"></i></span><span>'+esc(ESTADO[a.estado]||a.estado)+'</span>'+
+     '<span>XP</span><span class="gb"><i style="width:'+Math.max(3,x/mx*100)+'%;background:linear-gradient(90deg,#7c4dff,#ffd23f)"></i></span><span>'+x+'</span>'+
+     '<span>TAREFAS</span><span class="gb"><i style="width:'+Math.min(100,a.execs24h*10)+'%;background:#4db8ff"></i></span><span>'+a.execs24h+' · '+a.erros24h+' erro</span>'});
+  // estatísticas
+  const sem=(v,suf)=>v==null?'<span class="mut" style="font-size:13px">aguardando dado</span>':'<span data-count-up data-to="'+v+'" data-duration="1.4">'+v+'</span>'+(suf||'');
+  const idade=D.geradoEm?Math.max(0,Math.round((Date.now()-Date.parse(D.geradoEm))/60000)):null;
+  const S=[['Agentes ativos',r.agentesAtivos+'/'+ag.length],['Trabalhando agora',sem(r.rodandoAgora)],['Parados',sem(par.length)],['Tarefas 24h',sem(r.execs24h)],['Sites prontos',sem(r.sitesProntos)],['Contatos hoje',sem(r.leadsHoje)],['Respostas hoje',sem(r.respostasHoje)],['Estado atualizado há',idade==null?'—':(idade>=60?Math.floor(idade/60)+' h':idade+' min')]];
+  $('stats').innerHTML=S.map(([l,v])=>'<div class="glassy stat"><div class="v">'+v+'</div><div class="l">'+l+'</div></div>').join('');
+  // metas (30 contatos/dia é do Heitor; as demais são sugestões)
+  const M=[['Contatos por dia',r.leadsHoje,30,false],['Sites novos por semana',r.sitesSemana,7,true],['Respostas de leads por dia',r.respostasHoje,3,true],['Agentes ativos',r.agentesAtivos,ag.length,true],['Agentes parados (quanto menos, melhor)',par.length,0,true,true]];
+  $('metas').innerHTML=M.map(([n,v,m,sug,inv])=>{const ok=v!=null&&(inv?v<=m:v>=m),p=v==null?0:inv?(v<=m?100:Math.max(5,100-v*(100/ag.length))):Math.min(100,v/m*100);
+    return '<div class="glassy goal '+(ok?'done':'')+'"><div class="gt"><b>'+(ok?'🏆 ':'🎯 ')+n+'</b><small>'+(v==null?'aguardando dado':v+' / '+m)+'</small></div><div class="pg"><i style="width:'+p+'%"></i></div>'+(sug?'<span class="sug">META SUGERIDA</span>':'<span class="sug" style="color:#52ff8a">META DEFINIDA POR VOCÊ</span>')+'</div>'}).join('');
+  const H=r.historico7d||[];$('hist').innerHTML=H.length?'<div class="hist">'+(()=>{const m=Math.max(1,...H.map(h=>Math.max(h.contatos||0,h.sites||0)));return H.map(h=>'<div><span>'+(h.contatos||0)+'</span><i style="height:'+((h.contatos||0)/m*80)+'%"></i><span>'+esc(h.dia)+'</span></div>').join('')})()+'</div><p class="mut" style="margin:4px 8px">contatos por dia</p>':'<p class="mut">O histórico dos últimos 7 dias ainda não está sendo enviado pelo PC.</p>';
 }
 let curSheet=null;
 function detalhe(id,keep){
@@ -550,4 +601,4 @@ function status(){const l=$('live');if(D&&D.fonte==='inicial'){l.className='off'
 buscar();mira();setInterval(buscar,POLL);setInterval(status,5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)buscar()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script><script type="module" src="mundo.js"></script></body></html>
+</script></body></html>

@@ -1,12 +1,13 @@
 {
- "geradoEm": "2026-12-28T23:21:25Z",
+ "geradoEm": "2026-12-30T17:37:21Z",
  "fonte": "maestri",
  "resumo": {
   "agentesAtivos": 4,
   "rodandoAgora": 1,
-  "execs24h": 0,
-  "erros24h": 4,
-  "sitesProntos": 4
+  "execs24h": 69,
+  "erros24h": 1,
+  "esperandoAcao": 3,
+  "sitesProntos": 155
  },
  "agentes": [
   {
@@ -18,9 +19,9 @@
    "execs24h": 0,
    "erros24h": 1,
    "fluxosAtivos": 0,
-   "ultimaExec": "2026-12-28T23:21:22Z",
+   "ultimaExec": "2026-12-30T17:37:07Z",
    "avisos": [
-    "Terminal 'Maestro' parado ou aguardando acao humana"
+    "Terminal 'Maestro' indisponivel"
    ],
    "fluxos": [
     {
@@ -28,7 +29,7 @@
      "nome": "Maestro",
      "ativo": false,
      "rodando": false,
-     "ultima": "2026-12-28T23:21:22Z",
+     "ultima": "2026-12-30T17:37:07Z",
      "ultimoStatus": "erro",
      "execs24h": 0,
      "erros24h": 1
@@ -44,7 +45,7 @@
    "execs24h": 0,
    "erros24h": 0,
    "fluxosAtivos": 1,
-   "ultimaExec": "2026-12-28T23:21:22Z",
+   "ultimaExec": "2026-12-30T17:37:08Z",
    "avisos": [],
    "fluxos": [
     {
@@ -52,7 +53,7 @@
      "nome": "Seller",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-28T23:21:22Z",
+     "ultima": "2026-12-30T17:37:08Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -68,7 +69,7 @@
    "execs24h": 0,
    "erros24h": 0,
    "fluxosAtivos": 2,
-   "ultimaExec": "2026-12-28T23:21:22Z",
+   "ultimaExec": "2026-12-30T17:37:08Z",
    "avisos": [],
    "fluxos": [
     {
@@ -76,7 +77,7 @@
      "nome": "Designer",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-28T23:21:22Z",
+     "ultima": "2026-12-30T17:37:08Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -86,7 +87,7 @@
      "nome": "Ativos",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-28T23:21:22Z",
+     "ultima": "2026-12-30T17:37:08Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -100,11 +101,12 @@
    "estado": "work",
    "rodando": 1,
    "execs24h": 0,
-   "erros24h": 1,
-   "fluxosAtivos": 3,
-   "ultimaExec": "2026-12-28T23:21:23Z",
+   "erros24h": 2,
+   "fluxosAtivos": 2,
+   "ultimaExec": "2026-12-30T17:37:10Z",
    "avisos": [
-    "Terminal 'Antigravity' parado ou aguardando acao humana"
+    "Terminal 'Volume' indisponivel",
+    "Terminal 'Local (Ollama)' indisponivel"
    ],
    "fluxos": [
     {
@@ -112,7 +114,7 @@
      "nome": "Coder (Claude)",
      "ativo": true,
      "rodando": true,
-     "ultima": "2026-12-28T23:21:23Z",
+     "ultima": "2026-12-30T17:37:09Z",
      "ultimoStatus": "work",
      "execs24h": 0,
      "erros24h": 0
@@ -120,32 +122,32 @@
     {
      "id": "antigravity",
      "nome": "Antigravity",
+     "ativo": true,
+     "rodando": false,
+     "ultima": "2026-12-30T17:37:09Z",
+     "ultimoStatus": "idle",
+     "execs24h": 0,
+     "erros24h": 0
+    },
+    {
+     "id": "volume",
+     "nome": "Volume",
      "ativo": false,
      "rodando": false,
-     "ultima": "2026-12-28T23:21:23Z",
+     "ultima": "2026-12-30T17:37:10Z",
      "ultimoStatus": "erro",
      "execs24h": 0,
      "erros24h": 1
     },
     {
-     "id": "volume",
-     "nome": "Volume",
-     "ativo": true,
-     "rodando": false,
-     "ultima": "2026-12-28T23:21:23Z",
-     "ultimoStatus": "idle",
-     "execs24h": 0,
-     "erros24h": 0
-    },
-    {
      "id": "local-ollama-",
      "nome": "Local (Ollama)",
-     "ativo": true,
+     "ativo": false,
      "rodando": false,
-     "ultima": "2026-12-28T23:21:23Z",
-     "ultimoStatus": "idle",
+     "ultima": "2026-12-30T17:37:10Z",
+     "ultimoStatus": "erro",
      "execs24h": 0,
-     "erros24h": 0
+     "erros24h": 1
     }
    ]
   },
@@ -158,7 +160,7 @@
    "execs24h": 0,
    "erros24h": 0,
    "fluxosAtivos": 0,
-   "ultimaExec": "2026-12-28T23:21:23Z",
+   "ultimaExec": "2026-12-30T17:37:10Z",
    "avisos": [
     "Sem terminal dedicado"
    ],
@@ -168,12 +170,12 @@
    "id": "watchdog",
    "nome": "Watchdog",
    "papel": "Vigia se a fabrica esta rodando",
-   "estado": "erro",
+   "estado": "wait",
    "rodando": 0,
    "execs24h": 0,
-   "erros24h": 1,
+   "erros24h": 0,
    "fluxosAtivos": 1,
-   "ultimaExec": "2026-12-28T23:21:24Z",
+   "ultimaExec": "2026-12-30T17:37:10Z",
    "avisos": [
     "Terminal 'Watchdog' parado ou aguardando acao humana"
    ],
@@ -183,17 +185,17 @@
      "nome": "Watchdog",
      "ativo": false,
      "rodando": false,
-     "ultima": "2026-12-28T23:21:23Z",
-     "ultimoStatus": "erro",
+     "ultima": "2026-12-30T17:37:10Z",
+     "ultimoStatus": "wait",
      "execs24h": 0,
-     "erros24h": 1
+     "erros24h": 0
     },
     {
      "id": "watchdog-do-maestri",
      "nome": "Watchdog do Maestri",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-28T23:21:24Z",
+     "ultima": "2026-12-30T17:37:10Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -204,12 +206,12 @@
    "id": "verifier",
    "nome": "Verifier",
    "papel": "Meta-organizacao e melhorias",
-   "estado": "erro",
+   "estado": "wait",
    "rodando": 0,
    "execs24h": 0,
-   "erros24h": 1,
+   "erros24h": 0,
    "fluxosAtivos": 1,
-   "ultimaExec": "2026-12-28T23:21:24Z",
+   "ultimaExec": "2026-12-30T17:37:12Z",
    "avisos": [
     "Terminal 'Verifier' parado ou aguardando acao humana"
    ],
@@ -219,17 +221,17 @@
      "nome": "Verifier",
      "ativo": false,
      "rodando": false,
-     "ultima": "2026-12-28T23:21:24Z",
-     "ultimoStatus": "erro",
+     "ultima": "2026-12-30T17:37:11Z",
+     "ultimoStatus": "wait",
      "execs24h": 0,
-     "erros24h": 1
+     "erros24h": 0
     },
     {
      "id": "revisor",
      "nome": "Revisor",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-28T23:21:24Z",
+     "ultima": "2026-12-30T17:37:12Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -240,12 +242,12 @@
    "id": "posvenda",
    "nome": "Pos-venda",
    "papel": "Entrega e suporte pos-venda",
-   "estado": "erro",
+   "estado": "wait",
    "rodando": 0,
    "execs24h": 0,
-   "erros24h": 1,
+   "erros24h": 0,
    "fluxosAtivos": 1,
-   "ultimaExec": "2026-12-28T23:21:24Z",
+   "ultimaExec": "2026-12-30T17:37:13Z",
    "avisos": [
     "Terminal 'Resumo do dia' parado ou aguardando acao humana"
    ],
@@ -255,17 +257,17 @@
      "nome": "Resumo do dia",
      "ativo": false,
      "rodando": false,
-     "ultima": "2026-12-28T23:21:24Z",
-     "ultimoStatus": "erro",
+     "ultima": "2026-12-30T17:37:13Z",
+     "ultimoStatus": "wait",
      "execs24h": 0,
-     "erros24h": 1
+     "erros24h": 0
     },
     {
      "id": "pesquisa",
      "nome": "Pesquisa",
      "ativo": true,
      "rodando": false,
-     "ultima": "2026-12-28T23:21:24Z",
+     "ultima": "2026-12-30T17:37:13Z",
      "ultimoStatus": "idle",
      "execs24h": 0,
      "erros24h": 0
@@ -274,7 +276,63 @@
   }
  ],
  "funil": {
-  "Sites prontos": 4
+  "Sites prontos": 155
  },
- "atividade": []
+ "atividade": [
+  {
+   "ts": "2026-12-30T01:58:29Z",
+   "agente": "Verifier",
+   "texto": "Uma revisao de site foi concluida"
+  },
+  {
+   "ts": "2026-12-30T01:52:20Z",
+   "agente": "Verifier",
+   "texto": "Uma revisao de site foi concluida"
+  },
+  {
+   "ts": "2026-12-30T01:50:26Z",
+   "agente": "Verifier",
+   "texto": "Uma revisao de site foi concluida"
+  },
+  {
+   "ts": "2026-12-30T01:46:34Z",
+   "agente": "Verifier",
+   "texto": "Uma revisao de site foi concluida"
+  },
+  {
+   "ts": "2026-12-30T01:41:02Z",
+   "agente": "Verifier",
+   "texto": "Uma revisao de site foi concluida"
+  },
+  {
+   "ts": "2026-12-30T01:37:06Z",
+   "agente": "Verifier",
+   "texto": "Uma revisao de site foi concluida"
+  },
+  {
+   "ts": "2026-12-30T01:30:35Z",
+   "agente": "Coder",
+   "texto": "Coder terminou um site"
+  },
+  {
+   "ts": "2026-12-30T01:30:34Z",
+   "agente": "Verifier",
+   "texto": "Uma revisao de site foi concluida"
+  },
+  {
+   "ts": "2026-12-30T01:30:34Z",
+   "agente": "Verifier",
+   "texto": "Uma revisao de site foi concluida"
+  },
+  {
+   "ts": "2026-12-30T01:30:34Z",
+   "agente": "Verifier",
+   "texto": "Uma revisao de site foi concluida"
+  },
+  {
+   "ts": "2026-12-30T01:30:34Z",
+   "agente": "Verifier",
+   "texto": "Uma revisao de site foi concluida"
+  }
+ ]
 }

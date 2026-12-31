@@ -1,0 +1,12 @@
+// fecha o reel no meio da rolagem, com o processador mais lento: o tocador tem de fechar na primeira vez. node fecha-rolando.cjs
+const { chromium } = require('playwright'); const fs = require('fs'); const B = 'http://localhost:8788';
+(async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); let ruins = 0;
+  const s = JSON.parse(fs.readFileSync('/tmp/korva-sessoes.json')).heitor, [n, ...v] = s.split('; ')[0].split('=');
+  await Promise.all([[1440, 900, 'tecla'], [390, 844, 'botao']].map(async ([w, h, modo]) => { const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 700, hasTouch: w < 700, locale: 'pt-BR' }); await c.addCookies([{ name: n, value: v.join('='), url: B.replace('http:', 'https:'), httpOnly: true, secure: true }]); await c.addInitScript(() => sessionStorage.setItem('korva-folego', '2'));
+    const p = await c.newPage(), erros = []; p.on('pageerror', (e) => erros.push(String(e).slice(0, 160))); await p.goto(B + '/reels', { waitUntil: 'load' }); await p.waitForTimeout(900); const cdp = await c.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 }); const linha = [];
+    for (const espera of [0, 60, 120, 180, 240, 300, 360, 420, 480, 560, 640, 760]) { await p.evaluate(() => document.querySelectorAll('.carta')[1].click()); await p.waitForSelector('dialog[open] .rolo'); await p.waitForTimeout(700);
+      // rola e fecha de dentro da página, para o intervalo ser o da própria página e não o do robô
+      await p.evaluate(([ms, m]) => new Promise((r) => { document.querySelector('dialog[open]').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); setTimeout(() => { if (m === 'tecla') document.querySelector('dialog[open]').dispatchEvent(new Event('cancel', { cancelable: true })); else document.querySelector('dialog[open] [aria-label="Fechar"]').click(); r(); }, ms); }), [espera, modo]);
+      await p.waitForTimeout(1500); const ficou = await p.locator('dialog[open]').count(); linha.push(`${espera}:${ficou ? 'FICOU ABERTO' : 'ok'}`); if (ficou) { ruins++; await p.evaluate(() => document.querySelector('dialog[open] [aria-label="Fechar"]').click()); await p.waitForTimeout(1200); } }
+    console.log(w, modo, linha.join(' '), erros.join(' | ')); if (erros.length) ruins++; await c.close(); }));
+  await b.close(); console.log(ruins ? `RUIM ${ruins}` : 'tudo fechou na primeira vez'); })();

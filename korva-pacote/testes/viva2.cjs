@@ -8,7 +8,7 @@ const B = 'https://korva.higgsfield.app';
   for (const t of tams.split(',')) for (const rota of rotas.split(',')) {
     const [w, h] = t.split('x').map(Number), cel = w < 700;
     const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: cel, isMobile: cel, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', ...(rota === '/' ? {} : { storageState: '/tmp/estado-rev.json' }) });
-    const p = await c.newPage(), log = [];
+    if (process.env.FOLEGO !== 'auto') await c.addInitScript((v) => { try { sessionStorage.setItem('korva-folego', v); } catch {} }, process.env.FOLEGO || '0'); const p = await c.newPage(), log = [];
     p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|swiftshader|fonts.googleapis/i.test(m.text())) log.push(m.type() + ': ' + m.text().slice(0, 260)); }); p.on('pageerror', (e) => log.push('PAGEERROR ' + String(e.stack || e).slice(0, 500))); p.on('response', (r) => { if (r.status() >= 400) log.push(r.status() + ' ' + r.url().slice(0, 140)); });
     const i = Date.now(); await p.goto(B + rota, { waitUntil: 'load' }); const carga = Date.now() - i; await p.waitForTimeout(+espera);
     if (cheia) { await p.evaluate(async () => { const d = document.documentElement; for (let y = 0; y < d.scrollHeight; y += innerHeight * 0.6) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 420)); } scrollTo(0, 0); }); await p.waitForTimeout(900); }

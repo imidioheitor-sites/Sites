@@ -1,8 +1,0 @@
-// acessibilidade no painel publicado. node axe-vivo.cjs [rotas] ; precisa de axe-core na pasta
-const { chromium } = require('playwright'); const fs = require('fs'); const fonte = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-(async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  await Promise.all([[1440, 900], [390, 844]].map(async ([w, h]) => { for (const r of (process.argv[2] || '/,/ligacoes,/fabrica,/metas,/reels,/equipe').split(',')) {
-    const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 700, hasTouch: w < 700, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', reducedMotion: 'reduce', bypassCSP: true, ...(r === '/' ? {} : { storageState: '/tmp/estado-rev.json' }) }), p = await c.newPage();
-    await p.goto('https://korva.higgsfield.app' + r, { waitUntil: 'load' }); await p.waitForTimeout(2600); await p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((x) => setTimeout(x, 90)); } scrollTo(0, 0); }); await p.waitForTimeout(500); await p.addScriptTag({ content: fonte });
-    const v = await p.evaluate(async () => (await axe.run({ exclude: [['#hf-watermark']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((x) => `${x.id} (${x.impact}) ${x.nodes.length}: ${x.nodes[0].target}`));
-    console.log(`== ${r} ${w}: ${v.length} regras`, v.join(' | ')); await c.close(); } })); await b.close(); })();

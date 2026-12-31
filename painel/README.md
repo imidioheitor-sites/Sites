@@ -1,6 +1,9 @@
-# Hotel da Fábrica (painel 3D público)
+# Painel antigo da fábrica (mudou para a Korva)
 
-Página estática em `/painel/`. Lê só `estado.json` (mesma pasta), a cada 30 s. Sem chave, sem n8n.
+O painel agora fica em https://korva.higgsfield.app, com login e senha. Nesta pasta, `index.html` só leva para lá e
+`sw.js` apaga a cópia antiga que o navegador guardava para abrir sem internet.
+
+`estado.json` e `publicar-estado.ps1` continuam aqui porque o PC da fábrica ainda publica o arquivo.
 **Público: nunca colocar nomes/telefones de leads, valores em R$ ou chaves no JSON.**
 
 ## Formato de `estado.json`
@@ -12,7 +15,3 @@ Página estática em `/painel/`. Lê só `estado.json` (mesma pasta), a cada 30 
 - `funil{}` (contagens), `atividade[]` (`{t:ms,agente,texto,status}`, texto genérico)
 
 `publicar-estado.ps1` (no PC) valida e publica o JSON gerado pelo Maestro.
-
-## Mundo 3D (aba padrão)
-`mundo.js` (three.js local em `../vendor`): uma ilha por agente, um boneco por terminal, ligações pulsando com o Maestro.
-Cor/animação seguem `estado` (work verde, erro vermelho piscando, idle azul). Clique numa ilha abre o detalhe.
